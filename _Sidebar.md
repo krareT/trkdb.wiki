@@ -5,5 +5,8 @@ Table of Contents
   - [[Command Line Tools | Command Line Tools]]
   - [[Try TerarkDB With Minimal Effort|Try TerarkDB With Minimal Effort]]
   - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
-- DB Migration
+- Developer's Guide
+- Implementation Details
+- Migration
+- Performence
 - [[Frequently Asked Questions|Frequently Asked Questions]]
