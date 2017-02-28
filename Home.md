@@ -9,9 +9,12 @@ TODO
 
 
 ## Try TerarkDB
-- Command Line Tools
-- If you want to try TerarkDB the quickest way, you can refer to [[Try TerarkDB With Minimal Effort | Try TerarkDB With Minimal Effort]]
-- If you want to try TerarkDB's full feature(e.g. more granular control on TerarkDB), with a little change of your existing application code, please refer to [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
+- [[Command Line Tools | Command Line Tools]]
+  - If you want to experience TerarkDB's algorithms on your own dataset.
+- [[Try TerarkDB With Minimal Effort | Try TerarkDB With Minimal Effort]]
+  - If you want to try TerarkDB the quickest way, do not need to re-compile your existing application.
+- [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
+  - If you want to try TerarkDB's full feature(e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
 
 ## License
