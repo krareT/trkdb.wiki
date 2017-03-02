@@ -8,5 +8,5 @@ Table of Contents
 - Developer's Guide
 - Implementation Details
 - Migration
-- Performence
+- [[Benchmark | Benchmark]]
 - [[Frequently Asked Questions|Frequently Asked Questions]]
