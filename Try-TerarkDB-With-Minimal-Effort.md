@@ -3,7 +3,7 @@
 ## 1.Introduction
 You have multiple ways to experience TerarkDB, the simplest way is to compile a modified RocksDB and set a few environment variables.
 
-The modified RocksDB is completely compatible with official RocksDB, you don't even need to change your application code.
+The modified RocksDB is completely compatible with official RocksDB, you don't even need to recompile your application.
 
 ## 2.Who Need This
 - Want to experience TerarkDB the quickest way.
