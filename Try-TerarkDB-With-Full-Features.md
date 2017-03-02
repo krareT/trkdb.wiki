@@ -23,7 +23,7 @@ see [rocksdb tuning guide](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuni
 - [more downloads](http://nark.cc/download)
 
 ## 4.Must use our fork of rocksdb
-[Our fork of rocksdb](https://github.com/rockeet/rocksdb)
+[Our fork of rocksdb](https://github.com/terark/rocksdb)
 <BR>We changed rocksdb a little to support two-pass scan for building SSTable.
 
 ### rocksdb utility tools for terocks(terark-zip-rocksdb)

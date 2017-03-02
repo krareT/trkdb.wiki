@@ -14,7 +14,7 @@ The modified RocksDB is completely compatible with official RocksDB, you don't e
 ### 3.1.Compile Our Modified RocksDB
 We have changed RocksDB a little bit to fit our algorithms:
 
-[https://github.com/rockeet/rocksdb](https://github.com/rockeet/rocksdb)
+[https://github.com/terark/rocksdb](https://github.com/terark/rocksdb)
 
 If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
 
