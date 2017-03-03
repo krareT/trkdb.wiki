@@ -1,5 +1,10 @@
 # Try TerarkDB With Minimal Effort
 
+## Steps to try TerarkDB
+- Compile RocksDB
+- Download TerarkDB's plugin
+- Run your test cases
+
 ## 1.Introduction
 You have multiple ways to experience TerarkDB, the simplest way is to compile a modified RocksDB and set a few environment variables.
 
