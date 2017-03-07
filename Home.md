@@ -16,6 +16,9 @@ TODO
 - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
   - If you want to try TerarkDB's full feature(e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
+## Tuning Guide
+
+[Tuning Guide](TuningGuide.md)
 
 ## License
 This software is open source, you can read the source code, but you can not compile this software by yourself, you must get our comercial license to use this software in production.
