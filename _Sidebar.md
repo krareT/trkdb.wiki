@@ -9,5 +9,6 @@ Table of Contents
   - [[Tuning Guide]]
 - Implementation Details
 - Migration
-- [[Benchmark | Benchmark]]
+- Benchmarks
+  - [[Benchmark]]
 - [[Frequently Asked Questions|Frequently Asked Questions]]
