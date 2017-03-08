@@ -15,7 +15,7 @@ By using TerarkDB, you'll be able to store more data on disk(3x+ more than snapp
 
 ## Tuning Guide
 
-[Tuning Guide](TuningGuide.md)
+[[Tuning Guide]]
 
 ## License
 This software is open source, you can read the source code, but you can not compile this software by yourself, you must get our comercial license to use this software in production.
