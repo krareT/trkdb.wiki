@@ -6,6 +6,7 @@ Table of Contents
   - [[Try TerarkDB With Minimal Effort|Try TerarkDB With Minimal Effort]]
   - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
 - Developer's Guide
+  - [[Tuning Guide]]
 - Implementation Details
 - Migration
 - [[Benchmark | Benchmark]]
