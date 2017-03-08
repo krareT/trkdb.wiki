@@ -10,5 +10,5 @@ Table of Contents
 - Implementation Details
 - Migration
 - Benchmarks
-  - [[Benchmark]]
+  - [[Performance and Compression]]
 - [[Frequently Asked Questions|Frequently Asked Questions]]
