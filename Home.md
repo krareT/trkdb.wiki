@@ -4,9 +4,6 @@ TerarkDB is a product of [Terark](http://www.terark.com), it is basically a Rock
 
 By using TerarkDB, you'll be able to store more data on disk(3x+ more than snappy) and load more more data into memory, and greatly improve read performance! All data are accessed at memory speed!
 
-## Performance
-[[Performance]]
-
 
 ## Try TerarkDB
 - [[Command Line Tools | Command Line Tools]]
