@@ -17,6 +17,11 @@ We have made a lot of benchmarks, here are some of them.
 
 
 ## OPS
+- Read Only
+  - Is about 2,000,000/seconds
+- Read Write Mixed
+  - Read keeps a pretty high performance, from 600,000/s to 1,200,000/s.
+  - Write is keeps around 100,000/seconds
 
 ![](images/random_read.png)
 
