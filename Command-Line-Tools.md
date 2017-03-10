@@ -1,6 +1,6 @@
 # Command Line Tools
 
-We have a couple of command line tools for our users to experience our algorithms, with these convenient tools, you don't need to write any code.
+We have a couple of command line tools for you to experience our algorithms. With these convenient tools you don't need to write any code.
 
 
 ## Downloads
@@ -17,16 +17,16 @@ After you download the package and unpack it, you will find these directories:
 - root/lib
   - Libraries
 - root/samples/bin
-  - Examples and benchmark tools| 有一些示例和性能测试工具|
+  - Examples and benchmark tools
 root/samples/src
   - Code examples
 
 ## Usage
-*NOTE : We've named all the tools with a suffix of `.exe`, it works on Linux too. Please ignore it*
+*NOTE : We've named all the tools with a suffix of `.exe`, but it's executable on Linux and MacOS.*
 
 
 ### Library Dependencies
-Please add the all libraries from `lib` dir into your library load path.
+Please add all the libraries from `lib` dir into your library load path.
 
 ```
 # For Linux
@@ -51,13 +51,13 @@ If you have multiple gcc installed, please make sure the correct version's libra
     - ./zbs_build.exe -o outputfile inputfile.txt
     - Each line in the input file is a single record
 - zbs_unzip.exe
-  - De-comress all data or retrieve a single record from `zbs_build.exe`, can be used for benchmark
+  - De-compress all data or retrieve a single record from `zbs_build.exe`, can be used for benchmark
 - fplcat.exe
-  - Pack multiple files together then use `abs_build.exe` to compress them. When pass the the packed file to `zbs_build.exe`, you should add a `-B` param.
+  - Pack multiple files together then use `abs_build.exe` to compress them. When passing the packed file to `zbs_build.exe`, you should add a `-B` parameter.
 - adfa_build.exe
-  - Create a `ADFA(Acyclic DFA)` from the input file, each line of the file is a `KEY`. The generated result could be used for key matching(http://nark.cc/p/?p=172).
+  - Create a `ADFA (Acyclic DFA)` from the input file, each line of the file is a `KEY`. The generated result could be used for key matching (http://nark.cc/p/?p=172).
 - ac_build.exe
-  - Create a AC automata from input patterns, the created AC automata can be loaded from Terark's core API
+  - Create an AC automata from input patterns, the created AC automata can be loaded from Terark's core API
 - regex_build.exe
   - Create multiple regex matching automata from the input regex collection
 - pinyin_build.exe
