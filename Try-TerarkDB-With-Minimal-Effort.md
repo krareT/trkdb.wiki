@@ -6,13 +6,13 @@
 - Run your test cases
 
 ## 1.Introduction
-You have multiple ways to experience TerarkDB, the simplest way is to compile a modified RocksDB and set a few environment variables.
+There are multiple ways to try TerarkDB, The simplest way is to compile a modified RocksDB and set a few environment variables.
 
-The modified RocksDB is completely compatible with official RocksDB, you don't even need to recompile your application.
+The modified RocksDB is completely compatible with official RocksDB and You don't even need to recompile your application.
 
 ## 2.Who Need This
 - Want to experience TerarkDB the quickest way.
-- Have an existing RocksDB application, don't want to change a single line of existing code.
+- Have an existing RocksDB application and don't want to change a single line of existing code.
 - Don't need more granular control of TerarkDB
 
 ## 3.Try TerarkDB
@@ -23,10 +23,10 @@ We have changed RocksDB a little bit to fit our algorithms:
 
 If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
 
-**Notice that, if you don't enable TerarkDB's feature, it works as official RocksDB.**
+**Notice that, if you don't enable TerarkDB's feature, it works as the same as official RocksDB.**
 
 ### 3.2.Download Dependencies
-TerarkDB depends on a few `so` libraries, we've packaged them into `terark-zip-rocksdb-trial-XXX.tgz`, you can download it here:
+TerarkDB depends on a few `so` libraries, We've packaged them into `terark-zip-rocksdb-trial-XXX.tgz`, You can download it here:
 
 - terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz
 <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
@@ -34,7 +34,7 @@ TerarkDB depends on a few `so` libraries, we've packaged them into `terark-zip-r
 <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
 - [Download Links](http://www.terark.com/download/terarkdb/latest)
 
-The downloaded package contains all dependencies we need, and it looks like this:
+The downloaded package contains all dependencies you need as below:
 
 ```
 $ ls -l pkg/terark-zip-rocksdb-trial-Linux-x86_64-g++-4.8-bmi2-1/lib
@@ -57,12 +57,12 @@ lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-trial-d.so
 lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-trial-r.so -> libterark-zip-rocksdb-trial-g++-4.8-r.so
 ```
 
-**WARNING: In trial version, we randomly discard 0.1% of all data during SSTable build, so you can run benchmark, but please do not use it in production.**
+**WARNING: In trial version, We randomly discard 0.1% of all data during SSTable build, So you can run benchmark, But please do not use it in production.**
 
 ### 3.3.Enable Terark Algorithms
 If you don't enable Terark algorithms, the TerarkDB will works as official RocksDB as we mentioned before.
 
-To enable Terark algorithms, we need to set these environment variables:
+To enable Terark algorithms, You need to set these environment variables:
 
 ```bash
 env LD_LIBRARY_PATH=/path/to/terocks/lib:$LD_LIBRARY_PATH \
@@ -76,7 +76,7 @@ env LD_LIBRARY_PATH=/path/to/terocks/lib:$LD_LIBRARY_PATH \
     app_exe_file app_args...
 ```
 
-For these variables, only `LD_PRELOAD`, `TerarkZipTable_localTempDir` and of course `LD_LIBRARY_PATH ` are required, the rest of them could be left as default, it shall works good in most cases.
+For these variables only `LD_PRELOAD`, `TerarkZipTable_localTempDir` and of course `LD_LIBRARY_PATH ` are required. The rest of them could be left as default, It shall works good in most cases.
 
 For more details, see [TerarkZipTableOptions](https://github.com/terark/terark-zip-rocksdb/blob/master/src/table/terark_zip_table.h#L17).
 
@@ -128,8 +128,8 @@ That's it, now you can restart your application and try everything you want.
 
 
 ## 4.Background Knowledge
-We implemented a `SSTable` of RocksDB, and named it as `TerarkZipTable`. With the environment variables in previous section, we can actually makes RocksDB uses our version of `SSTable`, all of our algorithms are packed into `TerarkZipTable` and doesn't influence existing RocksDB `SSTable`.
+We implemented a `SSTable` of RocksDB, and named it as `TerarkZipTable`. With the environment variables in previous section, we can actually makes RocksDB uses our version of `SSTable`. All of our algorithms are packed into `TerarkZipTable` and doesn't influence existing RocksDB `SSTable`.
 
 
 ## 5.More
-`TerarkZipTable` actually provides more granular control on TerarkDB, if you want to know more about it, you need to include our header files and that means you need to re-compile your application. In that case, please refer to [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
+`TerarkZipTable` actually provides more granular control on TerarkDB. If you want to know more about it, you need to include our header files and that means you need to re-compile your application. In that case, please refer to [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
