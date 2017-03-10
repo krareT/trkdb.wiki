@@ -4,7 +4,7 @@ We have a couple of command line tools for our users to experience our algorithm
 
 
 ## Downloads
-You can download the package from [Terark Downloads](http://nark.cc/download/):
+You can download the package from [Terark Downloads](http://www.terark.com/download/tools/latest):
 - terark-fsa_all-Linux-x86_64-g++-**VERSION**-bmi2-0.tgz
   - works on older machine
 - terark-fsa_all-Linux-x86_64-g++-**VERSION**-bmi2-1.tgz
