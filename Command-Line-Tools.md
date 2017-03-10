@@ -44,16 +44,16 @@ If you have multiple gcc installed, please make sure the correct version's libra
   - Build a Terark `Nested Succinct Trie`, TerarkDB's index is compressed by the same data structure.
   - Example:
     - ./nlt_build.exe -o outputfile inputfile.txt
-    - Each line in the input file is a single record
+    - Each line in the input file is a single key
 - zbs_build.exe
   - Terark global compression, this algorithm is used for value compression.
   - Example:
     - ./zbs_build.exe -o outputfile inputfile.txt
-    - Each line in the input file is a single record
+    - Each line in the input file is a single value
 - zbs_unzip.exe
   - De-compress all data or retrieve a single record from `zbs_build.exe`, can be used for benchmark
 - fplcat.exe
-  - Pack multiple files together then use `abs_build.exe` to compress them. When passing the packed file to `zbs_build.exe`, you should add a `-B` parameter.
+  - Pack multiple files together then use `zbs_build.exe` to compress them. When passing the packed file to `zbs_build.exe`, you should add a `-B` parameter.
 - adfa_build.exe
   - Create a `ADFA (Acyclic DFA)` from the input file, each line of the file is a `KEY`. The generated result could be used for key matching (http://nark.cc/p/?p=172).
 - ac_build.exe
@@ -61,4 +61,4 @@ If you have multiple gcc installed, please make sure the correct version's libra
 - regex_build.exe
   - Create multiple regex matching automata from the input regex collection
 - pinyin_build.exe
-  - Create a AC automata for PinYin correction.
+  - Create a DFA for PinYin correction.
