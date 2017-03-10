@@ -28,11 +28,11 @@ If you have a modified RocksDB too, you can simply merge our version into yours 
 ### 3.2.Download Dependencies
 TerarkDB depends on a few `so` libraries, we've packaged them into `terark-zip-rocksdb-trial-XXX.tgz`, you can download it here:
 
-- [terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz)
+- terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz
 <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- [terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz)
+- terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz
 <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
-- [more downloads](http://nark.cc/download)
+- [Download Links](http://www.terark.com/download/terarkdb/latest)
 
 The downloaded package contains all dependencies we need, and it looks like this:
 
