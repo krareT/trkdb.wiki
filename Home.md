@@ -2,7 +2,7 @@
 
 TerarkDB is a product of [Terark](http://www.terark.com), it is basically a RocksDB distribution that uses Terark algorithms.
 
-By using TerarkDB, you'll be able to store more data on disk(3x+ more than snappy) and load more more data into memory, and greatly improve read performance! All data are accessed at memory speed!
+By using TerarkDB, you'll be able to store more data on disk(3x+ more than snappy), load more more data into memory, and improve read performance greatly! All data are accessed at memory speed!
 
 
 ## Try TerarkDB
@@ -18,7 +18,7 @@ By using TerarkDB, you'll be able to store more data on disk(3x+ more than snapp
 [[Tuning Guide]]
 
 ## License
-This software is open source, you can read the source code, but you can not compile this software by yourself, you must get our comercial license to use this software in production.
+This software is open source. You can read the source code, but not compile this software by yourself. Commercial license must be required to put this software in production.
 
 ## Contacts
 - [Terark.com](http://www.terark.com)
