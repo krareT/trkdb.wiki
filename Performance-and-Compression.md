@@ -1,6 +1,11 @@
 # Performance and Compression
 We have made a lot of benchmarks, here are some of them.
 
+- Test Dataset : TPCH's `lineitem.tbl`
+- CPU : Intel(R) Xeon(R) CPU E5-2682 v4 @ 2.50GHz 40 core
+- Memory : 224GB
+- DISK : 2TB SSD
+
 ## Compression
 | Original Data Size | Record Size | TerarkDB Compressed Size | RocksDB Compressed Size |
 |--------------------|-------------|--------------------------|-------------------------|
