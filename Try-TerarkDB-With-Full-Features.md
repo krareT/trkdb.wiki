@@ -32,10 +32,9 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
 ### 4.1.Restrictions
 
-- User comparator is not supported, you should encoding your keys to make the
-  byte lexical order on key is your required order
+- User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
-- In trial version, we [randomly discard 0.1% of all data](https://github.com/Terark/terark-zip-rocksdb/blob/master/src/table/terark_zip_table.cc#L1002) during SSTable build, so you
+- In the trial version, we will randomly discard 0.1% of all data during SSTable build for now, so you
   can run benchmark, but you can not use terark-zip-rocksdb in production
 
 ## 5.Cautions & Notes
