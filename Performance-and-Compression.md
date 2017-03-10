@@ -13,6 +13,8 @@ We have made a lot of benchmarks, here are some of them.
 
 ## OPS
 
+[](images/random_read.png)
+
 
 ## Latency
 
