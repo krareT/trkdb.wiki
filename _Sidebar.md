@@ -11,4 +11,4 @@ Table of Contents
 - Migration
 - [[Benchmark]]
   - [[Performance and Compression]]
-- [[Frequently Asked Questions|Frequently Asked Questions]]
+- [[FAQ|FAQ]]
