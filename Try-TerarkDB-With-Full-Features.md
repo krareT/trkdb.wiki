@@ -1,28 +1,28 @@
 # Try TerarkDB With Full Features
 
-## 1.Introduction
+## 1. Introduction
 `TerarkZipTable` is a SSTable(Static Sorted Table) implementation of RocksDB.
 
 
-## 2.Who Need This
-- People who need more granular control on `SSTable`(Need code changes in your application).
-- People who want to know more detail about `TerarkZipTable`(Our implementation of `SSTable`).
+## 2. Who Need This
+- People who need more granular control on `SSTable` (Requires code changes in your application).
+- People who want to know more details about `TerarkZipTable` (Our implementation of `SSTable`).
 
 *NOTE : If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort|Try TerarkDB With Minimal Effort]]*
 
 
-## 3.Downloads precompiled trial version
+## 3. Download the precompiled trial version
 - [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-1.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz)
   <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
 - [terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-0.tgz](http://nark.cc/download/terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz)
   <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
 - [more downloads](http://nark.cc/download)
 
-## 4.Must use our fork of rocksdb
+## 4. Must use our fork of rocksdb
 [Our fork of rocksdb](https://github.com/terark/rocksdb)
 <BR>We slightly changed rocksdb to support two-pass scan for building SSTable.
 
-### RocksDB utility tools for TerarkDB(terark-zip-rocksdb)
+### RocksDB utility tools for TerarkDB (terark-zip-rocksdb)
 
 In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
@@ -30,14 +30,14 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 |-------|--------------|
 |ldb|`--use_terarkdb=1`|
 
-### 4.1.Restrictions
+### 4.1. Restrictions
 
 - User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 - In the trial version, we will randomly discard 0.1% of all data during SSTable build for now, so you
-  can run benchmark, but you can not use terark-zip-rocksdb in production
+  can run tests for benchmark, but you can not use terark-zip-rocksdb in production.
 
-## 5.Cautions & Notes
+## 5. Cautions & Notes
 - If calling `rocksdb::DB::Open()` with column families, you must set `table_factory` for each `ColumnFamilyDescriptor`
 ```
   // Caution: This Open overload, must set column_families[i].options.table_factory
@@ -50,9 +50,9 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
                      std::vector<ColumnFamilyHandle*>* handles, DB** dbptr);
 ```
 
-## 6.Using TerarkZipTable
+## 6. Using TerarkZipTable
 
-### 6.1.Now just for C++
+### 6.1. Now just for C++
 
 - Compile flags
 ```makefile
