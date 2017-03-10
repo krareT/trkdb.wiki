@@ -1,5 +1,5 @@
 # Performance and Compression
-
+We have made a lot of benchmarks, here are some of them.
 
 ## Compression
 | Original Data Size | Record Size | TerarkDB Compressed Size | RocksDB Compressed Size |
@@ -11,4 +11,8 @@
 
 
 
-## OPS and Latency
+## OPS
+
+
+## Latency
+
