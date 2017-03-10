@@ -22,13 +22,13 @@
 [Our fork of rocksdb](https://github.com/terark/rocksdb)
 <BR>We slightly changed rocksdb to support two-pass scan for building SSTable.
 
-### rocksdb utility tools for TerarkDB(terark-zip-rocksdb)
+### RocksDB utility tools for TerarkDB(terark-zip-rocksdb)
 
-In this rocksdb fork, we add some extra options to use terocks.
+In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
-|utility|TerarkDB option|
+|Utility|TerarkDB option|
 |-------|--------------|
-|ldb|`--use_terocks=1`|
+|ldb|`--use_terarkdb=1`|
 
 ### 4.1.Restrictions
 
