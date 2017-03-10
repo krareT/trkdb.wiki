@@ -30,10 +30,10 @@ Please add all the libraries from `lib` dir into your library load path.
 
 ```
 # For Linux
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH: LIB_DIR
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:LIB_DIR
 
 # For MacOS
-export DYLD_LIBRARY_PATH=$LD_LIBRARY_PATH: LIB_DIR
+export DYLD_LIBRARY_PATH=$LD_LIBRARY_PATH:LIB_DIR
 ```
 
 If you have multiple gcc installed, please make sure the correct version's libraries are also in the library path.
