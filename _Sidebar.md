@@ -11,4 +11,5 @@ Table of Contents
 - Migration
 - [[Benchmark]]
   - [[Basic Benchmark]]
+  - [[TerarkDB vs. RocksDB]]
 - [[FAQ|FAQ]]
