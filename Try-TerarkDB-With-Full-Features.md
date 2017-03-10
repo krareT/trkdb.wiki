@@ -1,11 +1,7 @@
 # Try TerarkDB With Full Features
 
 ## 1.Introduction
-`TerarkZipTable` for rocksdb is a rocksdb SSTable(Static Sorted Table) implementation.
-
-Set single SST file larger will get better compression, to tune SST file file size,
-see [rocksdb tuning guide](https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide)
-
+`TerarkZipTable` is a SSTable(Static Sorted Table) implementation of RocksDB.
 
 
 ## 2.Who Need This
