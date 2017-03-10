@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# FAQ
 
 ## What's the main differences between TerarkDB's algorithms and RocksDB's algorithms ?
 RocksDB uses LSM for indexing while TerarkDB uses our own Nested Succinct Trie, and TerarkDB doesn't need block compression.
