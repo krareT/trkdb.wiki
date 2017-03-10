@@ -10,7 +10,7 @@ You can download the package from [Terark Downloads](http://www.terark.com/downl
 - terark-fsa_all-Linux-x86_64-g++-**VERSION**-bmi2-1.tgz
   - only works on intel-haswell or better CPUs
 
-After you download the package and unpacked it, you will find these directories:
+After you download the package and unpack it, you will find these directories:
 
 - root/bin
   - Command line tools
@@ -22,7 +22,7 @@ root/samples/src
   - Code examples
 
 ## Usage
-*NOTE : We've named all the tools with a suffix of `.exe`, it works on Linux too, please ignore it*
+*NOTE : We've named all the tools with a suffix of `.exe`, it works on Linux too. Please ignore it*
 
 
 ### Library Dependencies
