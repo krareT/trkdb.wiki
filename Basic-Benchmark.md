@@ -1,4 +1,4 @@
-# Performance and Compression
+# Basic Benchmark
 We have made a lot of benchmarks, here are some of them.
 
 - Test Dataset : TPCH's `lineitem.tbl`
