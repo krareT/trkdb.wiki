@@ -1,5 +1,8 @@
 # TerarkDB Documentation
 
+World's fastest storage engine with best compression, powered by Terark searchable compression technologies. Built for general purpose, optimized for read heavy scenarios.
+
+
 TerarkDB is a product of [Terark](http://www.terark.com), it is basically a RocksDB distribution that uses Terark algorithms.
 
 By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
