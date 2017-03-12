@@ -22,10 +22,13 @@ TerarkDB is compatible with MongoDB and MySQL through MyRocks and MongoRocks.
 - For key, the peak memory is about total_key_length * 1.3 during compression.
 - For value, the memory usage is about input_size*18%, and never exceeds 12G during compression.
 
-To give you an example, to compress 2TB of data, TerarkDB would need 12GB of RAM.
+To give you an example, to compress 2TB of data, in which "keys" are 30GB:
+- TerarkDB would need ~39GB of RAM to compress the keys (into index).
+- TerarkDB would need ~12GB of RAM to compress the values.
+- Key compressing and Value compressing can be in parallel if the memory is sufficient, and in serial if the memory is not sufficient.
 
 ## 7. Why use universal compaction, instead of level compaction?
-Level compaction has larger write amplification, with slower compression speed and lower compression ratio.
+Level compaction has larger write amplification, resulting slower compression speed and shorter SSD lifetime.
 
 ## 8. TerarkDB is faster in random read and smaller in compressed data size, but what is the trade-off?
 The compression speed is slower, and use more memory during compression. This does not impact instant writes. SINGLE thread compression speed is about 15~50 MB/s, so multiple threads are used for compression.
