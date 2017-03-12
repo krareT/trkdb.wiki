@@ -16,7 +16,7 @@ TerarkDB is compatible with MongoDB and MySQL through MyRocks and MongoRocks.
 
 ## 5. Since the core algorithm of TerarkDB is proprietary, how to be compliant with MongoDB’s AGPL license?
 - All Terark code related to MongoDB is open sourced(Mongodb self and MongoRocks), these code does not use any TerarkDB code or API.
-- The core of TerarkDB is a plug-in for RocksDB, so it is not directly applied into MongoDB -- it is loaded as a dynamic library, and TerarkDB is compliant with RocksDB’s license.
+- The core of TerarkDB is a plug-in for RocksDB, so it is not directly applied into MongoDB -- it is loaded as a dynamic library for `librocksdb.so`, and TerarkDB is compliant with RocksDB’s license.
 
 ## 6. How much memory is needed during compression?
 - For key, the peak memory is about total_key_length * 1.3 during compression.
