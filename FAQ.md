@@ -6,7 +6,7 @@ TerarkDB implemented a SSTable with Terark’s algorithms and data structures, a
 ## 2. Does TerarkDB change RocksDB code?
 Yes, TerarkDB changed a little bit of RocksDB code:
 - Add two-pass scan capability to reduce disk/ssd usage during Terark SSTable building(This does not impact existing SSTables).
-- Add TerarkDB config by environment var(user can replace official librocksdb.so by TerarkDB’s librocksdb.so and set env var to enable TerarkDB’s SSTable).
+- Add TerarkDB config by environment var(users can replace official librocksdb.so by TerarkDB’s librocksdb.so and set env var to enable TerarkDB’s SSTable).
 
 ## 3. How is TerarkDB compatible with RocksDB?
 TerarkDB doesn’t change any user API of RocksDB, from the user’s perspective TerarkDB is 100% compatible with RocksDB.
