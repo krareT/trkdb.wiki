@@ -4,9 +4,9 @@
 TerarkDB implemented a SSTable with Terark’s algorithms and data structures, and gains much better random read performance and much better compression ratio.
 
 ## 2. Does TerarkDB change RocksDB code?
-Yes, TerarkDB changed a little bit of RocksDB code, in two ways:
+Yes, TerarkDB changed a little bit of RocksDB code, in two categories:
 - Add a two-pass scan to reduce disk/ssd usage during SSTable building.
-- Add TerarkDB config by environment var support (user can replace official librocksdb.so by TerarkDB’s librocksdb.so and set env var to enable TerarkDB’s SSTable).
+- Add TerarkDB config by environment var(user can replace official librocksdb.so by TerarkDB’s librocksdb.so and set env var to enable TerarkDB’s SSTable).
 
 ## 3. How is TerarkDB compatible with RocksDB?
 TerarkDB doesn’t change any user API of RocksDB, from the user’s perspective TerarkDB is 100% compatible with RocksDB.
@@ -15,7 +15,8 @@ TerarkDB doesn’t change any user API of RocksDB, from the user’s perspective
 TerarkDB is compatible with MongoDB and MySQL through MyRocks and MongoRocks.
 
 ## 5. Since the core algorithm of TerarkDB is proprietary, how to be compliant with MongoDB’s AGPL license?
-All Terark code related to MongoDB is open sourced. And the core of TerarkDB is a plug-in for RocksDB, so it is not directly applied into MongoDB -- it is loaded as a dynamic library, and TerarkDB is compliant with RocksDB’s license.
+- All Terark code related to MongoDB is open sourced(Mongodb self and MongoRocks), these code does not use any TerarkDB code or API.
+- The core of TerarkDB is a plug-in for RocksDB, so it is not directly applied into MongoDB -- it is loaded as a dynamic library, and TerarkDB is compliant with RocksDB’s license.
 
 ## 6. How much memory is needed during compression?
 - For key, the peak memory is about total_key_length * 1.3 during compression.
@@ -42,7 +43,7 @@ It depends, usually the max number of keys in an SSTable can not exceed 1.5 bill
 
 For values, the total length of compressed values can not exceeds 128PB(practically this limit will never be hit), the number of values is the same as the number of keys.
 
-People will unlikely to generate such large single SSTable and hit the limit, and the code will finish such large SSTable and create a new SSTable.
+People will unlikely to generate such large single SSTable and hit the limit, and TerarkDB will finish such large SSTable and create a new SSTable.
 
 ## 12. What is the random and sequential read speed?
 It depends on the data set. 
@@ -69,7 +70,7 @@ On wikipedia data, all english text of ~109G, is compressed into ~23G.
 On TPC-H lineitem of ~550G, keys are ~22G, values are ~528G. Average row len is 615 bytes, in which key is 23 bytes, value is 592 bytes, in which the configurable text field is 512 bytes:
 
 - All keys are compressed into ~5.3G.
-- All values are compressed into ~24G.
+- All values are compressed into ~24G. (So the SSTable size is 29.3G)
  
 ## 15. How does the length of key/value impact the compression ratio?
 - For key, < 80 bytes will be best fit, and of course >80 Bytes still works.
