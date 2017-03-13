@@ -1,6 +1,6 @@
 # TerarkDB vs. RocksDB on Server A
 
-## Hardware
+## 1. Hardware
 |                                                                    | Server A                                  |
 |--------------------------------------------------------------------|-------------------------------------------|
 | CPU Number                                                         | 2                                         |
@@ -15,3 +15,5 @@
 | Memory Freq.                                                       | DDR4 2133Hz                               |
 | SSD Capacity                                                       | 2TB x 1                                   |
 | SSD IOPS                                                           | 20000 <br/>(Network virtual SSD, not local SSD) |
+
+## 2. DB Parameters
