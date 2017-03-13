@@ -2,9 +2,11 @@
 
 We are continuously providing benchmark results, here are some of them:
 
+## 1. TerarkDB Benchmark
+
 - [[Basic Benchmark]](2017-02-15)
 
-## TerarkDB vs. RocksDB
+## 2. TerarkDB vs. RocksDB
 We have benchmarked TerarkDB and RocksDB with two different servers:
 
 - [[TerarkDB vs. RocksDB on Server A]]
