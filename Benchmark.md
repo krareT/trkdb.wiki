@@ -7,7 +7,7 @@ We are continuously providing benchmark results, here are some of them:
 ## TerarkDB vs. RocksDB
 We have benchmarked TerarkDB and RocksDB with two different servers:
 
-|                                                                    | Server A                                  | Server B                                         |
+|Server Names | Server A                                  | Server B                                         |
 |--------------------------------------------------------------------|-------------------------------------------|--------------------------------------------------|
 | CPU Number                                                         | 2                                         | 2                                                |
 | CPU Type                                                           | Xeon E5-2680 v3                           | Xeon E5-2630 v3                                  |
