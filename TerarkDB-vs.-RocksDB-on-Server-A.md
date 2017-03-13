@@ -96,4 +96,59 @@ For both of them, we disable all write speed limits:
       (Memory is sufficient, but the compression thread in the background starts to compete with the read threads.)</td>
 </tr>
 
+<tr>
+<td>30~60 minutes</td>
+<td>Read OPS declines all the time. <br/>Write OPS around 110K</td>
+<td>Read OPS fluctuates between 350K ~ 980K, with average 500K.CPU usage starts to go down. (Compaction thread hits the read performance)</td>
+</tr>
+
+<tr>
+<td>60~120 minutes</td>
+<td>Read OPS declines all the time.</td>
+<td>Read OPS fluctuates sharply, with average 450K.
+Write OPS keeps at around 55K.</td>
+</tr>
+
+<tr>
+<td>170 minutes</td>
+<td>550G data all written, with average write OPS 88K. SSD usage starts to decline.</td>
+<td>&nbsp;</td>
+</tr>
+
+<tr>
+<td>173 minutes</td>
+<td>Read OPS declines to lower than 10K</td>
+<td>&nbsp;</td>
+</tr>
+
+<tr>
+<td>3 hours 30 minutes</td>
+<td>&nbsp;</td>
+<td>550G data finishes writing (The compression thread in the background impacts read performance greatly.)</td>
+</tr>
+
+<tr>
+<td>3.5~11 hours</td>
+<td>Read OPS declines to lower than 5000</td>
+<td>Read OPS keeps at around 50K (Data being compressed gradually, more data can be loaded into memory)</td>
+</tr>
+
+<tr>
+<td>8 hours 40 minutes</td>
+<td>Full Compaction finishes, data size about 213GB</td>
+<td>Read OPS increases to around 60K</td>
+</tr>
+
+<tr>
+<td>11 hours</td>
+<td>Read OPS keeps at around 3K (Data doesn’t fully fit in memory)</td>
+<td>Read OPS grows and keeps at around 180K</td>
+</tr>
+
+<tr>
+<td>>30 hours</td>
+<td>&nbsp;</td>
+<td>Data compression completes, Read OPS keeps at 1.85M (Compaction completes, data size is 47GB after compression, can be fully loaded into memory)</td>
+</tr>
+
 </table>
