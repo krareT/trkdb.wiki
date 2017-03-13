@@ -9,7 +9,7 @@ Table of Contents
   - [[Tuning Guide]]
 - Implementation Details
 - Migration
-- [[Benchmark]]
+- [[Benchmark List | Benchmark]]
   - [[Basic Benchmark]]
   - [[TerarkDB vs. RocksDB on Server A]]
   - [[TerarkDB vs. RocksDB on Server B]]
