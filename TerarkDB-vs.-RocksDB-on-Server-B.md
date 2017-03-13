@@ -14,4 +14,4 @@
 | Memory                                                             | 64GB                                             |
 | Memory Freq.                                                       | DDR4 1866Hz                                      |
 | SSD Capacity                                                       | 480GB x 4                                        |
-| SSD IOPS                                                           | Two Intel 730 IOPS 89000Two Intel 530 IOPS 41000 |
+| SSD IOPS                                                           | Two Intel 730 IOPS 89000 <br/>Two Intel 530 IOPS 41000 |
