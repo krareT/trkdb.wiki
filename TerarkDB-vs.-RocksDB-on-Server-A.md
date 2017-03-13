@@ -70,6 +70,7 @@ For both of them, we disable all write speed limits:
 ## 4. Benchmark Detail Explaination
 |   | RocksDB <br/>(DB Cache 16GB)  | TerarkDB |
 |---|-------------------------------|----------|
-| Starts 0~2 minutes | Read OPS 1M <br/>Write OPS 140K <br/>(Memory is enough) | Read OPS 1.69M <br/>Write OPS 120K <br/>(Memory is enough) |
+| 0~2 minutes | Read OPS 1M <br/>Write OPS 140K <br/>(Memory is enough) | Read OPS 1.69M <br/>Write OPS 120K <br/>(Memory is enough) |
 |2~15 minutes |Read OPS 690K <br/>Write OPS 90K <br/>(Compaction started, <br/>memory pressure increases, <br/>but still enough to use)|Read OPS 850K <br/> Write OPS 80K <br/>(Memory is enough)|
+|15~30 minutes | Read OPS down to around 10K <br/>Write OPS around 90K <br/>(Memory runs out) | Read OPS fluctuates sharply between 500K~1M, <br/> Write OPS around 60K. <br/> CPU usage close to 100%, IOWait close to 0. <br/>(Memory is sufficient, but the compression thread in the background starts to compete with the read threads.)|
 |   |                |       |
