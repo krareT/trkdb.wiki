@@ -7,8 +7,8 @@ We are continuously providing benchmark results, here are some of them:
 ## TerarkDB vs. RocksDB
 We have benchmarked TerarkDB and RocksDB with two different servers:
 
-|Server Names | Server A                                  | Server B                                         |
-|--------------------------------------------------------------------|-------------------------------------------|--------------------------------------------------|
+|   | Server A               | Server B                   |
+|---|------------------------|----------------------------|
 | CPU Number                                                         | 2                                         | 2                                                |
 | CPU Type                                                           | Xeon E5-2680 v3                           | Xeon E5-2630 v3                                  |
 | CPU Freq.                                                          | 2.5 GHz                                   | 2.4 GHz                                          |
@@ -20,4 +20,4 @@ We have benchmarked TerarkDB and RocksDB with two different servers:
 | Memory                                                             | 64GB                                      | 64GB                                             |
 | Memory Freq.                                                       | DDR4 2133Hz                               | DDR4 1866Hz                                      |
 | SSD Capacity                                                       | 2TB x 1                                   | 480GB x 4                                        |
-| SSD IOPS                                                           | 20000(Network virtual SSD, not local SSD) | Two Intel 730 IOPS 89000Two Intel 530 IOPS 41000 |
+| SSD IOPS                                       | 20000<br/>(Network virtual SSD, not local SSD) | Two Intel 730 IOPS 89000Two Intel 530 IOPS 41000 |
