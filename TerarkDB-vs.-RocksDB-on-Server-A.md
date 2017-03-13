@@ -40,3 +40,17 @@ For both of them, we disable all write speed limits:
 - options.level0_stop_writes_trigger = 1000;
 - options.soft_pending_compaction_bytes_limit = 2ull<<40
 - options.hard_pending_compaction_bytes_limit = 4ull<<40
+
+
+## 3. Benchmark Charts
+### 3.1. OPS Comparison
+
+### 3.2. DB Size Comparison
+
+### 3.3. Memory Usage Comparison
+
+### 3.4. CPU Usage Comparison
+
+## 4. Benchmark Detail Explaination
+
+
