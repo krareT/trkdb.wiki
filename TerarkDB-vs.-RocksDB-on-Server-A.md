@@ -32,7 +32,7 @@
 | Terark Compress threads              | NA                                                                                                                                                                                                                       | 12                                    |
 | Working Threads                      | 25 in total <br/>24 Random Read, 1 Write                                                                                                                                                                                     | Same as RocksDB                       |
 | Target_file_size_base                | Default (64M)                                                                                                                                                                                                            | 1G                                    |
-| Target_file_size_multiplier          | 1 <br/>(SST size in RocksDB do not influence performance)                                                                                                                                                                     | 5                                     |
+| Target_file_size_multiplier          | 1 (SST size in RocksDB<br/> do not influence performance)                                                                                                                                                                     | 5                                     |
 
 For both of them, we disable all write speed limits:
 
