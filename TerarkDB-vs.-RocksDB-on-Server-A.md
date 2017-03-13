@@ -1,6 +1,15 @@
 # TerarkDB vs. RocksDB on Server A
 
-## 1. Hardware
+## 1. Test Dataset
+
+We use the lineitem table in TPC-H dataset, and set the length of comment text field in the dbgen lineitem to 512 (from 27). So the average row length of the lineitem table is 615 bytes, in which, the key is the combination of the first 3 fields printed into decimal string from integers.
+
+The total size of the dataset is `554,539,419,806 bytes`, with `897,617,396 lines`. The total size of the keys is `22,726,405,004 bytes`, the other part is values.
+
+TPC-H dbgen generates raw data of strings, which we use directly in our test, without any transformation on the data.
+
+
+## 2. Hardware
 |                                                                    | Server A                                  |
 |--------------------------------------------------------------------|-------------------------------------------|
 | CPU Number                                                         | 2                                         |
@@ -16,7 +25,7 @@
 | SSD Capacity                                                       | 2TB x 1                                   |
 | SSD IOPS                                                           | 20000 <br/>(Network virtual SSD, not local SSD) |
 
-## 2. DB Parameters
+## 3. DB Parameters
 
 |                                      | RocksDB                                                                                                                                                                                                                  | TerarkDB                              |
 |--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
@@ -42,32 +51,32 @@ For both of them, we disable all write speed limits:
 - options.hard_pending_compaction_bytes_limit = 4ull<<40
 
 
-## 3. Benchmark Charts
-### 3.1. OPS Comparison
-#### 3.1.1. TerarkDB OPS
+## 4. Benchmark Charts
+### 4.1. OPS Comparison
+#### 4.1.1. TerarkDB OPS
 ![](images/terarkdb_vs_rocksdb_server_a/terarkdb_ops.png)
 #### 3.1.2. RocksDB OPS
 ![](images/terarkdb_vs_rocksdb_server_a/rocksdb_ops.png)
 
-### 3.2. DB Size Comparison
-#### 3.2.1. TerarkDB DB Size
+### 4.2. DB Size Comparison
+#### 4.2.1. TerarkDB DB Size
 ![](images/terarkdb_vs_rocksdb_server_a/terarkdb_dbsize.png)
-#### 3.2.2. RocksDB DB Size
+#### 4.2.2. RocksDB DB Size
 ![](images/terarkdb_vs_rocksdb_server_a/rocksdb_dbsize.png)
 
-### 3.3. Memory Usage Comparison
-#### 3.3.1. TerarkDB Memory Usage
+### 4.3. Memory Usage Comparison
+#### 4.3.1. TerarkDB Memory Usage
 ![](images/terarkdb_vs_rocksdb_server_a/terarkdb_memory.png)
-#### 3.3.2. RocksDB Memory Usage
+#### 4.3.2. RocksDB Memory Usage
 ![](images/terarkdb_vs_rocksdb_server_a/rocksdb_memory.png)
 
-### 3.4. CPU Usage Comparison
-#### 3.4.1. TerarkDB CPU Usage
+### 4.4. CPU Usage Comparison
+#### 4.4.1. TerarkDB CPU Usage
 ![](images/terarkdb_vs_rocksdb_server_a/terarkdb_cpu.png)
-#### 3.4.2. RocksDB CPU Usage
+#### 4.4.2. RocksDB CPU Usage
 ![](images/terarkdb_vs_rocksdb_server_a/rocksdb_cpu.png)
 
-## 4. Benchmark Detail Explaination
+## 5. Benchmark Detail Explaination
 
 <table>
 <tr>
