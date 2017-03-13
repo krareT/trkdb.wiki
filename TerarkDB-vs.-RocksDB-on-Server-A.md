@@ -50,10 +50,22 @@ For both of them, we disable all write speed limits:
 ![](images/terarkdb_vs_rocksdb_server_a/rocksdb_ops.png)
 
 ### 3.2. DB Size Comparison
+#### 3.2.1. TerarkDB DB Size
+![](images/terarkdb_vs_rocksdb_server_a/terarkdb_dbsize.png)
+#### 3.2.2. RocksDB DB Size
+![](images/terarkdb_vs_rocksdb_server_a/rocksdb_dbsize.png)
 
 ### 3.3. Memory Usage Comparison
+#### 3.3.1. TerarkDB Memory Usage
+![](images/terarkdb_vs_rocksdb_server_a/terarkdb_memory.png)
+#### 3.3.2. RocksDB Memory Usage
+![](images/terarkdb_vs_rocksdb_server_a/rocksdb_memory.png)
 
 ### 3.4. CPU Usage Comparison
+#### 3.4.1. TerarkDB CPU Usage
+![](images/terarkdb_vs_rocksdb_server_a/terarkdb_cpu.png)
+#### 3.4.2. RocksDB CPU Usage
+![](images/terarkdb_vs_rocksdb_server_a/rocksdb_cpu.png)
 
 ## 4. Benchmark Detail Explaination
 
