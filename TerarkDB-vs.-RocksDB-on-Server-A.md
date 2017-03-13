@@ -33,3 +33,10 @@
 | Working Threads                      | 25 in total, 24 Random Read, 1 Write                                                                                                                                                                                     | Same as RocksDB                       |
 | Target_file_size_base                | Default (64M)                                                                                                                                                                                                            | 1G                                    |
 | Target_file_size_multiplier          | 1 <br/>(SST size in RocksDB do not influence performance)                                                                                                                                                                     | 5                                     |
+
+For both of them, we disable all write speed limits:
+
+- options.level0_slowdown_writes_trigger = 1000;
+- options.level0_stop_writes_trigger = 1000;
+- options.soft_pending_compaction_bytes_limit = 2ull<<40
+- options.hard_pending_compaction_bytes_limit = 4ull<<40
