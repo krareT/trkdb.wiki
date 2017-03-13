@@ -75,3 +75,28 @@ For both of them, we disable all write speed limits:
 ![](images/terarkdb_vs_rocksdb_server_b/terarkdb_cpu.png)
 #### 4.4.2. RocksDB CPU Usage
 ![](images/terarkdb_vs_rocksdb_server_b/rocksdb_cpu.png)
+
+
+
+## 5. Benchmark Detail Explanation
+
+<table>
+<tr>
+<td width="20%">&nbsp;</td>
+<td width="40%">RocksDB (DB Cache 16GB)</td>
+<td width="40%">TerarkDB</td>
+</tr>
+
+<tr>
+<td>0~2 minutes</td>
+<td>Read OPS 970K <br/> Write OPS 100K (Apply Level Compaction)</td>
+<td>Read OPS 1.92M <br/> Write OPS 120K (Sufficient memory)</td>
+</tr>
+
+<tr>
+<td>2~15 minutes</td>
+<td>Read OPS 620K <br/> Write OPS 96K</td>
+<td>Read OPS 850K <br/> Write OPS 100K (Sufficient memory)</td>
+</tr>
+
+</table>
