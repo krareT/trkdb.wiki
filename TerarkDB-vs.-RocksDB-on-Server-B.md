@@ -1,6 +1,15 @@
 # TerarkDB vs. RocksDB on Server B
 
-## 1. Hardware
+## 1. Test Dataset
+
+We use the lineitem table in TPC-H dataset, and set the length of comment text field in the dbgen lineitem to 512 (from 27). So the average row length of the lineitem table is 615 bytes, in which, the key is the combination of the first 3 fields printed into decimal string from integers.
+
+The total size of the dataset is `554,539,419,806 bytes`, with `897,617,396 lines`. The total size of the keys is `22,726,405,004 bytes`, the other part is values.
+
+TPC-H dbgen generates raw data of strings, which we use directly in our test, without any transformation on the data.
+
+
+## 2. Hardware
 |                                                                    | Server B                                         |
 |--------------------------------------------------------------------|--------------------------------------------------|
 | CPU Number                                                         | 2                                                |
@@ -15,3 +24,29 @@
 | Memory Freq.                                                       | DDR4 1866Hz                                      |
 | SSD Capacity                                                       | 480GB x 4                                        |
 | SSD IOPS                                                           | Two Intel 730 IOPS 89000 <br/>Two Intel 530 IOPS 41000 |
+
+## 3. DB Parameters
+
+|                                      | RocksDB                                                                                                                                                                                                                  | TerarkDB                              |
+|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|
+| Level Layers                         | 4                                                                                                                                                                                                                        | 4                                     |
+| Compression                          | Level 0 doesn’t compress<br/>Level 1~3 use Snappy                                                                                                                                                                        | All level uses<br/>Terark Compression |
+| Compact Type                         | Level based compaction                                                                                                                                                                                                   | Universal compaction                  |
+| MemTable Size                        | 1G                                                                                                                                                                                                                       | 1G                                    |
+| Cache Size                           | 16G                                                                                                                                                                                                                      | Do not need                           |
+| MemTable Number                      | 3                                                                                                                                                                                                                        | 3                                     |
+| Write Ahead Log                      | Disabled                                                                                                                                                                                                                 | Disabled                              |
+| Compact Threads                      | 2~4                                                                                                                                                                                                                      | 2~4                                   |
+| Flush Threads <br/>(MemTable Compression) | 2                                                                                                                                                                                                                        | 2                                     |
+| Terark Compress threads              | NA                                                                                                                                                                                                                       | 12                                    |
+| Working Threads                      | 25 in total <br/>24 Random Read, 1 Write                                                                                                                                                                                     | Same as RocksDB                       |
+| Target_file_size_base                | Default (64M)                                                                                                                                                                                                            | 1G                                    |
+| Target_file_size_multiplier          | 1 (SST size in RocksDB<br/> do not influence performance)                                                                                                                                                                     | 5                                     |
+
+For both of them, we disable all write speed limits:
+
+- options.level0_slowdown_writes_trigger = 1000;
+- options.level0_stop_writes_trigger = 1000;
+- options.soft_pending_compaction_bytes_limit = 2ull<<40
+- options.hard_pending_compaction_bytes_limit = 4ull<<40
+
