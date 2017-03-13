@@ -28,7 +28,7 @@ We have made a lot of benchmarks, here are some of them.
 
 ## Random Read Latency
 
-| Latency | Read Write Mixed | Read<br/>(No Background Compression) | Read<br/>(With Background Compression) |
+| Read Latency | Read Write Mixed | Read<br/>(No Background Compression) | Read<br/>(With Background Compression) |
 |---------|------------------|---------------------------------|-----------------------------------|
 | < 100ms | 100%             | 99.99%                          | 100%                              |
 | < 15ms  | 99.99%           | 99.99%                          | 100%                              |
