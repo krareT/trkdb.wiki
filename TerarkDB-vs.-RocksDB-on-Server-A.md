@@ -44,6 +44,10 @@ For both of them, we disable all write speed limits:
 
 ## 3. Benchmark Charts
 ### 3.1. OPS Comparison
+#### 3.1.1. TerarkDB OPS
+![](images/terarkdb_vs_rocksdb_server_a/terarkdb_ops.png)
+#### 3.1.2. RocksDB OPS
+![](images/terarkdb_vs_rocksdb_server_a/rocksdb_ops.png)
 
 ### 3.2. DB Size Comparison
 
