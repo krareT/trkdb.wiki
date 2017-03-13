@@ -7,8 +7,8 @@ We are continuously providing benchmark results, here are some of them:
 ## TerarkDB vs. RocksDB
 We have benchmarked TerarkDB and RocksDB with two different servers:
 
-- [[TerarkDV vs. RocksDB on Server A]]
-- [[TerarkDV vs. RocksDB on Server B]]
+- [[TerarkDB vs. RocksDB on Server A]]
+- [[TerarkDB vs. RocksDB on Server B]]
 
 |   | Server A               | Server B                   |
 |---|------------------------|----------------------------|
