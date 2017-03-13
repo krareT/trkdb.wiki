@@ -1,3 +1,0 @@
-# TerarkDB vs. RocksDB
-
-TODO
