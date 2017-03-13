@@ -20,4 +20,4 @@ We have benchmarked TerarkDB and RocksDB with two different servers:
 | Memory                                                             | 64GB                                      | 64GB                                             |
 | Memory Freq.                                                       | DDR4 2133Hz                               | DDR4 1866Hz                                      |
 | SSD Capacity                                                       | 2TB x 1                                   | 480GB x 4                                        |
-| SSD IOPS                                       | 20000<br/>(Network virtual SSD, not local SSD) | Two Intel 730 IOPS 89000Two Intel 530 IOPS 41000 |
+| SSD IOPS                                       | 20000<br/>(Network virtual SSD, not local SSD) | Two Intel 730 IOPS 89000<br/>Two Intel 530 IOPS 41000 |
