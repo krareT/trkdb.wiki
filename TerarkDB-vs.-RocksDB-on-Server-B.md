@@ -50,3 +50,28 @@ For both of them, we disable all write speed limits:
 - options.soft_pending_compaction_bytes_limit = 2ull<<40
 - options.hard_pending_compaction_bytes_limit = 4ull<<40
 
+
+## 4. Benchmark Charts
+### 4.1. OPS Comparison
+#### 4.1.1. TerarkDB OPS
+![](images/terarkdb_vs_rocksdb_server_b/terarkdb_ops.png)
+#### 3.1.2. RocksDB OPS
+![](images/terarkdb_vs_rocksdb_server_b/rocksdb_ops.png)
+
+### 4.2. DB Size Comparison
+#### 4.2.1. TerarkDB DB Size
+![](images/terarkdb_vs_rocksdb_server_b/terarkdb_dbsize.png)
+#### 4.2.2. RocksDB DB Size
+![](images/terarkdb_vs_rocksdb_server_b/rocksdb_dbsize.png)
+
+### 4.3. Memory Usage Comparison
+#### 4.3.1. TerarkDB Memory Usage
+![](images/terarkdb_vs_rocksdb_server_b/terarkdb_memory.png)
+#### 4.3.2. RocksDB Memory Usage
+![](images/terarkdb_vs_rocksdb_server_b/rocksdb_memory.png)
+
+### 4.4. CPU Usage Comparison
+#### 4.4.1. TerarkDB CPU Usage
+![](images/terarkdb_vs_rocksdb_server_b/terarkdb_cpu.png)
+#### 4.4.2. RocksDB CPU Usage
+![](images/terarkdb_vs_rocksdb_server_b/rocksdb_cpu.png)
