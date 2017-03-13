@@ -71,4 +71,4 @@ For both of them, we disable all write speed limits:
 | | RocksDB <br/>(DB Cache 16GB)  | TerarkDB |
 |-|-------------------------------|----------|
 | Starts 0~2 minutes | Read OPS 1M <br/>Write OPS 140K <br/>(Memory is enough) | Read OPS 1.69M <br/>Write OPS 120K <br/>(Memory is enough) |
-
+|  | | |
