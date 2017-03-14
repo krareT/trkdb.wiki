@@ -99,4 +99,52 @@ For both of them, we disable all write speed limits:
 <td>Read OPS 850K <br/> Write OPS 100K (Sufficient memory)</td>
 </tr>
 
+<tr>
+<td>15~30 minutes</td>
+<td>Read OPS 480K <br/>Write OPS 83K <br/>(Read and Write decline gradually)</td>
+<td>Read begins to fluctuate sharply, with average around 680K. <br/>Write keeps at around 88K, CPU usage close to 100%, IOWait close to 0 (Sufficient memory but compression thread in the background starts to hit the read threads)</td>
+</tr>
+
+<tr>
+<td>30~60 minutes</td>
+<td>Read OPS 220K <br/>Write OPS 61K</td>
+<td>Read OPS fluctuates with average 330K, Write OPS keeps at 82K, CPU usage starts to drop (Compaction thread hits the read performance)</td>
+</tr>
+
+<tr>
+<td>60~120 minutes</td>
+<td>Read 17K <br/> Write 39K <br/> (Memory runs out, read and write meet bottleneck)</td>
+<td>Read OPS fluctuates with average around 310K. <br/>Write OPS keeps at around 90K.</td>
+</tr>
+
+<tr>
+<td>3 hours 20 minutes</td>
+<td>Read and Write keep dropping</td>
+<td>All 550G data completes writing, Read OPS fluctuates between 60 ~ 120K (Compaction thread hits the read performance)</td>
+</tr>
+
+<tr>
+<td>3~11 hours</td>
+<td>Read and Write keep dropping</td>
+<td>Read OPS keeps at around 170K <br/>(Data being compressed gradually, more data can be loaded into memory)</td>
+</tr>
+
+<tr>
+<td>12 hours 40 minutes</td>
+<td>Data completes writing, current database size is 234GB <br/>(Continues to compress in the background)</td>
+<td>Read OPS keeps growing</td>
+</tr>
+
+<tr>
+<td>18 hours</td>
+<td>Compaction completes with final data size 209GB after compression, Read OPS keeps at around 5K</td>
+<td>&nbsp;</td>
+</tr>
+
+<tr>
+<td>30 hours</td>
+<td>&nbsp;</td>
+<td>Data compression completes, Read OPS keeps at 2.2M <br/>(47G after compression, all data can be loaded into memory.)</td>
+</tr>
+
 </table>
