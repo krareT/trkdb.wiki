@@ -10,9 +10,10 @@ Table of Contents
 - Implementation Details
 - Migration
 - [[Benchmark List | Benchmark]]
-  - [[Data: TPCH lineitem | https://github.com/rockeet/tpch-dbgen]]
+  - Data: TPCH lineitem
     - [[Overview | Benchmark TPCH Overview]]
     - [[On Server A | Benchmark TPCH TerarkDB vs RocksDB A]]
     - [[On Server B | Benchmark TPCH TerarkDB vs RocksDB B]]
-  - [[Data: Amazon Movies| Benchmark Amazon Movies]]
+  - Data: Amazon Movies
+    - [[Benchmark Amazon Movies]]
 - [[FAQ]]
