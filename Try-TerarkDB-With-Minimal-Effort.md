@@ -86,7 +86,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 **1) Options defined in class `TerarkZipTableOption`**
 
 |type|env var `suffix` or<br/>TerarkZipTableOption::`member`|Default|
-|----|-------|-----------------------|-------|
+|----|-------|-----------------------|
 |string|localTempDir|*|
 |enum by<br/>string|entropyAlgo|"NoEntropy"|
 |string|indexType|"IL_256"|
@@ -106,7 +106,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 **3) Options defined in class `ColumnFamilyOptions`**
 
 |type|env var `suffix` or<br/>ColumnFamilyOptions::`member`|Default|
-|----|-------|-----------------------|-------|
+|----|-------|-----------------------|
 |enum by<br/>string|compaction_style|universal|
 |int|num_levels|5|
 |int64|write_buffer_size|1G|
@@ -117,7 +117,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 **3) Options defined in class `DBOptions`**
 
 |type|env var `suffix` or <br/>DBOptions::`member`|Default|
-|----|-------|-----------------------|-------|
+|----|-------|-----------------------|
 |int|base_background_compactions|3|
 |int|max_background_compactions|5|
 |int|max_background_flushes|3|
