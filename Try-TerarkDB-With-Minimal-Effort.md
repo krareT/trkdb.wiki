@@ -124,14 +124,15 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |int|max_subcompactions|1|
 
 **4) Other options**
+
 |type|env var full name|Default|
 |----|-------|-----------------------|
 |int|`TerarkDictZipBlobStore_zipThreads`|min(8, physical\_cpu\_num)|
 
 - `TerarkDictZipBlobStore_zipThreads`
-If `TerarkDictZipBlobStore_zipThreads` is not `0`, TerarkDB's SST builder using a `pipeline` to do `read -> compress -> write`, this `pipeline` is shared by all SSTs builder, `TerarkDictZipBlobStore_zipThreads` is the thread num of `compress` stage in the `pipeline`. If `TerarkDictZipBlobStore_zipThreads` is set to larger than physical CPU number, it is reset to the physical CPU number.
-
-If `TerarkDictZipBlobStore_zipThreads` is `0`, TerarkDB will not use `pipeline`, and each SST's compression is running in the calling thread. 
+  - If this var is not `0`, TerarkDB's SST builder using a `pipeline` to do `read -> compress -> write`, this `pipeline` is shared by all SSTs builder, this var is the thread num of `compress` stage in the `pipeline`.
+  - If this var is larger than physical CPU number, it is reset to the physical CPU number.
+  - If this var is `0`, TerarkDB will not use `pipeline`, and each SST's compression is running in the calling thread. 
 
 ### 3.4. Restart Your Application
 That's it, now you can restart your application and try everything you want.
