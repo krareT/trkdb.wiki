@@ -48,5 +48,11 @@
 
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
 
-
 ## 4.2 数据远大于内存（内存 3GB）
+- 此种情况下所有存储引擎都达不到需要的内存
+- TerarkDB 需要的内存只有 2.84G，略小于内存，不影响性能
+
+![Read (QPS) Limited Memory](images/amazon_movies_parser/Read(QPS)_Limited_Memory.png)
+
+
+
