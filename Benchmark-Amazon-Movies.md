@@ -2,10 +2,9 @@
 - 1 前言
 - 2 测试方式
   - 2.1 硬件配置
-- 3 写性能
-- 4 读性能
-  - 4.1 数据远小于内存（内存 64 GB）
-  - 4.2 数据远大于内存（内存 3 GB）
+- 3 读性能
+  - 3.1 数据远小于内存（内存 64 GB）
+  - 3.2 数据远大于内存（内存 3 GB）
 # 1 前言
 
 # 2 测试方式
@@ -22,17 +21,17 @@
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb)
   - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb)
 ## 2.1 硬件配置
-- Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
-- Kingston 16G @ 2133 MHz x4 (64G Total)
-- SanDisk SD8SBAT256G1122 (256G SSD)
-- Ubuntu 16.04.2 LTS
+- 
+- 
+- 
+- 
 # 3 读性能
 我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 - 内存受限情况，我们使用虚拟机达成
 - RocksDB 使用 use_universal_compaction 选项
 - WiredTiger 关闭 use_lsm 选项
 - TerarkDB 使用默认配置选项
-## 4.1 数据远小于内存（内存 64GB）
+## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
 
@@ -44,7 +43,7 @@
 
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
 
-## 4.2 数据远大于内存（内存 3GB）
+## 3.2 数据远大于内存（内存 3GB）
 - 此种情况下所有存储引擎都达不到需要的内存
 - TerarkDB 需要的内存只有 2.84G，略小于内存，不影响性能
 
