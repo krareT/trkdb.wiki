@@ -6,7 +6,11 @@
   - 3.1 数据远小于内存（内存 64 GB）
   - 3.2 数据远大于内存（内存 3 GB）
 # 1 前言
-
+我们将 TerarkDB 集成到了 MongoDB 社区版中，后续我们会逐步发布性能测试报告。
+- TerarkDB 是我们替换了 RocksDB 的 SST (Static Sorted Table) 后的产品
+- Mongo-Rocks 是 Facebook 官方适配 RocksDB 作为 MongoDB 存储引擎的产品
+- Mongo-Terocks 指使用 TerarkDB 的 Mongo-Rocks
+- MongoDB 版本为 r3.5.4
 # 2 测试方式
 - 测试工具
   - [Terark DB BenchmarkTest (https://github.com/Terark/terarkdb-tests)](https://github.com/Terark/terarkdb-tests)
@@ -34,18 +38,12 @@
 ## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
-
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size(GB).png)
-
 ![Unlimited Read Memory Usage (GB)](images/amazon_movies_parser/Unlimited_Read_Memory_Usage(GB).png)
-
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
-
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
-
 ![Limited Read Memory Usage (GB)](images/amazon_movies_parser/Limited_Read_Memory_Usage(GB).png)
-
 ![Read (QPS) Limited Memory](images/amazon_movies_parser/Read(QPS)_Limited_Memory.png)
 
