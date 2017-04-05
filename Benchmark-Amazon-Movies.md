@@ -6,7 +6,7 @@
   - 3.1 数据远小于内存（内存 64 GB）
   - 3.2 数据远大于内存（内存 3 GB）
 # 1 前言
-[Terark](https://github.com/Terark/terarkdb) 是一种高效的数据存储引擎，本测试将对其进行两种内存限制情况下的性能测试，即内存远大于数据及内存远小于数据两种情况。同时，在相同条件下测试了 RocksDB 默认引擎和 MongoDB 默认引擎的性能作为对比。
+[TerarkDB](https://github.com/Terark/terarkdb) 是一种高效的数据存储引擎，本测试将对其进行两种内存限制情况下的性能测试，即内存远大于数据及内存远小于数据两种情况。同时，在相同条件下测试了 RocksDB 默认引擎和 MongoDB 默认引擎的性能作为对比。
 # 2 测试方式
 - 测试工具
   - [Terark DB BenchmarkTest (https://github.com/Terark/terarkdb-tests)](https://github.com/Terark/terarkdb-tests)
@@ -19,7 +19,7 @@
 - 测试使用的引擎
   - MongoDB 默认存储引擎 Wiredtiger
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 的默认引擎
-  - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 的 Terark 引擎
+  - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 引擎
 ## 2.1 硬件配置
 - Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
 - Kingston 16G @ 2133 MHz x4 (64G Total)
