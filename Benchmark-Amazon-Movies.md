@@ -42,8 +42,8 @@
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
 
 ## 3.2 数据远大于内存（内存 3GB）
-- TerarkDB 需要的内存只有 2.84G，略小于内存，不影响性能
-- RocksDB 被内存限制影响较大
+- TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
+- RocksDB、Wiredtiger 被内存限制影响较大
 
 ![Limited Read Memory Usage (GB)](images/amazon_movies_parser/Limited_Read_Memory_Usage(GB).png)
 
