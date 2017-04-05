@@ -6,7 +6,7 @@
   - 3.1 数据远小于内存（内存 64 GB）
   - 3.2 数据远大于内存（内存 3 GB）
 # 1 前言
-
+[TerarkDB](https://github.com/Terark/terarkdb) 是一种高效的数据存储引擎，本测试将对其进行两种内存限制情况下的性能测试，即内存远大于数据及内存远小于数据两种情况。同时，在相同条件下测试了 RocksDB 默认引擎和 MongoDB 默认引擎的性能作为对比。
 # 2 测试方式
 - 测试工具
   - [Terark DB BenchmarkTest (https://github.com/Terark/terarkdb-tests)](https://github.com/Terark/terarkdb-tests)
@@ -18,8 +18,8 @@
   - 平均每条数据大约 1 KB
 - 测试使用的引擎
   - MongoDB 默认存储引擎 Wiredtiger
-  - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb)
-  - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb)
+  - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 的默认引擎
+  - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 引擎
 ## 2.1 硬件配置
 - Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
 - Kingston 16G @ 2133 MHz x4 (64G Total)
@@ -29,23 +29,18 @@
 我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 - 内存受限情况，我们使用虚拟机达成
 - RocksDB 使用 use_universal_compaction 选项
+- RocksDB 在限制内存的情况下设置 cache_size=512M
 - WiredTiger 关闭 use_lsm 选项
 - TerarkDB 使用默认配置选项
 ## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
-
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size(GB).png)
-
 ![Unlimited Read Memory Usage (GB)](images/amazon_movies_parser/Unlimited_Read_Memory_Usage(GB).png)
-
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
-
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
-
 ![Limited Read Memory Usage (GB)](images/amazon_movies_parser/Limited_Read_Memory_Usage(GB).png)
-
 ![Read (QPS) Limited Memory](images/amazon_movies_parser/Read(QPS)_Limited_Memory.png)
 
