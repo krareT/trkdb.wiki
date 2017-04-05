@@ -37,9 +37,7 @@
 
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size(GB).png)
 
-![Read Memory Usage (GB)](images/amazon_movies_parser/Read_Memory_Usage(GB).png)
-
-- 后续所有测试都使用同一份数据
+![Unlimited Read Memory Usage (GB)](images/amazon_movies_parser/Unlimited_Read_Memory_Usage(GB).png)
 
 ![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
 
@@ -47,7 +45,7 @@
 - TerarkDB 需要的内存只有 2.84G，略小于内存，不影响性能
 - RocksDB 被内存限制影响较大
 
+![Limited Read Memory Usage (GB)](images/amazon_movies_parser/Limited_Read_Memory_Usage(GB).png)
+
 ![Read (QPS) Limited Memory](images/amazon_movies_parser/Read(QPS)_Limited_Memory.png)
-
-
 
