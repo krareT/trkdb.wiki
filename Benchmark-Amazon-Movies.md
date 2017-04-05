@@ -21,10 +21,10 @@
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb)
   - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb)
 ## 2.1 硬件配置
-- 
-- 
-- 
-- 
+- Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
+- Kingston 16G @ 2133 MHz x4 (64G Total)
+- SanDisk SD8SBAT256G1122 (256G SSD)
+- Ubuntu 16.04.2 LTS
 # 3 读性能
 我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 - 内存受限情况，我们使用虚拟机达成
