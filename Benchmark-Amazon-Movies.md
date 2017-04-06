@@ -39,7 +39,7 @@
 我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 
 - RocksDB、TerarkDB 内存受限情形我们使用 cgroup 实现
-- WiredTiger 的读文件操作直接通过 Linux 系统调用实现，无法使用 cgroup 限制其缓存，因此我们通过修改 Linux 内核参数直接限制系统可用内存约为 3 GB
+- WiredTiger 的读文件操作利用 Linux 系统的 read() 函数实现，这将导致文件被读入系统缓存中而对用户不可见，因此这部分内存开销无法使用 cgroup 限制。我们通过修改 Linux 内核参数直接限制系统可用内存约为 3 GB 来达到限制 WiredTigher 总内存开销的目的
 - RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
 - RocksDB、Wiredtiger 在限制内存的情况下设置 --cache_size=512M
 - WiredTiger 设置 --use_lsm=0
