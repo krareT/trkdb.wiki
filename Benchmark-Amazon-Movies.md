@@ -20,26 +20,29 @@
   - MongoDB 默认存储引擎 Wiredtiger
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 的默认引擎
   - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 引擎
-## 2.1 硬件配置
-- Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
-- Kingston 16G @ 2133 MHz x4 (64G Total)
-- SanDisk SD8SBAT256G1122 (256G SSD)
-- Ubuntu 16.04.2 LTS
-# 3 读性能
-我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
+## 2.1 测试平台
+  |      |                                          |
+  |-----:|:-----------------------------------------|
+  |   CPU| Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz|
+  |   内存| Samsumg 16G @ 1866 MHz x4 (64G Total)    |
+  |   硬盘| INTEL SSDSC2BP480G4 (480G SSD)           |
+  |操作系统| CentOS Linux release 7.3.1611 (Core)     |
+  |      |                                          |
+# 3 随机读取性能
+我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 - 内存受限情况，我们使用虚拟机达成
-- RocksDB 使用 use_universal_compaction 选项
-- RocksDB 在限制内存的情况下设置 cache_size=512M
+- RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
+- RocksDB、Wiredtiger 在限制内存的情况下设置 cache_size=512M
 - WiredTiger 关闭 use_lsm 选项
 - TerarkDB 使用默认配置选项
 ## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
-![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size(GB).png)
-![Unlimited Read Memory Usage (GB)](images/amazon_movies_parser/Unlimited_Read_Memory_Usage(GB).png)
-![Read (QPS) Unlimited Memory](images/amazon_movies_parser/Read(QPS)_Unlimited_Memory.png)
+![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size_(GB).png)
+![Read Memory Usage (GB) - Memory Unlimited](images/amazon_movies_parser/Read_Memory_Usage_(GB)_Memory_Unlimited.png)
+![Read (QPS) - Memory Unlimited](images/amazon_movies_parser/Read(QPS)_Memory_Unlimited.png)
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
-![Read (QPS) Limited Memory](images/amazon_movies_parser/Read(QPS)_Limited_Memory.png)
+![Read (QPS) - Memory Limited (3GB)](images/amazon_movies_parser/Read(QPS)_Memory_Limited_(3GB).png)
 
