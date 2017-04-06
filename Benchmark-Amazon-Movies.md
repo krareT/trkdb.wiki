@@ -39,10 +39,10 @@
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size_(GB).png)
-![Read Memory Usage (GB) - Memory Unlimited](images/amazon_movies_parser/Read_Memory_Usage_(GB)_Memory_Unlimited.png)
-![Read (QPS) - Memory Unlimited](images/amazon_movies_parser/Read(QPS)_Memory_Unlimited.png)
+![Memory Usage (GB) - Memory Unlimited](images/amazon_movies_parser/Memory_Usage_(GB)_Memory_Unlimited.png)
+![Random Read (QPS) - Memory Unlimited](images/amazon_movies_parser/Random_Read(QPS)_Memory_Unlimited.png)
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
-![Read (QPS) - Memory Limited (3GB)](images/amazon_movies_parser/Read(QPS)_Memory_Limited_(3GB).png)
+![Random Read (QPS) - Memory Limited (3GB)](images/amazon_movies_parser/Random_Read(QPS)_Memory_Limited_(3GB).png)
 
