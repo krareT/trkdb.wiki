@@ -5,8 +5,13 @@
 - 3 读性能
   - 3.1 数据远小于内存（内存 64 GB）
   - 3.2 数据远大于内存（内存 3 GB）
+
 # 1 前言
-[TerarkDB](https://github.com/Terark/terarkdb) 是一种高效的数据存储引擎，本测试将对其进行两种内存限制情况下的性能测试，即内存远大于数据及内存远小于数据两种情况。同时，在相同条件下测试了 RocksDB 默认引擎和 MongoDB 默认引擎的性能作为对比。
+基于 [Terark](https://terark.com/zh/index) 的可检索压缩技术（Searchable Compression Technology）研发的 [TerarkDB](https://github.com/Terark/terarkdb) 是一款高压缩，快速随机访问的存储引擎，同时为读多写少的场景进行了单独优化。本测试针对其在两种内存限制情况下性能进行测试，即内存远大于数据及内存远小于数据两种内存限制情形。同时，在相同条件下测试了 RocksDB 默认引擎和 MongoDB 
+默认引擎的性能作为对比。
+
+由于本测试是针对存储引擎本身而不是针对数据库的，因此减少了上层开销的干扰，更加清晰地展现了三者之间在不同条件下表现出的性能的差距。同时，我们也做了针对数据库的 [MySQL on TerarkDB](https://github.com/Terark/mysql-on-terarkdb.git) 和 [Mongo on TerarkDB](https://github.com/Terark/mongo-on-terarkdb.git) 的测试。
+
 # 2 测试方式
 - 测试工具
   - [Terark DB BenchmarkTest (https://github.com/Terark/terarkdb-tests)](https://github.com/Terark/terarkdb-tests)
@@ -20,7 +25,10 @@
   - MongoDB 默认存储引擎 Wiredtiger
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 的默认引擎
   - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 引擎
+
 ## 2.1 测试平台
+  - 测试平台软硬件配置：
+
   |      |                                          |
   |-----:|:-----------------------------------------|
   |   CPU| Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz|
@@ -28,19 +36,23 @@
   |   硬盘| INTEL SSDSC2BP480G4 (480G SSD)           |
   |操作系统| CentOS Linux release 7.3.1611 (Core)     |
   |      |                                          |
+
 # 3 随机读取性能
 我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
+
 - 内存受限情况，我们使用虚拟机达成
 - RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
 - RocksDB、Wiredtiger 在限制内存的情况下设置 cache_size=512M
 - WiredTiger 关闭 use_lsm 选项
 - TerarkDB 使用默认配置选项
+
 ## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用：
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size_(GB).png)
 ![Memory Usage (GB) - Memory Unlimited](images/amazon_movies_parser/Memory_Usage_(GB)_Memory_Unlimited.png)
 ![Random Read (QPS) - Memory Unlimited](images/amazon_movies_parser/Random_Read(QPS)_Memory_Unlimited.png)
+
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
