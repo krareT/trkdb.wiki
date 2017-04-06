@@ -28,23 +28,21 @@
 
 ## 2.1 测试平台
   - 测试平台软硬件配置：
-
-  |      |                                          |
-  |-----:|:-----------------------------------------|
-  |   CPU| Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz|
-  |   内存| Samsumg 16G @ 1866 MHz x4 (64G Total)    |
-  |   硬盘| INTEL SSDSC2BP480G4 (480G SSD)           |
-  |操作系统| CentOS Linux release 7.3.1611 (Core)     |
-  |      |                                          |
+<table border="0">
+<tr><td align="right">CPU</td><td align="left">Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 (共 16 核 32 线程)</td></tr>
+<tr><td align="right">内存</td><td align="left">Samsumg 16G @ 1866 MHz x4 (共 64 GB)</td></tr>
+<tr><td align="right">硬盘</td><td align="left">INTEL SSDSC2BP480G4 (480 GB SSD)</td></tr>
+<tr><td align="right">操作系统</td><td align="left">CentOS Linux release 7.3.1611 (Core)</td></tr>
+</table>
 
 # 3 随机读取性能
 我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 
 - RocksDB、TerarkDB 内存受限情形我们使用 cgroup 实现
-- WiredTiger 的缓存直接通过 Linux 系统调用实现，无法使用 cgroup 限制，因此我们通过修改 Linux 内核参数限制系统可用内存约为 3 GB
+- WiredTiger 的缓存直接通过 Linux 系统调用实现，无法直接使用 cgroup 限制，因此我们通过修改 Linux 内核参数来限制系统可用内存约为 3 GB
 - RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
-- RocksDB、Wiredtiger 在限制内存的情况下设置 cache_size=512M
-- WiredTiger 关闭 use_lsm 选项
+- RocksDB、Wiredtiger 在限制内存的情况下设置 --cache_size=512M
+- WiredTiger 设置 --use_lsm=0
 - TerarkDB 使用默认配置选项
 
 ## 3.1 数据远小于内存（内存 64GB）
