@@ -10,7 +10,7 @@
 基于 [Terark](https://terark.com/zh/index) 的可检索压缩技术（Searchable Compression Technology）研发的 [TerarkDB](https://github.com/Terark/terarkdb) 是一款高压缩，快速随机访问的存储引擎，同时为读多写少的场景进行了单独优化。本测试针对其在两种内存限制情况下性能进行测试，即内存远大于数据及内存远小于数据两种内存限制情形。同时，在相同条件下测试了 Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 引擎和 MongoDB 
 默认引擎 [WiredTiger](https://github.com/wiredtiger/wiredtiger) 的性能作为对比。
 
-由于本测试是针对存储引擎本身而不是针对数据库的，因此减少了上层开销的干扰，更加清晰地展现了三者之间在不同内存限制条件下表现出的性能的差距。同时，我们也做了针对 [MySQL 数据库](https://github.com/Terark/mysql-on-terarkdb)和 [Mongo 数据库](https://github.com/Terark/mongo-on-terarkdb)的测试。
+由于本测试是针对**存储引擎**本身而不是针对数据库的，因此减少了上层开销的干扰，更加清晰地展现了三者之间在不同内存限制条件下表现出的性能的差距。同时，我们也做了针对 [MySQL 数据库](https://github.com/Terark/mysql-on-terarkdb)和 [Mongo 数据库](https://github.com/Terark/mongo-on-terarkdb)的测试。
 
 # 2 测试方式
 - 测试工具
