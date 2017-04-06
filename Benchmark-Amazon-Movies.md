@@ -20,13 +20,16 @@
   - MongoDB 默认存储引擎 Wiredtiger
   - Facebook 的 [RocksDB](https://github.com/facebook/rocksdb) 的默认引擎
   - Terark 的 [TerarkDB](https://github.com/Terark/terarkdb) 引擎
-## 2.1 硬件配置
-- Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz
-- Samsumg 16G @ 1866 MHz x4 (64G Total)
-- INTEL SSDSC2BP480G4 (480G SSD)
-- CentOS Linux release 7.3.1611 (Core)
-# 3 读性能
-我们在开始读性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
+## 2.1 测试平台
+  |      |                                          |
+  |-----:|:-----------------------------------------|
+  |   CPU| Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz|
+  |   内存| Samsumg 16G @ 1866 MHz x4 (64G Total)    |
+  |   硬盘| INTEL SSDSC2BP480G4 (480G SSD)           |
+  |操作系统| CentOS Linux release 7.3.1611 (Core)     |
+  |      |                                          |
+# 3 随机读取性能
+我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 - 内存受限情况，我们使用虚拟机达成
 - RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
 - RocksDB、Wiredtiger 在限制内存的情况下设置 cache_size=512M
