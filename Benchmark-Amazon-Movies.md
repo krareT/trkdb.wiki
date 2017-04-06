@@ -39,14 +39,14 @@
 我们在开始随机读取性能测试之前，首先批量的将所有数据写入数据库，然后重启服务器后开始测试。
 
 - RocksDB、TerarkDB 内存受限情形我们使用 cgroup 实现
-- WiredTiger 的缓存直接通过 Linux 系统调用实现，无法直接使用 cgroup 限制，因此我们通过修改 Linux 内核参数来限制系统可用内存约为 3 GB
+- WiredTiger 的读文件操作直接通过 Linux 系统调用实现，无法使用 cgroup 限制其缓存，因此我们通过修改 Linux 内核参数直接限制系统可用内存约为 3 GB
 - RocksDB 设置 --use_universal_compaction=0 --bloom_bits=8 --block_size=4K 
 - RocksDB、Wiredtiger 在限制内存的情况下设置 --cache_size=512M
 - WiredTiger 设置 --use_lsm=0
 - TerarkDB 使用默认配置选项
 
 ## 3.1 数据远小于内存（内存 64GB）
-- 以下为数据压缩后大小与内存占用：
+- 以下为数据压缩后大小与内存占用
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
 ![Data Storage Size (GB)](images/amazon_movies_parser/Data_Storage_Size_(GB).png)
 ![Memory Usage (GB) - Memory Unlimited](images/amazon_movies_parser/Memory_Usage_(GB)_Memory_Unlimited.png)
