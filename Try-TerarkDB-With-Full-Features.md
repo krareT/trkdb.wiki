@@ -22,6 +22,10 @@
 [Our fork of rocksdb](https://github.com/terark/rocksdb)
 <BR>We slightly changed rocksdb to support two-pass scan for building SSTable.
 
+To compile `our RocksDB`, you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
+
+`Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
+
 ### RocksDB utility tools for TerarkDB (terark-zip-rocksdb)
 
 In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:

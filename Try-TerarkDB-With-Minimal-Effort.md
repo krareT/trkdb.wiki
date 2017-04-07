@@ -19,7 +19,9 @@ The modified RocksDB is completely compatible with official RocksDB and you don'
 ### 3.1. Compile Our Modified RocksDB
 We have changed RocksDB a little bit to fit our algorithms:
 
-[https://github.com/terark/rocksdb](https://github.com/terark/rocksdb)
+[https://github.com/terark/rocksdb](https://github.com/terark/rocksdb), to compile `our RocksDB`, you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
+
+`Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
 
 If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
 
