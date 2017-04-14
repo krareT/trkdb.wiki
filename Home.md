@@ -33,6 +33,6 @@ TerarkDB has [our fork of rocksdb](https://github.com/Terark/rocksdb) as a submo
   * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
   * You can [download](https://github.com/Terark/terarkdb) the precompiled binary library of this software
 
-## Contacts
+## 5. Contacts
 - [Terark.com](http://www.terark.com)
 - contact@terark.com
