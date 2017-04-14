@@ -8,7 +8,7 @@ TerarkDB is a product of [Terark](http://www.terark.com), it is basically a Rock
 By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
 
-## 2. Try TerarkDB
+## 1. Try TerarkDB
 - [[Command Line Tools | Command Line Tools]]
   - If you want to experience TerarkDB's algorithms on your own dataset.
 - [[Try TerarkDB With Minimal Effort | Try TerarkDB With Minimal Effort]]
@@ -16,23 +16,23 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
   - If you want to try TerarkDB's full features (e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
-## 3. Tuning Guide
+## 2. Tuning Guide
 
 [[Tuning Guide]]
 
-## 4. License
+## 3. License
 This software is open source.
 
-### 4.1. submodule rocksdb
+### 3.1. submodule rocksdb
 TerarkDB has [our fork of rocksdb](https://github.com/Terark/rocksdb) as a submodule, this submodule rocksdb can be compiled by yourself.
 [License of submodule rocksdb](https://github.com/Terark/rocksdb/blob/master/LICENSE) is same as offical rocksdb(BSD clause 3).
 
-### 4.2. submodule terark-zip-rocksdb
+### 3.2. submodule terark-zip-rocksdb
 [submodule terark-zip-rocksdb's open source license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
   * You can read or redistribute or use the source code under Apache 2.0 license
   * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
   * You can [download](https://github.com/Terark/terarkdb) the precompiled binary library of this software
 
-## 5. Contacts
+## 4. Contacts
 - [Terark.com](http://www.terark.com)
 - contact@terark.com
