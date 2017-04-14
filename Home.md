@@ -1,4 +1,4 @@
-# TerarkDB Documentation
+# 1. TerarkDB Documentation
 
 World's fastest storage engine with best compression, powered by Terark searchable compression technologies. Built for general purpose, optimized for read heavy scenarios.
 
@@ -8,7 +8,7 @@ TerarkDB is a product of [Terark](http://www.terark.com), it is basically a Rock
 By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
 
-## Try TerarkDB
+## 2. Try TerarkDB
 - [[Command Line Tools | Command Line Tools]]
   - If you want to experience TerarkDB's algorithms on your own dataset.
 - [[Try TerarkDB With Minimal Effort | Try TerarkDB With Minimal Effort]]
@@ -16,18 +16,18 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
   - If you want to try TerarkDB's full features (e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
-## Tuning Guide
+## 3. Tuning Guide
 
 [[Tuning Guide]]
 
-## License
+## 4. License
 This software is open source.
 
-## submodule rocksdb
+### 4.1. submodule rocksdb
 TerarkDB has [our fork of rocksdb](https://github.com/Terark/rocksdb) as a submodule, this submodule rocksdb can be compiled by yourself.
 [License of submodule rocksdb](https://github.com/Terark/rocksdb/blob/master/LICENSE) is same as offical rocksdb(BSD clause 3).
 
-## submodule terark-zip-rocksdb
+### 4.2. submodule terark-zip-rocksdb
 [submodule terark-zip-rocksdb's open source license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
   * You can read or redistribute or use the source code under Apache 2.0 license
   * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
