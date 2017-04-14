@@ -21,7 +21,6 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 [[Tuning Guide]]
 
 ## License
-
 This software is open source.
 
 ## submodule rocksdb
