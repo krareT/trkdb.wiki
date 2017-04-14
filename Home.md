@@ -21,7 +21,18 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 [[Tuning Guide]]
 
 ## License
-Though our core algorithms are proprietary and require a commercial license to be used in production, the connectors with RocksDB are open source under the AGPL license.
+
+This software is open source.
+
+## submodule rocksdb
+TerarkDB has [our fork of rocksdb](https://github.com/Terark/rocksdb) as a submodule, this submodule rocksdb can be compiled by yourself.
+[License of submodule rocksdb](https://github.com/Terark/rocksdb/blob/master/LICENSE) is same as offical rocksdb(BSD clause 3).
+
+## submodule terark-zip-rocksdb
+[submodule terark-zip-rocksdb's open source license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
+  * You can read or redistribute or use the source code under Apache 2.0 license
+  * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
+  * You can [download](https://github.com/Terark/terarkdb) the precompiled binary library of this software
 
 ## Contacts
 - [Terark.com](http://www.terark.com)
