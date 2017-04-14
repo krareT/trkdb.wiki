@@ -1,4 +1,4 @@
-# 1. TerarkDB Documentation
+# TerarkDB Documentation
 
 World's fastest storage engine with best compression, powered by Terark searchable compression technologies. Built for general purpose, optimized for read heavy scenarios.
 
