@@ -9,8 +9,6 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 
 
 ## 1. Try TerarkDB
-- [[Command Line Tools | Command Line Tools]]
-  - If you want to experience TerarkDB's algorithms on your own dataset.
 - [[Try TerarkDB With Minimal Effort | Try TerarkDB With Minimal Effort]]
   - If you want to try TerarkDB the quickest way, do not need to re-compile your existing application.
 - [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
