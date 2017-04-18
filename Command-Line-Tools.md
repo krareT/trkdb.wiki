@@ -2,6 +2,7 @@
 
 We have a couple of command line tools for you to experience our algorithms. With these convenient tools you don't need to write any code.
 
+[Terark Wiki Full Documentation](https://github.com/Terark/terark-wiki-en/blob/master/tools/tools.md)
 
 ## Downloads
 You can download the package from [Terark Downloads](http://www.terark.com/download/tools/latest):
