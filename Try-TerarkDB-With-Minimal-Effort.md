@@ -1,5 +1,8 @@
 # Try TerarkDB With Minimal Effort
 
+**Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+
+
 ## Steps to try TerarkDB
 - Compile RocksDB
 - Download TerarkDB's plugin
@@ -57,8 +60,6 @@ lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-d.so -> li
 lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
 ```
 
-** Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
-
 ### 3.3. Enable Terark Algorithms
 If you don't enable Terark algorithms, the TerarkDB will works just like the official RocksDB, as we mentioned before.
 
@@ -66,7 +67,7 @@ To enable Terark algorithms, you need to set these environment variables:
 
 ```bash
 env LD_LIBRARY_PATH=/path/to/terocks/lib:$LD_LIBRARY_PATH \
-    LD_PRELOAD=libterark-zip-rocksdb-trial-r.so:libterark-core-r.so:libterark-fsa-r.so:libterark-zbs-r.so \
+    LD_PRELOAD=libterark-zip-rocksdb-r.so:libterark-core-r.so:libterark-fsa-r.so:libterark-zbs-r.so \
     TerarkZipTable_localTempDir=/path/to/some/temp/dir \
     TerarkZipTable_indexNestLevel=2 \
     TerarkZipTable_indexCacheRatio=0.005 \
