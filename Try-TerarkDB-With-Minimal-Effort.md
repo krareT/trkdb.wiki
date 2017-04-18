@@ -26,18 +26,18 @@ If you have a modified RocksDB too, you can simply merge our version into yours 
 **Notice that, if you don't enable TerarkDB's features, it works the same as official RocksDB.**
 
 ### 3.2. Download Dependencies
-TerarkDB depends on a few `so` libraries. We've packaged them into `terark-zip-rocksdb-trial-XXX.tgz`. You can download it here:
+TerarkDB depends on a few `so` libraries. We've packaged them into `terark-zip-rocksdb-XXX.tgz`. You can download it here:
 
-- terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-1.tgz
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-bmi2-1.tgz
 <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-trial-Linux-x86_64-g++-5.4-bmi2-0.tgz
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-bmi2-0.tgz
 <BR>bmi2-0 means this software can run on older CPU (but the CPU must support popcnt)
 - [Download Links](http://www.terark.com/download/terarkdb/latest)
 
 The downloaded package contains all dependencies you need as below:
 
 ```
-$ ls -l pkg/terark-zip-rocksdb-trial-Linux-x86_64-g++-4.8-bmi2-1/lib
+$ ls -l pkg/terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
 total 60552
 lrwxrwxrwx. 1 wheel wheel       27 Feb 15 11:31 libterark-core-d.so -> libterark-core-g++-4.8-d.so
 -rwxrwxr-x. 1 wheel wheel  6122760 Feb 15 11:31 libterark-core-g++-4.8-d.so
@@ -51,13 +51,13 @@ lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:31 libterark-zbs-d.so -> libterark-
 -rwxrwxr-x. 1 wheel wheel  3792368 Feb 15 11:31 libterark-zbs-g++-4.8-d.so
 -rwxrwxr-x. 1 wheel wheel   608784 Feb 15 11:32 libterark-zbs-g++-4.8-r.so
 lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:32 libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-trial-d.so -> libterark-zip-rocksdb-trial-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  4724184 Feb 15 13:47 libterark-zip-rocksdb-trial-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  4301744 Feb 15 13:47 libterark-zip-rocksdb-trial-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-trial-r.so -> libterark-zip-rocksdb-trial-g++-4.8-r.so
+lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
+-rwxrwxr-x. 1 wheel wheel  4724184 Feb 15 13:47 libterark-zip-rocksdb-g++-4.8-d.so
+-rwxrwxr-x. 1 wheel wheel  4301744 Feb 15 13:47 libterark-zip-rocksdb-g++-4.8-r.so
+lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
 ```
 
-**WARNING: In the trial version, we randomly discard 0.1% of all data during SSTable build, so you can run benchmark, but please do not use it in production. For production use, contact us to get a commercial license.**
+** Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
 
 ### 3.3. Enable Terark Algorithms
 If you don't enable Terark algorithms, the TerarkDB will works just like the official RocksDB, as we mentioned before.
