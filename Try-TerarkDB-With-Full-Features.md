@@ -1,5 +1,8 @@
 # Try TerarkDB With Full Features
 
+**Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+
+
 ## 1. Introduction
 `TerarkZipTable` is a SSTable(Static Sorted Table) implementation of RocksDB.
 
@@ -11,10 +14,10 @@
 *NOTE : If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort|Try TerarkDB With Minimal Effort]]*
 
 
-## 3. Download the precompiled trial version
-- terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-1.tgz
+## 3. Download the precompiled package
+- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-bmi2-1.tgz
   <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-trial-Linux-x86\_64-g++-5.4-bmi2-0.tgz
+- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-bmi2-0.tgz
   <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
 - [Downloads](http://www.terark.com/download/terarkdb/latest)
 
@@ -38,8 +41,8 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
 - User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
-- In the trial version, we will randomly discard 0.1% of all data during SSTable build for now, so you
-  can run tests for benchmark, but you can not use terark-zip-rocksdb in production.
+- The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.
+
 
 ## 5. Cautions & Notes
 - If calling `rocksdb::DB::Open()` with column families, you must set `table_factory` for each `ColumnFamilyDescriptor`
@@ -65,7 +68,7 @@ CXXFLAGS += -I/path/to/terark-zip-rocksdb/src
 - Linker flags
 ```makefile
 LDFLAGS += -L/path/to/terark-zip-rocksdb-lib
-LDFLAGS += -lterark-zip-rocksdb-r # trial version: -lterark-zip-rocksdb-trial-r
+LDFLAGS += -lterark-zip-rocksdb-r
 LDFLAGS += -lterark-zbs-r -lterark-fsa-r -lterark-core-r
 ```
 
