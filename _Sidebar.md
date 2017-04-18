@@ -2,7 +2,6 @@ Table of Contents
 
 - [[Home|Home]]
 - Try TerarkDB
-  - [[Command Line Tools | Command Line Tools]]
   - [[Quick Start|Try TerarkDB With Minimal Effort]]
   - [[Using Full Features|Try TerarkDB With Full Features]]
 - Developer's Guide
