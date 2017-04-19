@@ -25,8 +25,8 @@ TerarkDB has two components(submodule):
 - [Our modified rocksdb](https://github.com/terark/rocksdb)
   - You can compile our modified rocksdb by yourself
 - [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
-  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest) to use `TerarkZipTable`**
-  - Without terark-zip-rocksdb, our modified rocksdb works exactly the same as official rocksdb
+  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)** to use `TerarkZipTable`
+  - Without `TerarkZipTable`, our modified rocksdb works exactly the same as official rocksdb
 
 ## 4. License
 This software is open source.
