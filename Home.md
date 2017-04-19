@@ -9,24 +9,22 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 
 **Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
+## 1. Install
+TerarkDB has two components(submodule):
+- Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
+- [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
+  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)** to use `TerarkZipTable`
+  - Without `TerarkZipTable`, our modified rocksdb works exactly the same as official rocksdb
 
-## 1. Try TerarkDB
+## 2. Try TerarkDB
 - [[Try TerarkDB With Minimal Effort]]
   - If you want to try TerarkDB the quickest way, do not need to re-compile your existing application.
 - [[Try TerarkDB With Full Features]]
   - If you want to try TerarkDB's full features (e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
-## 2. Tuning Guide
+## 3. Tuning Guide
 
 [[Tuning Guide]]
-
-## 3. Install
-TerarkDB has two components(submodule):
-- [Our modified rocksdb](https://github.com/terark/rocksdb)
-  - You can compile our modified rocksdb by yourself
-- [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
-  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)** to use `TerarkZipTable`
-  - Without `TerarkZipTable`, our modified rocksdb works exactly the same as official rocksdb
 
 ## 4. License
 This software is open source.
