@@ -21,13 +21,15 @@
   <BR>`bmi2-0` means this software can run on older CPU(but the CPU must support popcnt)
 - [Downloads](http://www.terark.com/download/terarkdb/latest)
 
-## 4. Must use our fork of rocksdb
-[Our fork of rocksdb](https://github.com/terark/rocksdb)
-<BR>We slightly changed rocksdb to support two-pass scan for building SSTable.
-
-To compile `our RocksDB`, you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
+## 4. Our Modified RocksDB
+### 4.1. Compile
+We [changed RocksDB](https://github.com/terark/rocksdb) a little bit to fit our algorithms, to compile [our RocksDB](https://github.com/terark/rocksdb), you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
 
 `Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
+
+If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
+
+**Notice that, if you don't enable TerarkDB's features, it works the same as official RocksDB.**
 
 ### RocksDB utility tools for TerarkDB (terark-zip-rocksdb)
 
