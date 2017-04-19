@@ -1,6 +1,6 @@
 # Try TerarkDB With Minimal Effort
 
-**Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+**Warning: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
 
 
 ## Steps to try TerarkDB
