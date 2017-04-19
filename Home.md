@@ -22,11 +22,11 @@ Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
 </pre>
 </li>
 <li>
-[Download precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)
+<a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a>
   <ul>
    <li>You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
    </li>
-   <li>Without `terark-zip-rocksdb`, our modified rocksdb works exactly the same as official rocksdb
+   <li>Without <code>terark-zip-rocksdb</code>, our modified rocksdb works exactly the same as official rocksdb
    </li>
   </ul>
 </li>
