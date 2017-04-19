@@ -144,4 +144,4 @@ We implemented a `SSTable` of RocksDB, and named it as `TerarkZipTable`. With th
 
 
 ## 5. More
-`TerarkZipTable` actually provides more granular control on TerarkDB. If you want to know more about it, you need to include our header files and that means you need to re-compile your application. In that case, please refer to [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]]
+`TerarkZipTable` actually provides more granular control on TerarkDB. If you want to know more about it, you need code changes for configuring TerarkDB and re-compile your application, refer to [[Try TerarkDB With Full Features|Try TerarkDB With Full Features]].
