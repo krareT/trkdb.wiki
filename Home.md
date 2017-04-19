@@ -12,7 +12,7 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 ## 1. Compile and Download
 <ul>
 <li>
-Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
+Compile <a href="https://github.com/terark/rocksdb">our modified rocksdb</a> by yourself
 <pre>
   git clone https://github.com/terark/terarkdb.git
   cd  terarkdb
