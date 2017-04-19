@@ -22,11 +22,11 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 
 ## 3. Install
 TerarkDB has two components(submodule):
-- [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
-  - You need to downloads [precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest) to use `TerarkZipTable`
 - [Our modified rocksdb](https://github.com/terark/rocksdb)
   - You can compile our modified rocksdb by yourself
-  - Without [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb), our modified rocksdb works exactly the same as official rocksdb
+- [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
+  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest) to use `TerarkZipTable`**
+  - Without terark-zip-rocksdb, our modified rocksdb works exactly the same as official rocksdb
 
 ## 4. License
 This software is open source.
