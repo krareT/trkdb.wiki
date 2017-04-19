@@ -7,7 +7,7 @@ TerarkDB is a product of [Terark](http://www.terark.com), it is basically a Rock
 
 By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
-**Warning: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 
 ## 1. Try TerarkDB
