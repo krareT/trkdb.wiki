@@ -1,6 +1,6 @@
 # Try TerarkDB With Full Features
 
-**Waring: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 
 ## 1. Introduction
@@ -11,14 +11,14 @@
 - People who need more granular control on `SSTable` (Requires code changes in your application).
 - People who want to know more details about `TerarkZipTable` (Our implementation of `SSTable`).
 
-*NOTE : If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort|Try TerarkDB With Minimal Effort]]*
+*NOTE : If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort]]*
 
 
 ## 3. Download the precompiled package
-- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-bmi2-1.tgz
-  <BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-bmi2-0.tgz
-  <BR>bmi2-0 means this software can run on older CPU(but the CPU must support popcnt)
+- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-1`.tgz
+  <BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
+- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-0`.tgz
+  <BR>`bmi2-0` means this software can run on older CPU(but the CPU must support popcnt)
 - [Downloads](http://www.terark.com/download/terarkdb/latest)
 
 ## 4. Must use our fork of rocksdb
@@ -41,7 +41,7 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
 - User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
-- The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.
+- Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license.
 
 
 ## 5. Cautions & Notes

@@ -1,6 +1,6 @@
 # Try TerarkDB With Minimal Effort
 
-**Warning: The current release is only for trial, it will expire in one month, do not use it in production. For production use, please contact us to get a commercial license.**
+**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 
 ## Steps to try TerarkDB
@@ -135,8 +135,8 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
   - If this var is larger than physical CPU number, it is reset to the physical CPU number.
   - If this var is `0`, TerarkDB will not use `pipeline`, and each SST's compression is running in the calling thread. 
 
-### 3.4. Restart Your Application
-That's it, now you can restart your application and try everything you want.
+### 3.4. Launch Your Application
+That's it, now you can Launch your application and try everything you want.
 
 
 ## 4. Background Knowledge
