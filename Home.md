@@ -10,18 +10,27 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 **Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 ## 1. Compile and Download
-- Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
-```bash
-        git clone https://github.com/terark/terarkdb.git
-        cd  terarkdb
-        git submodule init
-        git submodule update
-        make -C rocksdb shared_lib DEBUG_LEVEL=0
-```
-
-- **[Download precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)**
-  - You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
-  - Without `terark-zip-rocksdb`, our modified rocksdb works exactly the same as official rocksdb
+<ul>
+<li>
+Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
+<pre>
+  git clone https://github.com/terark/terarkdb.git
+  cd  terarkdb
+  git submodule init
+  git submodule update
+  make -C rocksdb shared_lib DEBUG_LEVEL=0
+</pre>
+</li>
+<li>
+[Download precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)
+  <ul>
+   <li>You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
+   </li>
+   <li>Without `terark-zip-rocksdb`, our modified rocksdb works exactly the same as official rocksdb
+   </li>
+  </ul>
+</li>
+</ul>
 
 ## 2. Try TerarkDB
 - [[Try TerarkDB With Minimal Effort]]
