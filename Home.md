@@ -9,12 +9,18 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 
 **Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
-## 1. Install
-TerarkDB has two components(submodule):
+## 1. Compile and Download
 - Compile [our modified rocksdb](https://github.com/terark/rocksdb) by yourself
-- [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb)(Implements SST `TerarkZipTable`)
-  - You need to downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)** to use `TerarkZipTable`
-  - Without `TerarkZipTable`, our modified rocksdb works exactly the same as official rocksdb
+```bash
+git clone https://github.com/terark/terarkdb.git
+cd  terarkdb
+git submodule init
+git submodule update
+make -C rocksdb shared_lib DEBUG_LEVEL=0
+```
+- Downloads **[precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)**
+  - You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
+  - Without `terark-zip-rocksdb`, our modified rocksdb works exactly the same as official rocksdb
 
 ## 2. Try TerarkDB
 - [[Try TerarkDB With Minimal Effort]]
