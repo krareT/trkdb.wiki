@@ -18,7 +18,7 @@
 - terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-1`.tgz
   <BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
 - terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-0`.tgz
-  <BR>`bmi2-0` means this software can run on older CPU(but the CPU must support popcnt)
+  <BR>`bmi2-0` means this software can run on older CPU(but the CPU must support popcnt & SSE4.2)
 - [Downloads](http://www.terark.com/download/terarkdb/latest)
 
 ## 4. Our Modified RocksDB
