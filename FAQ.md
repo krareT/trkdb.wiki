@@ -56,7 +56,7 @@ On TPC-H lineitem data with unlimited memory (row len 615 bytes, key len 23 byte
 - For key, ~10MB/s on Xeon 2630 v3, up to ~80MB/s on a different data set.
 - For value, ~500 MB/s on Xeon 2630 v3, up to ~7GB/s on a different data set.
 
-As a general rule, below showing the magnitude of performance:
+As a general rule, below showing the relative comparable magnitudes of read speed:
 - When Memory is <strong>slightly</strong> limited
 <table>
 <tr>
