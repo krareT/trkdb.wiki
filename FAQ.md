@@ -60,37 +60,32 @@ As a general rule, below showing the magnitude of performance:
 - When Memory is <strong>slightly</strong> limited
 <table>
 <tr>
-<th colspan="2">
-Memory is <strong>slightly</strong> limited
-</th>
-<th>
-Speed
-</th>
-<th colspan="2">
-Description
-</th>
+  <th>DB</th>
+  <th>Read mode</th>
+  <th>Speed</th>
+  <th colspan="2">Description</th>
 </tr>
 <tr>
   <th rowspan="2">TerarkDB</th>
-  <td>sequential read</td>
+  <td>sequential</td>
   <td align="right">150</td>
   <td rowspan="2">all data exactly in memory<br/>no page cache miss</td>
   <td>CPU Cache & TLB miss is <strong>medium</strong></td>
 </tr>
 <tr>
-  <td>random read</td>
+  <td>random</td>
   <td align="right">100</td>
   <td>CPU Cache & TLB miss is <strong>heavy</strong></td>
 </tr>
 <tr>
   <th rowspan="2">Other DB</th>
-  <td>sequential read</td>
+  <td>sequential</td>
   <td align="right">1000</td>
   <td colspan="2">hot data always fit in cache</td>
 </tr>
 <tr>
-  <td>random read</td>
-  <td align="right">1</td>
+  <td>random</td>
+  <td align="right">3</td>
   <td colspan="2">no hot data, heavy cache miss</td>
 </tr>
 </table>
@@ -99,35 +94,30 @@ Description
 
 <table>
 <tr>
-<th colspan="2">
-Memory is <strong>extremely</strong> limited
-</th>
-<th>
-Speed
-</th>
-<th>
-Description
-</th>
+  <th>DB</th>
+  <th>Read mode</th>
+  <th>Speed</th>
+  <th>Description</th>
 </tr>
 <tr>
   <th rowspan="2">TerarkDB</th>
-  <td>sequential read</td>
+  <td>sequential</td>
   <td align="right">100</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
-  <td>random read</td>
+  <td>random</td>
   <td align="right">10</td>
   <td>no hot data, heavy cache miss</td>
 </tr>
 <tr>
   <th rowspan="2">Other DB</th>
-  <td>sequential read</td>
+  <td>sequential</td>
   <td align="right">1000</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
-  <td>random read</td>
+  <td>random</td>
   <td align="right">1</td>
   <td>no hot data, <strong>very</strong> heavy cache miss</td>
 </tr>
