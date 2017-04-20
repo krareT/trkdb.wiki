@@ -49,13 +49,91 @@ For values, the total length of compressed values can not exceeds 128PB(practica
 People will unlikely to generate such large single SSTable and hit the limit, and TerarkDB will finish such large SSTable and create a new SSTable.
 
 ## 12. What is the random and sequential read speed?
-It depends on the data set. 
+It depends on the data set and memory limit.
 
-Sequential read speed is a little faster than random read.
-On TPC-H lineitem data (row len 615 bytes, key len 23 bytes, text field length 512 bytes), for a SINGLE thread:
+On TPC-H lineitem data with unlimited memory (row len 615 bytes, key len 23 bytes, text field length 512 bytes), for a SINGLE thread:
 
 - For key, ~10MB/s on Xeon 2630 v3, up to ~80MB/s on a different data set.
 - For value, ~500 MB/s on Xeon 2630 v3, up to ~7GB/s on a different data set.
+
+As a general rule, below showing the magnitude of performance:
+
+<table>
+<tr>
+<th colspan="2">
+Memory is <strong>slightly</strong> limited
+</th>
+<th>
+Speed
+</th>
+<th>
+Description
+</th>
+</tr>
+<tr>
+  <th rowspan="2">TerarkDB</th>
+  <td>sequential read</td>
+  <td align="right">150</td>
+  <td>all data exactly in memory, no page cache miss</td>
+</tr>
+<tr>
+  <td>random read</td>
+  <td align="right">100</td>
+  <td>all data exactly in memory, heavy CPU Cache & TLB miss</td>
+</tr>
+<tr>
+  <th rowspan="2">Other DB</th>
+  <td>sequential read</td>
+  <td align="right">1000</td>
+  <td>hot data always fit in cache</td>
+</tr>
+<tr>
+  <td>random read</td>
+  <td align="right">1</td>
+  <td>no hot data, heavy cache miss</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th colspan="2">
+Memory is <strong>extremely</strong> limited
+</th>
+<th>
+Speed
+</th>
+<th>
+Description
+</th>
+</tr>
+<tr>
+  <th rowspan="2">TerarkDB</th>
+  <td>sequential read</td>
+  <td align="right">100</td>
+  <td>hot data always fit in cache</td>
+</tr>
+<tr>
+  <td>random read</td>
+  <td align="right">10</td>
+  <td>no hot data, heavy cache miss</td>
+</tr>
+<tr>
+  <th rowspan="2">Other DB</th>
+  <td>sequential read</td>
+  <td align="right">1000</td>
+  <td>hot data always fit in cache</td>
+</tr>
+<tr>
+  <td>random read</td>
+  <td align="right">1</td>
+  <td>no hot data, <strong>very</strong> heavy cache miss</td>
+</tr>
+</table>
+
+
+With same memory, all (compressed) data can fit into memory by TerarkDB, and can not fit into memory by other DBs.<br/>
+
+
 
 ## 13. What is the compression (write) speed?
 It depends on the data set.
