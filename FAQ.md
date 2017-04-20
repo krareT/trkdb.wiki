@@ -9,7 +9,7 @@ Yes, TerarkDB changed a little bit of RocksDB code:
 - Add TerarkDB config by environment var(users can replace official librocksdb.so by TerarkDB’s librocksdb.so and set env var to enable TerarkDB’s SSTable).
 
 ## 3. How is TerarkDB compatible with RocksDB?
-TerarkDB doesn’t change any user API of RocksDB, from the user’s perspective TerarkDB is 100% compatible with RocksDB, this compatibility is on ABI level, user applications event need not to recompile.
+TerarkDB doesn’t change any user API of RocksDB, from the user’s perspective TerarkDB is 100% compatible with RocksDB, this compatibility is on ABI level, user applications even need not to recompile.
 
 ## 4. How is TerarkDB compatible with MongoDB and MySQL?
 TerarkDB is compatible with MongoDB and MySQL through MyRocks and MongoRocks.
