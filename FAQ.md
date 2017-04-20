@@ -102,7 +102,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">TerarkDB</th>
   <td>sequential</td>
-  <td align="right">1000</td>
+  <td align="right">2000</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
