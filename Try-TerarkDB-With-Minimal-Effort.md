@@ -31,16 +31,16 @@ If you have a modified RocksDB too, you can simply merge our version into yours 
 ### 3.2. Download Dependencies
 TerarkDB depends on a few `so` libraries. We've packaged them into `terark-zip-rocksdb-XXX.tgz`. You can download it here:
 
-- terark-zip-rocksdb-Linux-x86_64-g++-5.4-bmi2-1.tgz
-<BR>bmi2-1 means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-Linux-x86_64-g++-5.4-bmi2-0.tgz
-<BR>bmi2-0 means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
+- terark-zip-rocksdb-Linux-x86\_64-g++-4.8-`bmi2-1`.tgz
+<BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
+- terark-zip-rocksdb-Linux-x86\_64-g++-4.8-`bmi2-0`.tgz
+<BR>`bmi2-0` means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
 - [Download Links](http://www.terark.com/download/terarkdb/latest)
 
 The downloaded package contains all dependencies you need as below:
 
 ```
-$ ls -l pkg/terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
+$ ls -l terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
 total 60552
 lrwxrwxrwx. 1 wheel wheel       27 Feb 15 11:31 libterark-core-d.so -> libterark-core-g++-4.8-d.so
 -rwxrwxr-x. 1 wheel wheel  6122760 Feb 15 11:31 libterark-core-g++-4.8-d.so
@@ -66,8 +66,11 @@ If you don't enable Terark algorithms, the TerarkDB will works just like the off
 To enable Terark algorithms, you need to set these environment variables:
 
 ```bash
-env LD_LIBRARY_PATH=/path/to/terocks/lib:$LD_LIBRARY_PATH \
-    LD_PRELOAD=libterark-zip-rocksdb-r.so \
+# If you have installed files in `terark-zip-rocksdb-XXX/lib` into
+# system lib path(such as /usr/lib64), `LD_LIBRARY_PATH` is not needed.
+export LD_LIBRARY_PATH=terark-zip-rocksdb-XXX/lib:$LD_LIBRARY_PATH
+
+env LD_PRELOAD=libterark-zip-rocksdb-r.so \
     TerarkZipTable_localTempDir=/path/to/some/temp/dir \
     TerarkZipTable_indexNestLevel=2 \
     TerarkZipTable_indexCacheRatio=0.005 \
@@ -77,7 +80,7 @@ env LD_LIBRARY_PATH=/path/to/terocks/lib:$LD_LIBRARY_PATH \
     app_exe_file app_args...
 ```
 
-For these variables only `LD_PRELOAD`, `TerarkZipTable_localTempDir` and `LD_LIBRARY_PATH ` are required. The rest of them could be left as default, it shall works good in most cases.
+For these variables only `LD_PRELOAD`, `TerarkZipTable_localTempDir` are required, others could be left as default, it shall works good in most cases.
 
 For more details, see [TerarkZipTableOptions](https://github.com/terark/terark-zip-rocksdb/blob/master/src/table/terark_zip_table.h#L17).
 
