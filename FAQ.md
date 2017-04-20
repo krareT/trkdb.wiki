@@ -57,7 +57,7 @@ On TPC-H lineitem data with unlimited memory (row len 615 bytes, key len 23 byte
 - For value, ~500 MB/s on Xeon 2630 v3, up to ~7GB/s on a different data set.
 
 As a general rule, below showing the magnitude of performance:
-
+- When Memory is <strong>slightly</strong> limited
 <table>
 <tr>
 <th colspan="2">
@@ -93,6 +93,8 @@ Description
   <td>no hot data, heavy cache miss</td>
 </tr>
 </table>
+
+- When Memory is <strong>extremely</strong> limited
 
 <table>
 <tr>
