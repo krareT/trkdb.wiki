@@ -57,7 +57,7 @@ On TPC-H lineitem data with unlimited memory (row len 615 bytes, key len 23 byte
 - For value, ~500 MB/s on Xeon 2630 v3, up to ~7GB/s on a different data set.
 
 As a general rule, below showing the relative comparable magnitudes of read speed:
-- When Memory is <strong>slightly</strong> limited
+- When Memory is <strong>slightly</strong> limited(all data fit in memory by TerarkDB, not by Other DBs)
 <table>
 <tr>
   <th>DB</th>
@@ -68,24 +68,24 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">TerarkDB</th>
   <td>sequential</td>
-  <td align="right">150</td>
+  <td align="right">1500</td>
   <td rowspan="2">all data exactly in memory<br/>no page cache miss</td>
   <td>CPU Cache & TLB miss is <strong>medium</strong></td>
 </tr>
 <tr>
   <td>random</td>
-  <td align="right">100</td>
+  <td align="right">1000</td>
   <td>CPU Cache & TLB miss is <strong>heavy</strong></td>
 </tr>
 <tr>
   <th rowspan="2">Other DB</th>
   <td>sequential</td>
-  <td align="right">1000</td>
+  <td align="right">10000</td>
   <td colspan="2">hot data always fit in cache</td>
 </tr>
 <tr>
   <td>random</td>
-  <td align="right">3</td>
+  <td align="right">10</td>
   <td colspan="2">no hot data, heavy cache miss</td>
 </tr>
 </table>
@@ -102,7 +102,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">TerarkDB</th>
   <td>sequential</td>
-  <td align="right">100</td>
+  <td align="right">1000</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
@@ -113,7 +113,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">Other DB</th>
   <td>sequential</td>
-  <td align="right">1000</td>
+  <td align="right">10000</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
@@ -122,11 +122,6 @@ As a general rule, below showing the relative comparable magnitudes of read spee
   <td>no hot data, <strong>very</strong> heavy cache miss</td>
 </tr>
 </table>
-
-
-With same memory, all (compressed) data can fit into memory by TerarkDB, and can not fit into memory by other DBs.<br/>
-
-
 
 ## 13. What is the compression (write) speed?
 It depends on the data set.
