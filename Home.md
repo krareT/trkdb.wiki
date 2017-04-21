@@ -10,7 +10,7 @@ By using TerarkDB, you'll be able to store more data on disk (3x+ more than snap
 
 ## Notes
 - Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
-- Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license
+- Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, **DO NOT** use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license
 
 ## 1. Compile and Download
 <ul>
