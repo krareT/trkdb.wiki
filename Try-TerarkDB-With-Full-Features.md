@@ -28,7 +28,7 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 // Caution: When calling this `Open` overload, you must 
 // set column_families[i].options.table_factory
 //
-// You may pass an rocksdb::Option object as db_options, this
+// You may pass an rocksdb::Option object as db_options, but this
 // db_options.table_factory will NOT be used!!
 //
 static Status Open(const DBOptions& db_options, const std::string& name,
