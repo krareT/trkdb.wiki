@@ -1,37 +1,15 @@
 # Try TerarkDB With Full Features
-
-**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
-
+Now you have compiled terark rocksdb and downloaded terark-zip-rocksdb, if not, see [here...](Home)
 
 ## 1. Introduction
-`TerarkZipTable` is a SSTable(Static Sorted Table) implementation of RocksDB.
-
 
 ## 2. Who Need This
 - People who need more granular control on `SSTable` (Requires code changes in your application).
 - People who want to know more details about `TerarkZipTable` (Our implementation of `SSTable`).
 
-*NOTE : If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort]]*
+**NOTE:** If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort]]
 
-
-## 3. Download the precompiled package
-- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-1`.tgz
-  <BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-Linux-x86\_64-g++-5.4-`bmi2-0`.tgz
-  <BR>`bmi2-0` means this software can run on older CPU(but the CPU must support popcnt & SSE4.2)
-- [Downloads](http://www.terark.com/download/terarkdb/latest)
-
-## 4. Our Modified RocksDB
-### 4.1. Compile
-We [changed RocksDB](https://github.com/terark/rocksdb) a little bit to fit our algorithms, to compile [our RocksDB](https://github.com/terark/rocksdb), you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
-
-`Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
-
-If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
-
-**Notice that, if you don't enable TerarkDB's features, it works the same as official RocksDB.**
-
-### RocksDB utility tools for TerarkDB (terark-zip-rocksdb)
+## 3. RocksDB utility tools for TerarkDB
 
 In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 
@@ -39,12 +17,9 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 |-------|--------------|
 |ldb|`--use_terarkdb=1`|
 
-### 4.1. Restrictions
-
+### 4. Restrictions
 - User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
-- Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license.
-
 
 ## 5. Cautions & Notes
 - If calling `rocksdb::DB::Open()` with column families, you must set `table_factory` for each `ColumnFamilyDescriptor`
