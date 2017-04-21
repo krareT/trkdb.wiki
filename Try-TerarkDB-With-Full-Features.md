@@ -17,11 +17,11 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 |-------|--------------|
 |ldb|`--use_terarkdb=1`|
 
-### 4. Restrictions
+### 4. TerarkDB Restrictions
 - User comparator is not supported, you should encode your keys byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 
-## 5. Cautions & Notes
+## 5. RocksdDB Cautions & Notes
 - **`table_factory`** is a member of **`ColumnFamilyOptions`**, not **`DBOptions`**!
 - If calling **`rocksdb::DB::Open()`** with column families, you must set **`table_factory`** for each `ColumnFamilyDescriptor`
 ```
