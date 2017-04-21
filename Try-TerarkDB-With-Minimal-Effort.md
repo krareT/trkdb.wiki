@@ -30,7 +30,7 @@ env LD_PRELOAD=libterark-zip-rocksdb-r.so \
     app_exe_file app_args...
 ```
 
-For these variables only `LD_PRELOAD` and `TerarkZipTable_localTempDir` are required, others could be left as default, it shall works well in most cases.
+For these variables only `LD_PRELOAD` and `TerarkZipTable_localTempDir` are required, others could be left as default, it shall work well in most cases.
 
 For more details, see [TerarkZipTableOptions](https://github.com/terark/terark-zip-rocksdb/blob/master/src/table/terark_zip_table.h#L17).
 
