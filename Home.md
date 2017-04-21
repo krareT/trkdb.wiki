@@ -27,7 +27,7 @@ Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourse
 <li>
 <a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a>
   <ul>
-   <li>You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
+   <li>You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
    </li>
    <li>Without <code>terark-zip-rocksdb</code>, our modified rocksdb works exactly the same as official rocksdb
    </li>
