@@ -29,13 +29,13 @@ Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourse
   <ul>
    <li>You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
    </li>
-   <li>Without <code>terark-zip-rocksdb</code>, our modified rocksdb works exactly the same as official rocksdb
+   <li>Without <code>terark-zip-rocksdb</code>, <code>terark rocksdb</code> works exactly the same as <code>official rocksdb</code>
    </li>
   </ul>
 </li>
 </ul>
 
-## 2. Try TerarkDB
+## 2. Now, you can try TerarkDB
 - [[Try TerarkDB With Minimal Effort]]
   - If you want to try TerarkDB the quickest way, do not need to re-compile your existing application.
 - [[Try TerarkDB With Full Features]]
