@@ -22,16 +22,18 @@ In this RocksDB fork, we add some extra options to use TerarkDB, e.g.:
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 
 ## 5. Cautions & Notes
-- If calling `rocksdb::DB::Open()` with column families, you must set `table_factory` for each `ColumnFamilyDescriptor`
+- **`table_factory`** is a member of **`ColumnFamilyOptions`**, not **`DBOptions`**!
+- If calling **`rocksdb::DB::Open()`** with column families, you must set **`table_factory`** for each `ColumnFamilyDescriptor`
 ```
-  // Caution: This Open overload, must set column_families[i].options.table_factory
-  //
-  // You may pass an rocksdb::Option object as db_options, this db_options.table_factory
-  // is NOT what we want!
-  //
-  static Status Open(const DBOptions& db_options, const std::string& name,
-                     const std::vector<ColumnFamilyDescriptor>& column_families,
-                     std::vector<ColumnFamilyHandle*>* handles, DB** dbptr);
+// Caution: When calling this `Open` overload, you must 
+// set column_families[i].options.table_factory
+//
+// You may pass an rocksdb::Option object as db_options, this
+// db_options.table_factory will NOT be used!!
+//
+static Status Open(const DBOptions& db_options, const std::string& name,
+                   const std::vector<ColumnFamilyDescriptor>& column_families,
+                   std::vector<ColumnFamilyHandle*>* handles, DB** dbptr);
 ```
 
 ## 6. Using TerarkZipTable
