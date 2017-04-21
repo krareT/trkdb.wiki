@@ -117,7 +117,7 @@ LDFLAGS += -lterark-zbs-r -lterark-fsa-r -lterark-core-r
   options.target_file_size_base =  1ull << 30; // 1G
 
   /// single sst file size on greater levels should be larger
-  /// sstfile_size(level[n+1]) = sstfile_size(level[n]) * target_file_size_multiplier
+  /// filesize(level[n+1]) = filesize(level[n]) * target_file_size_multiplier
   options.target_file_size_multiplier = 2; // can be larger, such as 3,5,10
 
   /// turn off rocksdb write slowdown, optional. If write slowdown is enabled
