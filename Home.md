@@ -4,9 +4,16 @@
 - [terark rocksdb](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
 - [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can **NOT** be compiled by yourself
 
-`TerarkDB` is World's fastest storage engine with best compression, powered by Terark searchable compression technologies. Built for general purpose, optimized for read heavy scenarios.
+`terark-zip-rocksdb` is mainly for a `RocksDB`'s `SSTable` implementation: `TerarkZipTable`.
 
-By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
+`TerarkZipTable` use terark's searchable compression technology and achieved all:
+- much higher random read performance
+- much higher compression ratio
+- much lower memory usage
+
+We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb] and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
+
+Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
 ## Notes
 - Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
