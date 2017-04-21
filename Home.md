@@ -35,22 +35,22 @@ Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourse
 The downloaded package contains all dependencies you need as below:
 <pre>$ ls -l terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
 # just show filename and symbol links
-libterark-core-d.so -> libterark-core-g++-4.8-d.so
-libterark-core-g++-4.8-d.so
-libterark-core-g++-4.8-r.so
-libterark-core-r.so -> libterark-core-g++-4.8-r.so
-libterark-fsa-d.so -> libterark-fsa-g++-4.8-d.so
-libterark-fsa-g++-4.8-d.so
-libterark-fsa-g++-4.8-r.so
-libterark-fsa-r.so -> libterark-fsa-g++-4.8-r.so
-libterark-zbs-d.so -> libterark-zbs-g++-4.8-d.so
-libterark-zbs-g++-4.8-d.so
-libterark-zbs-g++-4.8-r.so
-libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
-libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
-libterark-zip-rocksdb-g++-4.8-d.so
-libterark-zip-rocksdb-g++-4.8-r.so
-libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
+  libterark-core-d.so -> libterark-core-g++-4.8-d.so
+  libterark-core-g++-4.8-d.so
+  libterark-core-g++-4.8-r.so
+  libterark-core-r.so -> libterark-core-g++-4.8-r.so
+  libterark-fsa-d.so -> libterark-fsa-g++-4.8-d.so
+  libterark-fsa-g++-4.8-d.so
+  libterark-fsa-g++-4.8-r.so
+  libterark-fsa-r.so -> libterark-fsa-g++-4.8-r.so
+  libterark-zbs-d.so -> libterark-zbs-g++-4.8-d.so
+  libterark-zbs-g++-4.8-d.so
+  libterark-zbs-g++-4.8-r.so
+  libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
+  libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
+  libterark-zip-rocksdb-g++-4.8-d.so
+  libterark-zip-rocksdb-g++-4.8-r.so
+  libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
 </pre>
 </li>
 </ul>
