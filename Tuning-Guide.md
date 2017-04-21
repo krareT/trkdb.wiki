@@ -1,5 +1,5 @@
 # TerarkDB Tuning Guide
-There are some best practices you should know about TerarkDB. We will add those information ASAP, meanwhile if you need help you can post an `issue` in this repository.
+There are some best practices you should know about TerarkDB. We will add those information ASAP, meanwhile if you need help you can post an [issue](https://github.com/Terark/terarkdb/issues) in this repository.
 
 ## 1. SSTable Size
 
