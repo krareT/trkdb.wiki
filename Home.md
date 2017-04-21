@@ -1,7 +1,7 @@
 # TerarkDB Documentation
 
-## [TerarkDB](https://github.com/Terark/terarkdb) = [Our RocksDB](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)
-- [Our RocksDB](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
+## [TerarkDB](https://github.com/Terark/terarkdb) = [terark rocksdb](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)
+- [terark rocksdb](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
 - [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can **NOT** be compiled by yourself
 
 `TerarkDB` is World's fastest storage engine with best compression, powered by Terark searchable compression technologies. Built for general purpose, optimized for read heavy scenarios.
@@ -9,13 +9,13 @@
 By using TerarkDB, you'll be able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
 ## Notes
-- Without `terark-zip-rocksdb`, [Our RocksDB](https://github.com/Terark/rocksdb) works same as [Official RocksDB](https://github.com/facebook/rocksdb)
+- Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
 - Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license
 
 ## 1. Compile and Download
 <ul>
 <li>
-Compile <a href="https://github.com/terark/rocksdb">our modified rocksdb</a> by yourself
+Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself
 <pre>
   git clone https://github.com/terark/terarkdb.git
   cd  terarkdb
