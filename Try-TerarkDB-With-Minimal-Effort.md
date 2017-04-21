@@ -14,41 +14,6 @@ Since `Terark RocksDB` is binary compatible with `Official RocksDB`, you don't e
 
 ## 3. Try TerarkDB
 
-### 3.2. Download terark-zip-rocksdb
-Since you can not compile `terark-zip-rocksdb` by yourself, we provide the precompiled `terark-zip-rocksdb` for download, the package name likes: `terark-zip-rocksdb-XXX.tgz`, for example:
-
-- terark-zip-rocksdb-Linux-x86\_64-g++-4.8-`bmi2-1`.tgz
-<BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-Linux-x86\_64-g++-4.8-`bmi2-0`.tgz
-<BR>`bmi2-0` means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
-- [Download Links](http://www.terark.com/download/terarkdb/latest)
-
-The downloaded package contains all dependencies you need as below:
-
-```
-$ ls -l terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
-total 60552
-lrwxrwxrwx. 1 wheel wheel       27 Feb 15 11:31 libterark-core-d.so -> libterark-core-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  6122760 Feb 15 11:31 libterark-core-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel   974736 Feb 15 11:31 libterark-core-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       27 Feb 15 11:31 libterark-core-r.so -> libterark-core-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:31 libterark-fsa-d.so -> libterark-fsa-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel 32263000 Feb 15 11:31 libterark-fsa-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  9206256 Feb 15 11:32 libterark-fsa-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:32 libterark-fsa-r.so -> libterark-fsa-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:31 libterark-zbs-d.so -> libterark-zbs-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  3792368 Feb 15 11:31 libterark-zbs-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel   608784 Feb 15 11:32 libterark-zbs-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       26 Feb 15 11:32 libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  4724184 Feb 15 13:47 libterark-zip-rocksdb-g++-4.8-d.so
--rwxrwxr-x. 1 wheel wheel  4301744 Feb 15 13:47 libterark-zip-rocksdb-g++-4.8-r.so
-lrwxrwxrwx. 1 wheel wheel       40 Feb 15 13:47 libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
-```
-
-### 3.3. Enable Terark Algorithms
-If you don't enable Terark algorithms, the TerarkDB will works just like the official RocksDB, as we mentioned before.
-
 To enable Terark algorithms, you need to set these environment variables:
 
 ```bash
