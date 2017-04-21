@@ -3,7 +3,7 @@
 ## Head Line
 **[TerarkDB](https://github.com/Terark/terarkdb) = [Our RocksDB](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)**
 - [Our RocksDB](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
-- [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can NOT be compiled by yourself
+- [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can **NOT** be compiled by yourself
 
 **Notes:**
 - Without `terark-zip-rocksdb`, [Our RocksDB](https://github.com/Terark/rocksdb) works same as [Official RocksDB](https://github.com/facebook/rocksdb)
