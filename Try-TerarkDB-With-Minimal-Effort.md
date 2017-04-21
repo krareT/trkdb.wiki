@@ -8,7 +8,7 @@
 **Notes:**
 - **Without `terark-zip-rocksdb`, [Our RocksDB](https://github.com/Terark/rocksdb) works same as [Official RocksDB]((https://github.com/facebook/rocksdb)).**
 
-- **Warning: Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
+- **Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 ## Steps to try TerarkDB
 - Compile RocksDB
