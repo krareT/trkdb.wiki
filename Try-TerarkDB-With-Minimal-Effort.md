@@ -1,37 +1,18 @@
 # Try TerarkDB With Minimal Effort
-
-## Head Line
-**[TerarkDB](https://github.com/Terark/terarkdb) = [Our RocksDB](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)**
-- [Our RocksDB](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
-- [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can **NOT** be compiled by yourself
-
-**Notes:**
-- Without `terark-zip-rocksdb`, [Our RocksDB](https://github.com/Terark/rocksdb) works same as [Official RocksDB](https://github.com/facebook/rocksdb)
-
-- Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license
-
-## Steps to try TerarkDB
-- Compile RocksDB
-- Download TerarkDB's plugin
-- Run your test cases
+Now you have compiled terark rocksdb and downloaded terark-zip-rocksdb, if not, see [here...](Home)
 
 ## 1. Introduction
-There are multiple ways to try TerarkDB, the simplest way is to compile a modified RocksDB and set a few environment variables.
+Now you can start trying `TerarkDB` by just setting a few environment variables, this is the simplest way is to use `TerarkDB`.
 
-Our modified RocksDB is completely compatible with official RocksDB, thus you don't even need to recompile your application.
+Since `Terark RocksDB` is binary compatible with `Official RocksDB`, you don't even need to recompile existing rocksdb applications.
+- RocksDB itself is not binary compatible among different revisions, now we are binary compatible to [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)
 
 ## 2. Who Need This
-- If you want to experience TerarkDB in the quick way.
-- If you have an existing RocksDB application and don't want to change a single line of existing code.
+- If you want to experience TerarkDB in the quick way
+- If you have an existing RocksDB application and don't want to change a single line of existing code
 - If you don't need more granular control of TerarkDB
 
 ## 3. Try TerarkDB
-### 3.1. Compile Our Modified RocksDB
-We [changed RocksDB](https://github.com/terark/rocksdb) a little bit to fit our algorithms, to compile [our RocksDB](https://github.com/terark/rocksdb), you need to clone [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) and add `terark-zip-rocksdb/src` to `our RocksDB`'s include path, but `libterark-zip-rocksdb` is not need for compiling `our RocksDB`.
-
-`Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
-
-If you have a modified RocksDB too, you can simply merge our version into yours and re-compile.
 
 ### 3.2. Download terark-zip-rocksdb
 Since you can not compile `terark-zip-rocksdb` by yourself, we provide the precompiled `terark-zip-rocksdb` for download, the package name likes: `terark-zip-rocksdb-XXX.tgz`, for example:
