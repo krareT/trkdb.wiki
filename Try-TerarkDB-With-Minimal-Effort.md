@@ -1,7 +1,14 @@
 # Try TerarkDB With Minimal Effort
 
-**Warning: Without a license, `libterark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
+## Head Line
+**[TerarkDB](https://github.com/Terark/terarkdb) = [Our RocksDB](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)**
+- [Our RocksDB](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
+- [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can NOT be compiled by yourself
 
+**Notes:**
+- **Without `terark-zip-rocksdb`, [Our RocksDB](https://github.com/Terark/rocksdb) works same as [Official RocksDB]((https://github.com/facebook/rocksdb)).**
+
+- **Warning: Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, DO NOT use it in production. For production use, please contact us to get a commercial license.**
 
 ## Steps to try TerarkDB
 - Compile RocksDB
@@ -11,10 +18,10 @@
 ## 1. Introduction
 There are multiple ways to try TerarkDB, the simplest way is to compile a modified RocksDB and set a few environment variables.
 
-The modified RocksDB is completely compatible with official RocksDB and you don't even need to recompile your application.
+Our modified RocksDB is completely compatible with official RocksDB, thus you don't even need to recompile your application.
 
 ## 2. Who Need This
-- If you want to experience TerarkDB the quickest way.
+- If you want to experience TerarkDB in the quick way.
 - If you have an existing RocksDB application and don't want to change a single line of existing code.
 - If you don't need more granular control of TerarkDB
 
@@ -24,12 +31,10 @@ We [changed RocksDB](https://github.com/terark/rocksdb) a little bit to fit our 
 
 `Our RocksDB` is 100% binary compatible with `official RocksDB` which we merged(now [5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)).
 
-If you have a modified RocksDB too, you can simply merge our version into yours and then re-compile it.
+If you have a modified RocksDB too, you can simply merge our version into yours and re-compile.
 
-**Notice that, if you don't enable TerarkDB's features, it works the same as official RocksDB.**
-
-### 3.2. Download Dependencies
-TerarkDB depends on a few `so` libraries. We've packaged them into `terark-zip-rocksdb-XXX.tgz`. You can download it here:
+### 3.2. Download terark-zip-rocksdb
+Since you can not compile `terark-zip-rocksdb` by yourself, we provide the precompiled `terark-zip-rocksdb` for download, the package name likes: `terark-zip-rocksdb-XXX.tgz`, for example:
 
 - terark-zip-rocksdb-Linux-x86\_64-g++-4.8-`bmi2-1`.tgz
 <BR>`bmi2-1` means this software can only run on intel-haswell or newer CPU
