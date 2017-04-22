@@ -1,5 +1,5 @@
 # Try TerarkDB With Minimal Effort
-Now you have compiled terark rocksdb and downloaded terark-zip-rocksdb, if not, see [here...](Home)
+Now you have compiled `terark rocksdb` and downloaded `terark-zip-rocksdb`, if not, see [here...](Home)
 
 ## 1. Introduction
 Now you can start trying `TerarkDB` by just setting a few environment variables, this is the simplest way is to use `TerarkDB`.
