@@ -40,7 +40,8 @@ Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourse
    </li>
   </ul>
 The downloaded package contains all dependencies you need as below:
-<pre>$ cd terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
+<pre>
+  $ cd terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
   # just show filename and symbol links
 
   $ ls -l libterark*-r.so # "-r" for "release version"
