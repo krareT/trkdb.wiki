@@ -11,7 +11,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) much higher compression ratio (disk file is smaller)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) much lower memory usage (use [mmap](http://man7.org/linux/man-pages/man2/mmap.2.html), no double caching)
 
-We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb] and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
+We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb](https://github.com/Terark/rocksdb) and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
 
 Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy), load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
 
