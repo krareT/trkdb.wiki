@@ -9,7 +9,7 @@
 `TerarkZipTable` use terark's searchable compression technology and achieved all:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) much higher random read performance<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2) much higher compression ratio (disk file is smaller)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) much lower memory usage (same as disk file, no double caching)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3) much lower memory usage (use [mmap](http://man7.org/linux/man-pages/man2/mmap.2.html), no double caching)
 
 We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb] and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
 
