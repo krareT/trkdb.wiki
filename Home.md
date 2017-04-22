@@ -20,40 +20,29 @@ Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than 
 - Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, **DO NOT** use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license
 
 ## 1. Compile and Download
-<ul>
-<li>
-<strong>Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself</strong>
-<pre>
+### 1.1 Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself
+```bash
   git clone https://github.com/terark/terarkdb.git
   cd  terarkdb
   git submodule init
   git submodule update
   make -C rocksdb shared_lib DEBUG_LEVEL=0
-</pre>
-</li>
-<li>
-<strong><a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a></strong><br/>
+```
+### 1.2 <a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a>
 <strong>Remember:</strong>
-  <ul>
-   <li>You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
-   </li>
-   <li>Without <code>terark-zip-rocksdb</code>, <code>terark rocksdb</code> works exactly the same as <code>official rocksdb</code>
-   </li>
-  </ul>
+- You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
+- Without <code>terark-zip-rocksdb</code>, <code>terark rocksdb</code> works exactly the same as <code>official rocksdb</code>
 The download file names like:
-  <ul>
-   <li>terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-1</code>.tgz<br/>
-       &nbsp;&nbsp;&nbsp;<code>bmi2-1</code> means this software can only run on intel-haswell or newer CPU
-   </li>
-   <li>terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-0</code>.tgz<br/>
-       &nbsp;&nbsp;&nbsp;<code>bmi2-0</code> means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
-   </li>
-  </ul>
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-1</code>.tgz<br/>
+  &nbsp;&nbsp;&nbsp;<code>bmi2-1</code> means this software can only run on intel-haswell or newer CPU
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-0</code>.tgz<br/>
+  &nbsp;&nbsp;&nbsp;<code>bmi2-0</code> means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
+
 The downloaded package contains all dependencies you need as below:
-<pre>
+```bash
   $ cd terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
   # just show filename and symbol links
-&nbsp;
+
   $ ls -l libterark*-r.so # "-r" for "release version"
   libterark-core-g++-4.8-r.so
   libterark-core-r.so -> libterark-core-g++-4.8-r.so
@@ -63,7 +52,7 @@ The downloaded package contains all dependencies you need as below:
   libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
   libterark-zip-rocksdb-g++-4.8-r.so
   libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
-&nbsp;
+
   $ ls -l libterark*-d.so # "-d" for "debug version"
   libterark-core-d.so -> libterark-core-g++-4.8-d.so
   libterark-core-g++-4.8-d.so
@@ -73,9 +62,7 @@ The downloaded package contains all dependencies you need as below:
   libterark-zbs-g++-4.8-d.so
   libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
   libterark-zip-rocksdb-g++-4.8-d.so
-</pre>
-</li>
-</ul>
+```
 
 ## 2. Now, you can try TerarkDB
 - [[Try TerarkDB With Minimal Effort]]
