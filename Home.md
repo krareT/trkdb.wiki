@@ -22,7 +22,7 @@ Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than 
 ## 1. Compile and Download
 <ul>
 <li>
-Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself
+<strong>Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself</strong>
 <pre>
   git clone https://github.com/terark/terarkdb.git
   cd  terarkdb
@@ -32,11 +32,21 @@ Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourse
 </pre>
 </li>
 <li>
-<a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a>
+<strong><a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a></strong><br/>
+<strong>Remember:</strong>
   <ul>
    <li>You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
    </li>
    <li>Without <code>terark-zip-rocksdb</code>, <code>terark rocksdb</code> works exactly the same as <code>official rocksdb</code>
+   </li>
+  </ul>
+The download file names like:
+  <ul>
+   <li>terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-1</code>.tgz<br/>
+       &nbsp;&nbsp;&nbsp;<code>bmi2-1</code> means this software can only run on intel-haswell or newer CPU
+   </li>
+   <li>terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-0</code>.tgz<br/>
+       &nbsp;&nbsp;&nbsp;<code>bmi2-0</code> means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
    </li>
   </ul>
 The downloaded package contains all dependencies you need as below:
