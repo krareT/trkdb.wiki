@@ -28,15 +28,16 @@ Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than 
   git submodule update
   make -C rocksdb shared_lib DEBUG_LEVEL=0
 ```
-### 1.2 <a href="http://www.terark.com/download/terarkdb/latest">Download precompiled terark-zip-rocksdb</a>
-<strong>Remember:</strong>
-- You can not compile <a href="https://github.com/terark/terark-zip-rocksdb">terark-zip-rocksdb</a> by yourself
-- Without <code>terark-zip-rocksdb</code>, <code>terark rocksdb</code> works exactly the same as <code>official rocksdb</code>
+### 1.2 [Download precompiled terark-zip-rocksdb](http://www.terark.com/download/terarkdb/latest)
+**Remember:**
+- You can not compile [terark-zip-rocksdb](https://github.com/terark/terark-zip-rocksdb) by yourself
+- Without `terark-zip-rocksdb`, `terark rocksdb` works exactly the same as `official rocksdb`
+
 The download file names like:
-- terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-1</code>.tgz<br/>
-  &nbsp;&nbsp;&nbsp;<code>bmi2-1</code> means this software can only run on intel-haswell or newer CPU
-- terark-zip-rocksdb-Linux-x86_64-g++-5.4-<code>bmi2-0</code>.tgz<br/>
-  &nbsp;&nbsp;&nbsp;<code>bmi2-0</code> means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-`bmi2-1`.tgz<br/>
+  &nbsp;&nbsp;&nbsp;-- `bmi2-1` means this software can only run on intel-haswell or newer CPU
+- terark-zip-rocksdb-Linux-x86_64-g++-5.4-`bmi2-0`.tgz<br/>
+  &nbsp;&nbsp;&nbsp;-- `bmi2-0` means this software can run on older CPU (but the CPU must support popcnt & SSE4.2)
 
 The downloaded package contains all dependencies you need as below:
 ```bash
