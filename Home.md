@@ -54,14 +54,14 @@ The downloaded package contains all dependencies you need as below:
   libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
 
   $ ls -l libterark*-d.so # "-d" for "debug version"
-  libterark-core-g++-4.8-r.so
-  libterark-core-r.so -> libterark-core-g++-4.8-r.so
-  libterark-fsa-g++-4.8-r.so
-  libterark-fsa-r.so -> libterark-fsa-g++-4.8-r.so
-  libterark-zbs-g++-4.8-r.so
-  libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
-  libterark-zip-rocksdb-g++-4.8-r.so
-  libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
+  libterark-core-d.so -> libterark-core-g++-4.8-d.so
+  libterark-core-g++-4.8-d.so
+  libterark-fsa-d.so -> libterark-fsa-g++-4.8-d.so
+  libterark-fsa-g++-4.8-d.so
+  libterark-zbs-d.so -> libterark-zbs-g++-4.8-d.so
+  libterark-zbs-g++-4.8-d.so
+  libterark-zip-rocksdb-d.so -> libterark-zip-rocksdb-g++-4.8-d.so
+  libterark-zip-rocksdb-g++-4.8-d.so
 </pre>
 </li>
 </ul>
