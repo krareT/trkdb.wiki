@@ -9,6 +9,7 @@ Since `Terark RocksDB` is binary compatible with `Official RocksDB`, you don't e
 ## 2. Who Need This
 - If you want to experience TerarkDB in the quick way
 - If you have an existing RocksDB application and don't want to change a single line of existing code
+- If you have an existing RocksDB application and don't want to recompile
 - If you don't need more granular control of TerarkDB
 
 ## 3. Try TerarkDB
