@@ -43,7 +43,7 @@ The downloaded package contains all dependencies you need as below:
 <pre>
   $ cd terark-zip-rocksdb-Linux-x86_64-g++-4.8-bmi2-1/lib
   # just show filename and symbol links
-  
+&nbsp;
   $ ls -l libterark*-r.so # "-r" for "release version"
   libterark-core-g++-4.8-r.so
   libterark-core-r.so -> libterark-core-g++-4.8-r.so
@@ -53,7 +53,7 @@ The downloaded package contains all dependencies you need as below:
   libterark-zbs-r.so -> libterark-zbs-g++-4.8-r.so
   libterark-zip-rocksdb-g++-4.8-r.so
   libterark-zip-rocksdb-r.so -> libterark-zip-rocksdb-g++-4.8-r.so
-  
+&nbsp;
   $ ls -l libterark*-d.so # "-d" for "debug version"
   libterark-core-d.so -> libterark-core-g++-4.8-d.so
   libterark-core-g++-4.8-d.so
