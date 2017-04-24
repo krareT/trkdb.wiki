@@ -4,7 +4,7 @@
 - [terark rocksdb](https://github.com/Terark/rocksdb) is open source and can be compiled by yourself
 - [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) is open source but can **NOT** be compiled by yourself
 
-`terark-zip-rocksdb` is mainly for a `RocksDB`'s `SSTable` implementation: `TerarkZipTable`.
+`terark-zip-rocksdb` is for `RocksDB`'s `SSTable` implementation: `TerarkZipTable`.
 
 `TerarkZipTable` use terark's searchable compression technology and achieved all of these:<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(1) much higher random read performance<br/>
