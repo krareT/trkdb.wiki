@@ -13,7 +13,7 @@
 
 We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb](https://github.com/Terark/rocksdb) and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
 
-Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy), and load more data into memory, and improve read performance greatly! All data is accessed at memory speed!
+Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy), and load more data into memory(10x+ more), and improve read performance greatly! All data is accessed at memory speed!
 
 ## Notes
 - Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
