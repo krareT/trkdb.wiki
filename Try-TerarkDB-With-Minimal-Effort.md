@@ -85,17 +85,17 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |int|`TerarkZipTable_blackListColumnFamily`|`empty`|
 |int|`TerarkDictZipBlobStore_zipThreads`|min(8, physical\_cpu\_num)|
 
-- `TerarkDictZipBlobStore_zipThreads`
-  - If this var is not `0`, TerarkDB's SST builder using a pipeline `read -> compress -> write` to do the compress, this pipeline is shared by all SSTs builder, this var is the thread num of `compress` stage in the `read -> compress -> write` pipeline.
-  - If this var is larger than physical CPU number, it is reset to the physical CPU number.
-  - If this var is `0`, TerarkDB will not use `pipeline`, and each SST's compression is running in the calling thread. 
-
 - `TerarkZipTable_blackListColumnFamily`
   - Since once env `TerarkZipTable_localTempDir` is defined, `TerarkZipTable` will take preference
   - Users can put some column families into black list, these column families will not using `TerarkZipTable`
   - Multiple column families should be separated by ',' such as:<br/>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`TerarkZipTable_blackListColumnFamily=cf1,cf2,cf3`
   - Users may want to put some `log data` or data with short `TTL` into the black list
+
+- `TerarkDictZipBlobStore_zipThreads`
+  - If this var is not `0`, TerarkDB's SST builder using a pipeline `read -> compress -> write` to do the compress, this pipeline is shared by all SSTs builder, this var is the thread num of `compress` stage in the `read -> compress -> write` pipeline.
+  - If this var is larger than physical CPU number, it is reset to the physical CPU number.
+  - If this var is `0`, TerarkDB will not use `pipeline`, and each SST's compression is running in the calling thread. 
 
 ### 3.4. Launch Your Application
 That's it, now you can Launch your application and try everything you want.
