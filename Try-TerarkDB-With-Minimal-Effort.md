@@ -95,7 +95,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
   - Users can put some column families into black list, these column families will not using `TerarkZipTable`
   - Multiple column families should be separated by ',' such as:<br/>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`TerarkZipTable_blackListColumnFamily=cf1,cf2,cf3`
-  - Users may want to put some `log data` or data with short `ttl` into the black list
+  - Users may want to put some `log data` or data with short `TTL` into the black list
 
 ### 3.4. Launch Your Application
 That's it, now you can Launch your application and try everything you want.
