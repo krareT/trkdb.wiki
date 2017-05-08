@@ -16,7 +16,7 @@
 - 测试工具
   - [Terark DB BenchmarkTest (https://github.com/Terark/terarkdb-tests)](https://github.com/Terark/terarkdb-tests)
 - 测试数据
-  - 我们采用了[Amazon movie data (~ 8 million reviews)](https://snap.stanford.edu/data/web-Movies.html)数据进行测试
+  - 本测试中使用 [Amazon movie data (~ 8 million reviews)](https://snap.stanford.edu/data/web-Movies.html) 数据进行测试
 - 测试数据集尺寸
   - 约为 9.1 GB
   - 约 800 万条数据
