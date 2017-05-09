@@ -48,12 +48,12 @@
 ## 3.1 数据远小于内存（内存 64GB）
 - 以下为数据压缩后大小与内存占用
 - 由于压缩后数据库的尺寸（Storage Size）与读测试的内存限制无关，后面不再重复该图表
-![Data Storage Size (GB)](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/Data_Storage_Size_GB.svg)
-![Memory Usage (GB) - Memory Unlimited](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/Memory_Usage_-_Memory_Unlimited.svg)
-![Random Read (QPS) - Memory Unlimited](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/Random_Read_-_Memory_Unlimited.svg)
+![Data Storage Size (GB)](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/amazon_movies_parser/Data_Storage_Size_GB.svg)
+![Memory Usage (GB) - Memory Unlimited](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/amazon_movies_parser/Memory_Usage_-_Memory_Unlimited.svg)
+![Random Read (QPS) - Memory Unlimited](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/amazon_movies_parser/Random_Read_-_Memory_Unlimited.svg)
 
 ## 3.2 数据远大于内存（内存 3GB）
 - TerarkDB 需要的内存接近 3 GB，性能几乎不受影响
 - RocksDB、Wiredtiger 被内存限制影响较大
-![Random Read (QPS) - Memory Limited (3GB)](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/Random_Read_-_Memory_Limit_3G.svg)
+![Random Read (QPS) - Memory Limited (3GB)](https://cdn.rawgit.com/wiki/Terark/terarkdb/image/amazon_movies_parser/Random_Read_-_Memory_Limit_3G.svg)
 
