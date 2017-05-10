@@ -1,0 +1,24 @@
+{
+	"figsize": [
+		16,
+		9
+	],
+	"xdata": [
+		"Wiredtiger",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"ylablel": "",
+	"ydata": [
+		{
+			"ydata": [
+				4117280,
+				2902521,
+				2311624
+			],
+			"label": ""
+		}
+	],
+	"title": "Random Read (QPS) - Memory Unlimited",
+	"xlabel": ""
+}

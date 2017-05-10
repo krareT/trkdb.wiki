@@ -1,0 +1,24 @@
+{
+	"ydata": [
+		{
+			"label": "",
+			"ydata": [
+				8.86,
+				5.66,
+				2.57
+			]
+		}
+	],
+	"ylablel": "",
+	"figsize": [
+		16,
+		9
+	],
+	"xdata": [
+		"Wiredtiger",
+		"RocksDB",
+		"TerarkDB"
+	],
+	"xlabel": "",
+	"title": "Data Storage Size (GB)"
+}
