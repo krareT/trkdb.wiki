@@ -82,7 +82,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 
 |type|env var full name|Default|
 |----|-------|-----------------------|
-|int|`TerarkZipTable_blackListColumnFamily`|`empty`|
+|string|`TerarkZipTable_blackListColumnFamily`|`empty`|
 |int|`TerarkDictZipBlobStore_zipThreads`|min(8, physical\_cpu\_num)|
 
 - `TerarkZipTable_blackListColumnFamily`
