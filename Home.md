@@ -1,3 +1,5 @@
+[[中文]中文]
+
 # TerarkDB Documentation
 
 ## [TerarkDB](https://github.com/Terark/terarkdb) = [terark rocksdb](https://github.com/Terark/rocksdb) + [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)
