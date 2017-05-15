@@ -1,3 +1,5 @@
+[[中文 | 快速开始]]
+
 # Try TerarkDB With Minimal Effort
 Now you have compiled `terark rocksdb` and downloaded `terark-zip-rocksdb`, if not, see [here...](Home)
 
