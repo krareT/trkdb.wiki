@@ -1,3 +1,5 @@
+[[中文 | 常见问题]]
+
 # FAQ
 
 ## 1. How is TerarkDB related with RocksDB?
