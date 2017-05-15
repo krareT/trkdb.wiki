@@ -1,4 +1,4 @@
-[[中文|中文]]
+[[中文|首页]]
 
 # TerarkDB Documentation
 
