@@ -1,3 +1,5 @@
+[[中文 | 完整功能]]
+
 # Try TerarkDB With Full Features
 Now you have compiled terark rocksdb and downloaded terark-zip-rocksdb, if not, see [here...](Home)
 
