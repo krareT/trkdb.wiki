@@ -50,6 +50,8 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |int|checksumLevel|3|
 |int|indexNestLevel|3|
 |int|terarkZipMinLevel|0|
+|int|keyPrefixLen|0(disabled)|
+|int|offsetArrayBlockUnits|0(disabled)|
 |bool|useSuffixArrayLocalMatch|false|
 |bool|warmUpIndexOnOpen|true|
 |bool|warmUpValueOnOpen|false|
