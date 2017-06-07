@@ -48,11 +48,11 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |enum<br/>string|entropyAlgo|"NoEntropy"|Size gain is little,<br/>read is much slower|
 |string|indexType|"IL_256"|For rank-select implementaion|
 |int|checksumLevel|3|`3` for checksum on all data|
-|int|indexNestLevel|3|Large value makes index size smaller,<br/>but index speed slower|
+|int|indexNestLevel|3|Large value reduce index size,<br/>but slowdown index speed|
 |int|terarkZipMinLevel|0|Default `0` is good enough|
 |int|keyPrefixLen|0(disabled)|For mongorocks/myrocks...|
 |int|offsetArrayBlockUnits|0(disabled)|For offset compression|
-|bool|disableSecondPassIter|false|If `false`, disk/ssd space is reduced,<br/> but compact speed is slower |
+|bool|disableSecondPassIter|false|`false` reduce disk usage,<br/>but slowdown compact speed|
 |bool|useSuffixArrayLocalMatch|false|`true` slowdown compress|
 |bool|warmUpIndexOnOpen|true|Avoid pagefault on index search|
 |bool|warmUpValueOnOpen|false|Avoid pagefault on value read|
