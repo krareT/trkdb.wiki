@@ -45,8 +45,8 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |type|env var `suffix` or<br/>TerarkZipTableOption::`member`|Default|Description|
 |----|-------|-----------------------|----|
 |string|localTempDir|*|For temp files|
-|enum<br/>string|entropyAlgo|"NoEntropy"|Size gain is little,<br/>speed lose is great|
-|string|indexType|"IL_256"|For rank-select implementaion|
+|enum<br/>string|entropyAlgo|`NoEntropy`|Size gain is little,<br/>speed lose is great|
+|string|indexType|`IL_256`|For rank-select implementaion|
 |int|checksumLevel|3|`3` for checksum on all data|
 |int|indexNestLevel|3|Large value reduce index size,<br/>but slowdown index speed|
 |int|terarkZipMinLevel|0|Default `0` is good enough|
