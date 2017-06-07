@@ -42,31 +42,32 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 
 **1) Options defined in class `TerarkZipTableOption`**
 
-|type|env var `suffix` or<br/>TerarkZipTableOption::`member`|Default|
-|----|-------|-----------------------|
-|string|localTempDir|*|
-|enum by<br/>string|entropyAlgo|"NoEntropy"|
-|string|indexType|"IL_256"|
-|int|checksumLevel|3|
-|int|indexNestLevel|3|
-|int|terarkZipMinLevel|0|
-|int|keyPrefixLen|0(disabled)|
-|int|offsetArrayBlockUnits|0(disabled)|
-|bool|useSuffixArrayLocalMatch|false|
-|bool|warmUpIndexOnOpen|true|
-|bool|warmUpValueOnOpen|false|
-|float|estimateCompressionRatio|0.2|
-|float|sampleRatio|0.03|
-|float|indexCacheRatio|0|
-|int64|softZipWorkingMemLimit|16G|
-|int64|hardZipWorkingMemLimit|32G|
-|int64|smallTaskMemory|1.2G|
+|type|env var `suffix` or<br/>TerarkZipTableOption::`member`|Default|Description|
+|----|-------|-----------------------|----|
+|string|localTempDir|*|For temp files|
+|enum<br/>string|entropyAlgo|"NoEntropy"|Size gain is little,<br/>read is much slower|
+|string|indexType|"IL_256"|For rank-select implementaion|
+|int|checksumLevel|3|`3` for checksum on all data|
+|int|indexNestLevel|3|Large value makes index size smaller,<br/>but index speed slower|
+|int|terarkZipMinLevel|0|Default `0` is good enough|
+|int|keyPrefixLen|0(disabled)|For mongorocks/myrocks...|
+|int|offsetArrayBlockUnits|0(disabled)|For offset compression|
+|bool|disableSecondPassIter|false|If `false`, disk/ssd space is reduced,<br/> but compact speed is slower |
+|bool|useSuffixArrayLocalMatch|false|`true` slowdown compress|
+|bool|warmUpIndexOnOpen|true|Avoid pagefault on index search|
+|bool|warmUpValueOnOpen|false|Avoid pagefault on value read|
+|float|estimateCompressionRatio|0.2|...|
+|float|sampleRatio|0.03|...|
+|float|indexCacheRatio|0|typically `0`, or `0.001`|
+|int64|softZipWorkingMemLimit|16G|Limit zip working memory|
+|int64|hardZipWorkingMemLimit|32G|...|
+|int64|smallTaskMemory|1.2G|...|
 
 **2) Options defined in class `ColumnFamilyOptions`**
 
 |type|env var `suffix` or<br/>ColumnFamilyOptions::`member`|Default|
 |----|-------|-----------------------|
-|enum by<br/>string|compaction_style|universal|
+|enum<br/>string|compaction_style|universal|
 |int|num_levels|5|
 |int64|write_buffer_size|1G|
 |int|max_write_buffer_number|5|
