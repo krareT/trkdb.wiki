@@ -50,7 +50,7 @@ We stripped comments in the code snippet, our added new fields are:
 // These two fields are initialized in constructor:
   value_data_offset = 0;
   value_data_length = UINT32_MAX;
-```c++
+```
 
 ## Supporting Status
 * Supported by both iterator and DB::Get.
