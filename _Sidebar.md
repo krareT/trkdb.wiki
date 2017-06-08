@@ -6,6 +6,7 @@ Table of Contents
   - [[Using Full Features|Try TerarkDB With Full Features]]
 - Developer's Guide
   - [[Tuning Guide]]
+  - [[Partial Read on value data]]
 - Implementation Details
 - Migration
 - [[Benchmark List | Benchmark]]
