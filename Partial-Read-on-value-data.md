@@ -1,3 +1,4 @@
+[中文版](Partial Read on value data cn)
 ## Preface
 We are planed to implement a fuse filesystem by rocksdb, this filesystem is optimized for large number of small files.
 
