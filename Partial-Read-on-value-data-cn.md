@@ -18,7 +18,7 @@ We proposed a new solution for this problem:
 * Add support for read partial data of `value`, with `API` and `ABI` compatible
 
 ## API changes for supporting read partial data of `value`
-For performance reasons, struct/class data members are aligned, thus introduce paddings between ajacent data members. With careful design, such paddings can be minimized, but may lose code readability. `rocksdb` prefered code readabilty, so there are enough padding spaces in classes/structures.
+For performance reasons, struct/class data members are aligned, thus introduce paddings between adjacent data members. With careful design, such paddings can be minimized but may lose code readability. `rocksdb` prefered code readability, so there are enough padding spaces in classes/structures.
 
 If we add new data members at the padding space, we will not break the ABI(Application Binary Interface). We do so for  `rocksdb::ReadOptions`, with this new feature, users can use new `librocksdb.so`, and all existing application does not need to recompile, the behavior of API will keep unchanged.
 
