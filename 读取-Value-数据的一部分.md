@@ -8,16 +8,17 @@
 - 元数据包含文件类型，文件尺寸，更改时间，创建时间等信息
 - 文件数据指文件的内容，即便是对小文件，文件数据也比源数据要大很多
 
-The `key` of the DB should be full path name of a file, and the `value` is `meta data` and `file data`.
-`meta data` is accessed more often than `file data`, so we need to store `meta data` and `file data` separately.
+在 DB 中，`key` 应该是文件的全路径，`value` 则是文件元数据(meta data)和文件数据(file data)。元数据(meta data)比文件数据(file data)的访问更加频繁，所以我们需要将元数据和文件数据分开来存储。
 
-A straight forward way is to store `meta data` and `file data` in different column families, or add different prefix for file name as `key`. But these approaches both incurred space overhead, mainly for keys.
+比较直接的方法是将元数据和文件数据存储与不同的列簇中，或者通过给文件名增加一个额外的前缀作为新的 `key`来单独标示元数据，但这两种方法都需要额外的存储空间（主要是针对 key）。
 
-We proposed a new solution for this problem:
-* `meta data` is stored with `file data` together, they are concatenated as DB's `value`
-* Add support for read partial data of `value`, with `API` and `ABI` compatible
+我们考虑通过以下的方式来实现这个功能：
+* 元数据和文件数据连接在一起存储在 DB 的 `value` 中
+* 从 API 和 ABI 层面支持对 `value` 的部分读取
 
-## API changes for supporting read partial data of `value`
+## 让 API 支持对 `value` 的部分读取
+
+
 For performance reasons, struct/class data members are aligned, thus introduce paddings between adjacent data members. With careful design, such paddings can be minimized but may lose code readability. `rocksdb` prefered code readability, so there are enough padding spaces in classes/structures.
 
 If we add new data members at the padding space, we will not break the ABI(Application Binary Interface). We do so for  `rocksdb::ReadOptions`, with this new feature, users can use new `librocksdb.so`, and all existing application does not need to recompile, the behavior of API will keep unchanged.
