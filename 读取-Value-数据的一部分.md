@@ -54,8 +54,8 @@ We stripped comments in the code snippet, our added new fields are:
   value_data_length = UINT32_MAX;
 ```
 
-## Supporting Status
-* Supported by both iterator and DB::Get.
-* Supported by memtable (memtable common code)
-* Supported by `TerarkZipTable`
-* Not Supported by other SSTable
+## 功能支持
+* `iterator` 和 `DB::Get` 均支持该功能.
+* `memtable` 支持该功能
+* `TerarkZipTable` 支持该功能
+* 其他 `SSTable` 不支持
