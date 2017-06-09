@@ -59,8 +59,19 @@ We stripped comments in the code snippet, our added new fields are:
 * Not Supported by other SSTable
 
 ## Cooperate with Merge Operator
-In the fuse filesystem example, we use merge operator to update `meta data`, we just call `db->Merge(key, {meta data})`, it does not need to touch `file data`.
-
-In the merge operator, we just discard old `meta data`, and keep the newest `meta data`, when reading `meta data`, such as in directory iteration, it just need to read `meta data`, by setting `value_data_offset = 0` and `value_data_length = meta_len`, which `meta_len` here is a small constant(`meta data` is fixed length).
+In the fuse filesystem example, we use merge operator to update `meta data`:
+```c++
+  db->Merge(key, {meta data})； // blind write, no need to touch `file data`.
+```
+In the merge operator, we just discard old `meta data`, and keep the newest `meta data`, when reading `meta data`, such as in directory iteration, it just need to read `meta data`:
+```c++
+  // ...
+  rocksdb::ReadOptions ropt;
+  ropt.value_data_offset = 0;
+  ropt.value_data_length = META_LEN; // META_LEN is a constant
+                                     // because meta data is fixed length
+  db->Get(pathname, &meta_data);
+  // ...
+``` 
 
 By this way, we can implement a fuse filesystem with mininal overheads.
