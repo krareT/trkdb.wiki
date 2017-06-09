@@ -57,3 +57,10 @@ We stripped comments in the code snippet, our added new fields are:
 * Supported by memtable (memtable common code)
 * Supported by `TerarkZipTable`
 * Not Supported by other SSTable
+
+## Cooperate with Merge Operator
+In the fuse filesystem example, we use merge operator to update `meta data`, we just call `db->Merge(key, {meta data})`, it does not need to touch `file data`.
+
+In the merge operator, we just discard old `meta data`, and keep the newest `meta data`, when reading `meta data`, such as in directory iteration, it just need to read `meta data`, by setting `value_data_offset = 0` and `value_data_length = meta_len`, which `meta_len` here is a small constant(`meta data` is fixed length).
+
+By this way, we can implement a fuse filesystem with mininal overheads.
