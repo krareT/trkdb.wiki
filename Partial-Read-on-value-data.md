@@ -62,7 +62,7 @@ We stripped comments in the code snippet, our added new fields are:
 In the fuse filesystem example, we use merge operator to update `meta data`:
 ```c++
   rocksdb::WriteOptions wopt;
-  db->Merge(wopt, key, {meta data})； // blind write, no need to touch `file data`.
+  db->Merge(wopt, pathname, meta_data)； // blind write, no need to touch `file data`.
 ```
 In the merge operator, we just discard old `meta data`, and keep the newest `meta data`, when reading `meta data`, such as in directory iteration, it just need to read `meta data`:
 ```c++
