@@ -71,7 +71,7 @@ In the merge operator, we just discard old `meta data`, and keep the newest `met
   ropt.value_data_offset = 0;
   ropt.value_data_length = META_LEN; // META_LEN is a constant
                                      // because meta data is fixed length
-  db->Get(pathname, &meta_data);
+  db->Get(ropt, pathname, &meta_data);
   // ...
 ``` 
 
