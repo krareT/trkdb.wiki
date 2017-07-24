@@ -49,6 +49,8 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |string|indexType|`IL_256`|For rank-select implementaion|
 |int|checksumLevel|3|`3` for checksum on all data|
 |int|indexNestLevel|3|Large value reduce index size,<br/>but slowdown index speed|
+|int|indexNestScale|8|Large value reduce index size,<br/>but slowdown index speed|
+|int|indexTempLevel|0|Large value reduce index size,<br/>but slowdown index speed<br/>-1: disable index temp file<br/>0: being smart, use temp file for large index|
 |int|terarkZipMinLevel|0|Default `0` is good enough|
 |int|keyPrefixLen|0(disabled)|For mongorocks/myrocks...|
 |int|offsetArrayBlockUnits|0(disabled)|For offset compression|
