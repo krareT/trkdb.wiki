@@ -40,9 +40,9 @@ For more details, see [TerarkZipTableOptions](https://github.com/terark/terark-z
 #### 3.3.1. Full List of Options
 All options defined by env var have the prefix `TerarkZipTable_`. For example, for option `localTempDir`, the env variable name is `TerarkZipTable_localTempDir`.
 
-**1) Options defined in class `TerarkZipTableOption`**
+**1) Options defined in class `TerarkZipTableOptions`**
 
-|type|env var `suffix` or<br/>TerarkZipTableOption::`member`|Default|Description|
+|type|env var `suffix` or<br/>TerarkZipTableOptions::`member`|Default|Description|
 |----|-------|-----------------------|----|
 |string|localTempDir|*|For temp files|
 |enum<br/>string|entropyAlgo|`NoEntropy`|Space gain is little,<br/>Speed lose is great|
