@@ -58,6 +58,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |bool|useSuffixArrayLocalMatch|false|`true` slowdown compress|
 |bool|warmUpIndexOnOpen|true|Avoid pagefault on index search|
 |bool|warmUpValueOnOpen|false|Avoid pagefault on value read|
+|bool|enableCompressionProbe|true|Probe data compressibility, if not compressible, compression will be disabled|
 |float|estimateCompressionRatio|0.2|...|
 |float|sampleRatio|0.03|...|
 |float|indexCacheRatio|0|typically `0`, or `0.001`|
