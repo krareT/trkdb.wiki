@@ -42,7 +42,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 
 **1) Options defined in class `TerarkZipTableOptions`**
 
-|type|env var `suffix` or<br/>TerarkZipTableOptions::`member`|Default|Description|
+|type|env var `suffix` or<br/>TerarkZipTableOptions::<br/>`member`|Default|Description|
 |----|-------|-----------------------|----|
 |string|localTempDir|*|For temp files|
 |enum<br/>string|entropyAlgo|`NoEntropy`|Space gain is little,<br/>Speed lose is great|
