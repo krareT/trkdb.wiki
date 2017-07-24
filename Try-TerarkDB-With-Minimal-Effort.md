@@ -59,8 +59,8 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |bool|warmUpIndexOnOpen|true|Avoid pagefault on index search|
 |bool|warmUpValueOnOpen|false|Avoid pagefault on value read|
 |bool|enableCompressionProbe|true|Probe data compressibility, if not compressible, compression will be disabled|
-|float|estimateCompressionRatio|0.2|...|
-|float|sampleRatio|0.03|...|
+|float|estimateCompressionRatio|0.2|For reporting estimated output file size|
+|float|sampleRatio|0.03|sampleRatio for global value compression|
 |float|indexCacheRatio|0|typically `0`, or `0.001`|
 |int64|softZipWorkingMemLimit|16G|Limit zip working memory|
 |int64|hardZipWorkingMemLimit|32G|...|
