@@ -1,13 +1,16 @@
-** TODO **
+**TODO**
 
 1. 获取 `Dockerfile` 用于构建基础环境, 放在任意目录中，如 `terarkdb-tests/Dockerfile`
+
 2. 构建镜像：
 
 ```
 cd terarkdb-tests
 docker build -t terarkdb/tests .  # 镜像名称命名为 `terarkdb/tests`
 ```
+
 3. 通过镜像创建容器并进入容器 shell
+
 ```
 docker run -it --name test_name \
 -v /data/publicdata/wikipedia:/data \
@@ -18,9 +21,9 @@ terarkdb/tests
 其中:
 - `/data/publicdata/wikipedia` 下存储 `wikipidea.txt` 数据文件
 - `/oldssd2/frost/terarkdb-tests-docker-data2` 为数据库文件存储路径，一般使用 SSD 盘，需要提前创建一个 `tempdir` 目录
-```
 
-3. 进入镜像后:
+
+4. 进入镜像后:
 ```
 cd /home/terarkdb-tests-pkg
 
