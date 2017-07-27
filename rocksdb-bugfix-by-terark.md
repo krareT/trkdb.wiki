@@ -7,6 +7,7 @@
 不同的是，TerarkDB 默认使用 universal compaction，而 rocksdb 原版默认使用 level compaction。虽然总体上，rocksdb 的代码质量比较一般，但是 level compaction 经过了严酷的测试和广泛的实际应用，从而 bug 更少，特殊优化更多。
 
 rocksdb 发展至今，绝大部分使用场景都是以下组合:
+
 | 组件 | 实现 |
 |--------|------------------|
 |  MemTable | skip list |
