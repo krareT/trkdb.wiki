@@ -58,7 +58,7 @@ terarkdb/tests
 - `/oldssd2/frost/terarkdb-tests-docker-data2` 为数据库文件存储路径，一般使用 SSD 盘，需要提前创建一个 `tempdir` 目录
 
 
-**4. 进入镜像后: **
+**4. 进入镜像后:**
 
 引擎的测试分为两个阶段， 分别是数据加载阶段，和数据读写混合阶段：
 
