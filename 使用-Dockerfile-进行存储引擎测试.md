@@ -1,4 +1,4 @@
-1. 获取 `Dockerfile` 用于构建基础环境, 放在任意目录中，如 `terarkdb-tests/Dockerfile`:
+**1. 获取 `Dockerfile` 用于构建基础环境, 放在任意目录中，如 `terarkdb-tests/Dockerfile`:**
 
 ```
 # use ubuntu 16.04
@@ -37,14 +37,14 @@ RUN cd /home && wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/docker_
 RUN cd /home && tar -zxvf terarkdb-tests-pkg.tar.gz
 ```
 
-2. 构建镜像：
+**2. 构建镜像：**
 
 ```
 cd terarkdb-tests
 docker build -t terarkdb/tests .  # 镜像名称命名为 `terarkdb/tests`
 ```
 
-3. 通过镜像创建容器并进入容器 shell
+**3. 通过镜像创建容器并进入容器 shell : **
 
 ```
 docker run -it --name test_name \
@@ -58,7 +58,10 @@ terarkdb/tests
 - `/oldssd2/frost/terarkdb-tests-docker-data2` 为数据库文件存储路径，一般使用 SSD 盘，需要提前创建一个 `tempdir` 目录
 
 
-4. 进入镜像后:
+**4. 进入镜像后: **
+
+引擎的测试分为两个阶段， 分别是数据加载阶段，和数据读写混合阶段：
+
 ```
 cd /home/terarkdb-tests-pkg
 
@@ -71,7 +74,7 @@ bash terarkdb_run_wikipedia.sh
 
 以上两个脚本中的参数，分别如下所示：
 
-4.1. `terarkdb_load_wikipedia.sh` 表示数据加载阶段（只写）的启动脚本：
+**4.1. `terarkdb_load_wikipedia.sh` 表示数据加载阶段（只写）的启动脚本：**
 
 ```
 ./bench_terarkdb
@@ -106,7 +109,7 @@ bash terarkdb_run_wikipedia.sh
 - `flush_threads`: 将 MemTable 刷新到 SST 文件的线程数，在我们的测试中设为2时性能最好，设为3、4时性能都不如设为2时。
 
 
-2. `terarkdb_run_wikipedia.sh` 表示数据压测阶段(读写混合)启动脚本：
+**4.2. `terarkdb_run_wikipedia.sh` 表示数据压测阶段(读写混合)启动脚本：**
 
 ```
 ./bench_terarkdb
