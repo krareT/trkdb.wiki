@@ -37,14 +37,14 @@ RUN cd /home && wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/docker_
 RUN cd /home && tar -zxvf terarkdb-tests-pkg.tar.gz
 ```
 
-**2. 构建镜像：**
+**2. 构建镜像**
 
 ```
 cd terarkdb-tests
 docker build -t terarkdb/tests .  # 镜像名称命名为 `terarkdb/tests`
 ```
 
-**3. 通过镜像创建容器并进入容器 shell : **
+**3. 通过镜像创建容器并进入容器 shell**
 
 ```
 docker run -it --name test_name \
