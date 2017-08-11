@@ -56,7 +56,7 @@ terarkdb/tests
 其中:
 - `/data/publicdata/wikipedia` 下存储 `wikipidea.txt` 和 `wikipidea_key.txt` 数据文件
 - `/path/to/terarkdb-tests-docker-data` 为数据库文件存储路径，一般使用 SSD 盘，需要提前创建一个 `tempdir` 目录
-- 也可以另加载一个 SSD 盘目录来单独作为 `tempdir` 目录
+- 也可以另挂载一个 SSD 盘目录来单独作为 `tempdir` 目录
 
 **4. 进入镜像后:**
 
