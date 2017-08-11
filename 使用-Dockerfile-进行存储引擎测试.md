@@ -98,11 +98,12 @@ bash terarkdb_run_wikipedia.sh
 ```
 
 重点参数说明：
-1）write_rate_limit:：设定写速度，使写操作尽量按该速度进行。默认为30MB/s。当设置为零时auto_slowdown_write才会生效。
-2）auto_slowdown_write：仅在--write_rate_limit设置为零时生效。为 1 时，可能会因为 compact 太慢，导致写降速，为 0 时，对写速度不做限制，总是尽最大速度写入。在进行纯写测试时应设为0。
-3）enable_auto_compact：是否开启自动compact，纯写操作时应设为0
-4）rocksdb_memtable：设值该值时，必为vector。设定时使用使用 VectorRepFactory，不设置时rocksdb默认使用memtable。仅在 --action=load 时有用，使写性能更佳。
-5）flush_threads：将 MemTable 刷新到 SST 文件的线程数，在我们的测试中设为2时性能最好，设为3、4时性能都不如设为2时。
+
+- `write_rate_limit`: 设定写速度，使写操作尽量按该速度进行。默认为 30MB/s。当设置为零时 `auto_slowdown_write` 才会生效。
+- `auto_slowdown_write`: 仅在 `--write_rate_limit` 设置为零时生效。为 1 时，可能会因为 compact 太慢，导致写降速，为 0 时，对写速度不做限制，总是尽最大速度写入。在进行纯写测试时应设为0。
+- `enable_auto_compact`: 是否开启自动 compact，纯写操作时应设为 0
+- `rocksdb_memtable`: 设值该值时，必为 vector。设定时使用使用 VectorRepFactory，不设置时 RocksDB 默认使用 memtable。仅在 `--action=load` 时有用，使写性能更佳。
+- `flush_threads`: 将 MemTable 刷新到 SST 文件的线程数，在我们的测试中设为2时性能最好，设为3、4时性能都不如设为2时。
 
 
 2. `terarkdb_run_wikipedia.sh` 表示数据压测阶段(读写混合)启动脚本：
@@ -136,8 +137,7 @@ bash terarkdb_run_wikipedia.sh
 
 重点参数说明：
 
-1）thread_num：设定run线程数量。
-2）thread_plan_map：将左闭右闭区间的线程标记为指定标记，如--thread_plan_map=0-19:1将0到19线程标记为1，--thread_plan_map=20-20:0将20线程标记为0。
-3）plan_config：设定2）中标记的线程的读写更新操作比例（读：写：更新），如--plan_config=1:100:0:0将标记为1的线程的读写更新比例设为100：0：0，--plan_config=0:90:10:0将标记为0的线程的读写更新比例设为90：10：0。
-4）读写混合时，应将写速度适当降低，因为过快的写操作会影响到读操作。这时--write_rate_limit=10M将写速度设置为10MB/s，并仅使用一个线程来写，且该线程读写更新比列为90：10：0。这时enable_auto_compact需要设置为1（默认值）以开启自动compact，否则会影响读操作。
-5）`num_levels` 设为 9，`target_file_size_multiplier` 设为 2
+- `thread_num`：设定run线程数量。
+- `thread_plan_map`：将左闭右闭区间的线程标记为指定标记，如--thread_plan_map=0-19:1将0到19线程标记为1，--thread_plan_map=20-20:0将20线程标记为0。
+- `plan_config`：设定2）中标记的线程的读写更新操作比例（读：写：更新），如--plan_config=1:100:0:0将标记为1的线程的读写更新比例设为100：0：0，`--plan_config=0:90:10:0` 将标记为0的线程的读写更新比例设为90：10：0。
+- 读写混合时，应将写速度适当降低，因为过快的写操作会影响到读操作。这时 `--write_rate_limit=10M` 将写速度设置为10MB/s，并仅使用一个线程来写，且该线程读写更新比列为 `90：10：0`。这时 `enable_auto_compact` 需要设置为1（默认值）以开启自动compact，否则会影响读操作。
