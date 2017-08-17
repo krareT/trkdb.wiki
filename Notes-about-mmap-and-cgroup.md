@@ -1,12 +1,12 @@
 ## mmap and OS cache
-I will not explain the detailed principle of mmap and OS cache, for reference, you can read [memory-faq](https://landley.net/writing/memory-faq.txt)
+I will not explain the detailed principle of mmap and OS cache, for reference, you can read [memory-faq](https://landley.net/writing/memory-faq.txt) for background knowledge.
 
 Here I tell you some notes:
 
 1. When we calling `mmap` on a file, if (some of) the file contents(pages) is already in OS cache, these pages will bring into the mmap'ed area -- user app can access such area without page fault.
 1. When we read a (file backed) `mmap` and triggered a `page fault`:
     * This page may be already in the OS cache, but has not registered to this `mmap`, this is called `soft page fault`, or `minor page fault`.
-    * If this page is not in OS cache, it needs to be loaded from the backing file, this is called `hard page fault`, or `major page fault`
+    * If this page is not in OS cache, it needs to be loaded from the backing file, this is called `hard page fault`, or `major page fault`.
 1. When a `major page fault` happening, OS needs to load the requested page.
     * In most cases, when a page is requested, pages following this page is likely to be requested soon after.
     * So the OS will perform read ahead: read some following pages together(linux will read ahead 31 pages, so a page fault will read total 32 pages by default).
