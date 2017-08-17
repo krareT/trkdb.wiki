@@ -27,4 +27,4 @@ page will eventually get charged for it (once it is uncharged from
 the cgroup that brought it in -- this will happen on memory pressure).
 ```
 
-This means that, if we access a file by `read`(read existing file) or `write`(write new file) system call, and `mmap` this file later, we can bypass the cgroup memory limit! This is because pages of the file content was bring into OS cache by `read` or `write` system call, and later `mmap` for these pages will not charged by cgroup. Thus the process memory will be much larger than cgroup memory limit(we can see process memory by `top` or any other commands).
+This means that, if we access a file by `read`(read existing file) or `write`(write new file) system call, and `mmap` this file later, we can bypass the cgroup memory limit! This is because pages of the file content was brought into OS cache by `read` or `write` system call, and later `mmap` for these pages will not charged by cgroup. Thus the process memory will be much larger than cgroup memory limit(we can see process memory by `top` or any other commands).
