@@ -1,9 +1,9 @@
 [English](Notes-about-mmap-and-cgroup)
 ## mmap 和 操作系统 cache
 
-我这里不会介绍 mmap 和操作系统的的原理等背景知识，这些背景知识你可以参考[memory-faq](https://landley.net/writing/memory-faq.txt)。
+我这里不会介绍 mmap 和操作系统的的原理等背景知识，这些背景知识你可以参考 [memory-faq](https://landley.net/writing/memory-faq.txt)。
 
-这里只讲几个注意事项（这里不考虑因写保护等问题产生的 page fault）：
+这里只讲几个注意事项（以下讲的 page fault 不包含因写保护、权限等问题产生的 page fault）：
 1. 当我们在一个文件上调用 `mmap` 时，如果这个文件的（一些）内容已经在操作系统的 page cache 中了，那么这些 page 会直接映射到这个 `mmap` 空间中，也就是说，访问这些 page 时不会产生 page fault。
 
 1. 如果我们访问（基于文件的） mmap 的内存时触发了一个 page fault 。
