@@ -2,7 +2,7 @@
 ## mmap and OS cache
 I will not explain the detailed principle of mmap and OS cache, for reference, you can read [memory-faq](https://landley.net/writing/memory-faq.txt) for background knowledge.
 
-Here I tell you some notes:
+Here we describe some notes:
 
 1. When we calling `mmap` on a file, if (some of) the file contents(pages) is already in OS cache, these pages will bring into the mmap'ed area -- user app can access such area without page fault.
 1. When we read a (file backed) `mmap` and triggered a `page fault`:
