@@ -1,6 +1,6 @@
 [中文版](mmap-和-cgroup-注意事项)
 ## mmap and OS cache
-I will not explain the detailed principle of mmap and OS cache, for reference, you can read [memory-faq](https://landley.net/writing/memory-faq.txt) for background knowledge.
+We will not explain the detailed principle of mmap and OS cache, for reference, you can read [memory-faq](https://landley.net/writing/memory-faq.txt) for background knowledge.
 
 Here we describe some notes:
 
