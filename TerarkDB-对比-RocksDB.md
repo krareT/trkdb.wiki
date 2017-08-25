@@ -16,3 +16,6 @@
 
 2. PA-Zip 全称 Point Accessible Zip
 是一种全局压缩技术，用来压缩 Value 集合，可以直接在压缩的数据上根据整数 ID 定点提取单条 Value
+
+更多信息，请参考 [TerarkDB 文档](首页)
+
