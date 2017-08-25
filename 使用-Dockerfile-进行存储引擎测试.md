@@ -148,9 +148,9 @@ bash terarkdb_run_wikipedia.sh
 完整参数说明：[选项参数options](https://github.com/Terark/terarkdb-tests/blob/master/docs/%E9%A6%96%E9%A1%B5.md#选项参数options)
 
 
-**4. 使用自定义测试数据:**
+**5. 使用用户自定义的测试数据集:**
 
-数据加载阶段：
+数据加载阶段，修改以下参数即可：
 
 ```
 ...
@@ -180,4 +180,4 @@ bash terarkdb_run_wikipedia.sh
 说明：
 - fields_num 和 key_fields 同上加载数据阶段
 - insert_data_path 为插入操作中的插入数据的数据源文件
-- keys_data_path 为读操作中使用的所有 key 的文件（不需要 shuf 好）
+- keys_data_path 为读操作中使用的所有 key 的文件（不需要 shuffle）
