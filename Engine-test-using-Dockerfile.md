@@ -60,23 +60,23 @@ Explain:
 - `/path/to/terarkdb-tests-docker-data` database working dir, please use SSD，need to create a `tempdir` dir first.
 - You can also use another mounted directory as `tempdir`
 
-**4. 进入镜像后:**
+**4. After start the container:**
 
-引擎的测试分为两个阶段， 分别是数据加载阶段，和数据读写混合阶段：
+Engine test has two different phases: data loading and test read/write：
 
 ```
 cd /home/terarkdb-tests-pkg
 
-# 执行数据加载测试，改测试会读取 `wikipidea.txt` 数据文件并插入数据库
+# execute data loading, this will load data from `wikipidea.txt`
 bash terarkdb_load_wikipedia.sh
 
-# 数据加载完成后可以执行运行操作
+# After data loading, execute read/write test
 bash terarkdb_run_wikipedia.sh
 ```
 
-以上两个脚本中的参数，分别如下所示：
+Params explanition：
 
-**4.1. `terarkdb_load_wikipedia.sh` 表示数据加载阶段（只写）的启动脚本：**
+**4.1. `terarkdb_load_wikipedia.sh` means data loading phase script：**
 
 ```
 ./bench_terarkdb
@@ -102,16 +102,16 @@ bash terarkdb_run_wikipedia.sh
 --alt_engine_name=terarkdb_load_wikipedia
 ```
 
-重点参数说明：
+Important params：
 
-- `write_rate_limit`: 设定写速度，使写操作尽量按该速度进行。默认为 30MB/s。当设置为零时 `auto_slowdown_write` 才会生效。
-- `auto_slowdown_write`: 仅在 `--write_rate_limit` 设置为零时生效。为 1 时，可能会因为 compact 太慢，导致写降速，为 0 时，对写速度不做限制，总是尽最大速度写入。在进行纯写测试时应设为0。
-- `enable_auto_compact`: 是否开启自动 compact，纯写操作时应设为 0
-- `rocksdb_memtable`: 设值该值时，必为 vector。设定时使用使用 VectorRepFactory，不设置时 RocksDB 默认使用 memtable。仅在 `--action=load` 时有用，使写性能更佳。
-- `flush_threads`: 将 MemTable 刷新到 SST 文件的线程数，在我们的测试中设为2时性能最好，设为3、4时性能都不如设为2时。
+- `write_rate_limit`: Default is 30MB/s, when set to 0, `auto_slowdown_write` will be used(if set).
+- `auto_slowdown_write`: Only enabled when `--write_rate_limit` is set to 0. If set to 1，it may cause slower write speed since compact is slow. If set to 0 it will try its best to write.
+- `enable_auto_compact`: When test write performance, should set to 0
+- `rocksdb_memtable`: must use `vector` or default RocksDB memtable will be used, only useful on data loading phase.
+- `flush_threads`: Threads number that flush MemTable into SST file, default is 2.
 
 
-**4.2. `terarkdb_run_wikipedia.sh` 表示数据压测阶段(读写混合)启动脚本：**
+**4.2. `terarkdb_run_wikipedia.sh` represent data read/write testing script：**
 
 ```
 ./bench_terarkdb
@@ -140,12 +140,12 @@ bash terarkdb_run_wikipedia.sh
 --alt_engine_name=terarkdb_run_wikipedia
 ```
 
-重点参数说明：
+Important params：
 
-- `thread_num`：设定run线程数量。
-- `thread_plan_map`：将左闭右闭区间的线程标记为指定标记，如--thread_plan_map=0-19:1将0到19线程标记为1，--thread_plan_map=20-20:0将20线程标记为0。
-- `plan_config`：设定2）中标记的线程的读写更新操作比例（读：写：更新），如 `--plan_config=1:100:0:0` 将标记为1的线程的读写更新比例设为 100：0：0，`--plan_config=0:90:10:0` 将标记为0的线程的读写更新比例设为90：10：0。
-- 读写混合时，应将写速度适当降低，因为过快的写操作会影响到读操作。这时 `--write_rate_limit=10M` 将写速度设置为10MB/s，并仅使用一个线程来写，且该线程读写更新比列为 `90：10：0`。这时 `enable_auto_compact` 需要设置为1（默认值）以开启自动compact，否则会影响读操作。
+- `thread_num`：Threads of the running thread.
+- `thread_plan_map`：thread label setting, e.g. `--thread_plan_map=0-19:1` will label `0 to 19` threads as `1`，`--thread_plan_map=20-20:0` will label `thread 20` as `0`
+- `plan_config`：Work with the settings above. e.g. `--plan_config=1:100:0:0` will make `thread label 1` has the read/write/update percent `100%, 0%, 0%`. `--plan_config=0:90:10:0` will mark `thread label 0` with `90%, 10%, 0%` read/write/update.
+- When test mixed read/write, you should slow down write speed, since faster write speed will influence read performance. use `--write_rate_limit=10M` to set write limit as `10MB/s` and use only one thread to write.
 
 
 **5. Use your own dataset:**
