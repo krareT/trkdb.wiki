@@ -146,3 +146,38 @@ bash terarkdb_run_wikipedia.sh
 - 读写混合时，应将写速度适当降低，因为过快的写操作会影响到读操作。这时 `--write_rate_limit=10M` 将写速度设置为10MB/s，并仅使用一个线程来写，且该线程读写更新比列为 `90：10：0`。这时 `enable_auto_compact` 需要设置为1（默认值）以开启自动compact，否则会影响读操作。
 
 完整参数说明：[选项参数options](https://github.com/Terark/terarkdb-tests/blob/master/docs/%E9%A6%96%E9%A1%B5.md#选项参数options)
+
+
+**4. 使用自定义测试数据:**
+
+数据加载阶段：
+
+```
+...
+--fields_num=N
+--key_fields=n0,n1,n2
+--load_data_path=/path/to/wikipedia.txt
+...
+```
+
+说明：
+- load_data_path 为需要加载的数据文件
+- fields_num 为一行中共有多少（N）项，每项之间使用 \t 分割
+- key_fields 使用逗号（,）分割的数字列表，表示使用每行中的第 n0、n1、n2 项的组合作为 key，索引从 0 开始
+
+
+数据压测阶段：
+
+```
+...
+--fields_num=15
+--key_fields=0,1,2
+--insert_data_path=/path/to/wikipedia.txt
+--keys_data_path=/path/to/wikipedia_key.txt
+...
+```
+
+说明：
+- fields_num 和 key_fields 同上加载数据阶段
+- insert_data_path 为插入操作中的插入数据的数据源文件
+- keys_data_path 为读操作中使用的所有 key 的文件（不需要 shuf 好）
