@@ -51,6 +51,7 @@ We stripped comments in the code snippet, our added new fields are:
   value_data_offset = 0;
   value_data_length = UINT32_MAX;
 ```
+* Unfortunately, new rocksdb version rearranged `ReadOption` fields to eliminate paddings, so new **terark rocksdb(v5.8+)** is not binary compatible with corresponding official rocksdb...
 
 ## Supporting Status
 * Supported by both iterator and DB::Get.
