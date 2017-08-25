@@ -23,7 +23,7 @@
 1. 如果写入量很高，可以仅对底层 Level(level 数字更大) 的 SST 使用 Terark，高层 Level 使用 RocksDB 原生 SST<br/>
    默认所有 Level 都使用 Terark ，主要是为了平衡读写性能，因为高层 Level 一般访问更频繁，使用 Terark SST 内存消耗更小，从而改善总体性能
 
-## 关于 Bloom Filter
+## TerarkDB 不需要 Bloom Filter
 Bloom Filter 用来做否定测试，也就是说，如果 Bloom Filter 搜索 Key 失败，则该 Key 一定不存在，如果 Bloom Filter 搜索成功，该 Key 可能存在，也可能不存在。
 
 Bloom Filter 的优点是占用空间很小（一般情况下平均每个 Key 1~2 字节），搜索速度又很快，当然缺点就是它只能确认 Key 不存在。
