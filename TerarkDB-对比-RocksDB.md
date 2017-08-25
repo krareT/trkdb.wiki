@@ -6,7 +6,7 @@
 
 ## 技术实现
 1. 对 RocksDB 本身做了少量修改
-1. 替换了 RocksDB 的 SST(Static Sorted Table) 实现（TerarkZipTable）
+1. 替换了 RocksDB 的 SST(Static Sorted Table) 实现，即 TerarkZipTable
 
 ## TerarkZipTable
 `TerarkZipTable` 是将 Terark 特有的压缩技术 CO-Index 和 PA-Zip，适配到 RocksDB 的 SST 接口。从而将技术落地到工程：兼容整个 RocksDB 生态。
