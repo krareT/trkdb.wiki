@@ -17,5 +17,12 @@
 2. PA-Zip 全称 Point Accessible Zip
 是一种全局压缩技术，用来压缩 Value 集合，可以直接在压缩的数据上根据整数 ID 定点提取单条 Value
 
+## 参数调整及优化
+1. 使用 universal compaction，减小写放大
+1. 扩大 memtable，减小 L0 to L0 compact
+1. 如果写入量很高，可以仅对底层 Level(level 数字更大) 的 SST 使用 Terark，高层 Level 使用 RocksDB 原生 SST<br/>
+   默认所有 Level 都使用 Terark ，主要是为了平衡读写性能，因为高层 Level 一般访问更频繁，使用 Terark SST 内存消耗更小，从而改善总体性能
+
+
 更多信息，请参考 [TerarkDB 文档](首页)
 
