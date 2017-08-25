@@ -147,12 +147,13 @@ bash terarkdb_run_wikipedia.sh
 - `plan_config`：设定2）中标记的线程的读写更新操作比例（读：写：更新），如 `--plan_config=1:100:0:0` 将标记为1的线程的读写更新比例设为 100：0：0，`--plan_config=0:90:10:0` 将标记为0的线程的读写更新比例设为90：10：0。
 - 读写混合时，应将写速度适当降低，因为过快的写操作会影响到读操作。这时 `--write_rate_limit=10M` 将写速度设置为10MB/s，并仅使用一个线程来写，且该线程读写更新比列为 `90：10：0`。这时 `enable_auto_compact` 需要设置为1（默认值）以开启自动compact，否则会影响读操作。
 
-完整参数说明：[选项参数options](https://github.com/Terark/terarkdb-tests/blob/master/docs/%E9%A6%96%E9%A1%B5.md#选项参数options)
+
+**5. Use your own dataset:**
+
+Read the docs of the test program：[Test Program Docs](https://github.com/Terark/terarkdb-tests/blob/master/docs/home.md)
 
 
-**5. 使用用户自定义的测试数据集:**
-
-数据加载阶段，修改以下参数即可：
+Data load phase, change these params：
 
 ```
 ...
@@ -162,13 +163,14 @@ bash terarkdb_run_wikipedia.sh
 ...
 ```
 
-说明：
-- load_data_path 为需要加载的数据文件
-- fields_num 为一行中共有多少（N）项，每项之间使用 \t 分割
-- key_fields 使用逗号（,）分割的数字列表，表示使用每行中的第 n0、n1、n2 项的组合作为 key，索引从 0 开始
+Explain：
+- load_data_path : dataset file
+- fields_num : How many items（N）in a line，each item splitted by `\t`
+- key_fields : Splitted by `,`, e.g. `1,3,5` means use `1,3,5` columns as key
 
 
-数据压测阶段：
+Compress phase：
+
 
 ```
 ...
@@ -179,7 +181,7 @@ bash terarkdb_run_wikipedia.sh
 ...
 ```
 
-说明：
-- fields_num 和 key_fields 同上加载数据阶段
-- insert_data_path 为插入操作中的插入数据的数据源文件
-- keys_data_path 为读操作中使用的所有 key 的文件（不需要 shuffle）
+Explain：
+- fields_num and key_fields : same as loading phase
+- insert_data_path : Dataset of insert operations
+- keys_data_path : key set of read operations
