@@ -1,4 +1,4 @@
-**1. 获取 `Dockerfile` 用于构建基础环境, 放在任意目录中，如 `terarkdb-tests/Dockerfile`:**
+**1. Using `Dockerfile` to build a test environemnt, place the Dockerfile below into any directory, e.g. `terarkdb-tests/Dockerfile`:**
 
 ```
 # use ubuntu 16.04
@@ -37,14 +37,14 @@ RUN cd /home && wget http://terark-downloads.oss-cn-qingdao.aliyuncs.com/docker_
 RUN cd /home && tar -zxvf terarkdb-tests-pkg.tar.gz
 ```
 
-**2. 构建镜像**
+**2. Build docker image**
 
 ```
 cd terarkdb-tests
-docker build -t terarkdb/tests .  # 镜像名称命名为 `terarkdb/tests`
+docker build -t terarkdb/tests .  # change docker image name to `terarkdb/tests`
 ```
 
-**3. 通过镜像创建容器并进入容器 shell**
+**3. Create contianer by docker and start it**
 
 ```
 docker run -it --name test_name \
@@ -53,7 +53,7 @@ docker run -it --name test_name \
 terarkdb/tests
 ```
 
-其中:
+Explain:
 - `/data/publicdata/wikipedia` 下存储 `wikipidea.txt` 和 `wikipidea_key.txt` 数据文件
 - `/path/to/terarkdb-tests-docker-data` 为数据库文件存储路径，一般使用 SSD 盘，需要提前创建一个 `tempdir` 目录
 - 也可以另挂载一个 SSD 盘目录来单独作为 `tempdir` 目录
