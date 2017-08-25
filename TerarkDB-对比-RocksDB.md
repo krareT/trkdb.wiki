@@ -29,7 +29,7 @@ Bloom Filter 用来做否定测试，也就是说，如果 Bloom Filter 搜索 K
 Bloom Filter 的优点是占用空间很小（一般情况下平均每个 Key 1~2 字节），搜索速度又很快，当然缺点就是它只能确认 Key 不存在。
 
 ### 传统 SST 使用 Bloom Filter 来加速高层 Level 中 SST 的搜索
-高层（Level 值更小的 Level）的数据尺寸更小，但访问更频繁，未命中的概率就更高，而传统索引搜索速度较慢，所以，用 Bloom Filter 可以实现很好的加速效果。
+高层（Level 值更小的 Level）的数据尺寸更小，并且都是新数据，访问更频繁，未命中的概率更高，而传统索引搜索速度较慢，内存占用高，所以，用 Bloom Filter 可以实现很好的加速效果，并且相对内存占用较低。
 
 然而，Terark SST 用了 CO-Index，CO-Index 的压缩率和性能都非常高，和 Bloom Filter 相比，甚至在很多情况下空间和搜索性能同时占优，而且还是确定性的搜索，所以 Terark SST 就完全舍弃了 Bloom Filter。
 
