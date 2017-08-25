@@ -31,7 +31,7 @@ Bloom Filter 的优点是占用空间很小（一般情况下平均每个 Key 1~
 ### 传统 SST 使用 Bloom Filter 来加速高层 Level 中 SST 的搜索
 高层（Level 值更小的 Level）的数据尺寸更小，并且都是新数据，访问更频繁，未命中的概率更高，而传统索引搜索速度较慢，内存占用高，所以，用 Bloom Filter 可以实现很好的加速效果，并且相对内存占用较低。
 
-然而，Terark SST 用了 CO-Index，CO-Index 的压缩率和性能都非常高，和 Bloom Filter 相比，甚至在很多情况下空间和搜索性能同时占优，而且还是确定性的搜索，所以 Terark SST 就完全舍弃了 Bloom Filter。
+然而，Terark SST 用了 CO-Index，CO-Index 的压缩率和性能都非常高，和 Bloom Filter 相比，甚至在很多情况下空间和搜索性能同时占优，而且还是确定性的搜索（存在就是存在，不存在就是不存在），所以 Terark SST 就完全舍弃了 Bloom Filter。
 
 更多信息，请参考 [TerarkDB 文档](首页)
 
