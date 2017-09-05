@@ -19,7 +19,7 @@
 
 一切看上去都很美好，然而测试发现，当线程数量较多时，性能离预期相差太远！
 
-接下来的解决办法，只有做 `sharding`：创建多个 Lru cache，然后根据 key(fileId, page_id) 做 hash 进行 shard。
+接下来的解决办法，只有做 `sharding`：创建多个 Lru cache，然后根据 key(fileId, page_id) 做 hash 进行 sharding, sharding 的目的只有一个，就是减少 mutex 锁冲突。
 
 sharding 的效果非常好：32线程，31 shards，500 字节的随机读达到 2200万 op/sec。唯一的“缺点”就是，和单 Lru Cache 相比，sharding lru 并不是严格精确的 Lru，好在 page 数量会非常大，会有几百万，甚至几千万，几亿个 page，在统计意义上，也算是“精确”的 Lru 了。
 
