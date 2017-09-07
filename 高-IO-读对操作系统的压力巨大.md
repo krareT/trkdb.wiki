@@ -10,7 +10,7 @@
 
 ## 神挡杀神，佛挡杀佛
 
-我们决定自己做一个 user space page cache……
+什么也不能阻止 TerarkDB 的性能，我们决定自己做一个 user space page cache……
 
 为了性能，我们实现了一个 `LruReadonlyPageCache`，顾名思义：LRU，Readonly，PageCache，并且，为了最大化性能，以单个 page 为 cache 的单位，这样就可以使用 hash table 去进行搜索，当然，多线程的支持是必须的。
 
