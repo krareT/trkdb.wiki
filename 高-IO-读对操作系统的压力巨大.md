@@ -45,6 +45,8 @@
 
 接下来的解决办法，只有做 `sharding`：创建多个 Lru cache，然后根据 key(file, page_id) 做 hash 进行 sharding, sharding 的目的只有一个，就是减少修改 lru list 时的 mutex 锁冲突。
 
-sharding 的效果非常好：在 benchmark 中，32线程，31 shards，500 字节的随机读达到 2200万 op/sec。唯一的“缺点”就是，和单 Lru Cache 相比，sharding lru 并不是严格精确的 Lru，好在 page 数量会非常大，会有几百万，甚至几千万，几亿个 page，在统计意义上，也算是“精确”的 Lru 了。
+sharding 的效果非常好：在 benchmark 中，32线程，31 shards，500 字节的随机读达到 2300万 op/sec。唯一的“缺点”就是，和单 Lru Cache 相比，sharding lru 并不是严格精确的 Lru，好在 page 数量会非常大，会有几百万，甚至几千万，几亿个 page，在统计意义上，也算是“精确”的 Lru 了。
 
-接下来，在接近全命中的场景下，和操作系统的 `pread` 比了一下，竟然比操作系统的 `pread` 还要慢，操作系统的 `pread` 达到了 2500万 op/sec！要知道操作系统的 `pread` 是个系统调用，光系统调用本身就比函数调用慢不少呢……但是再仔细想想，正因为操作系统的 `pread` 要达到这么快，它才不能去维护精确的 lru 链表，导致极端情况下的性能崩溃。
+接下来，在接近全命中的场景下，和操作系统的 `pread` 比了一下，竟然比操作系统的 `pread` 还要慢，操作系统的 `pread` 达到了 2600万 op/sec！要知道操作系统的 `pread` 是个系统调用，光系统调用本身就比函数调用慢不少呢……但是再仔细想想，正因为操作系统的 `pread` 要达到这么快，它才不能去维护精确的 lru 链表，导致极端情况下的性能崩溃。
+
+要比操作系统 `pread` 快，只有增大 shards，增到 61 时，随机读达到 2800万 op/sec
