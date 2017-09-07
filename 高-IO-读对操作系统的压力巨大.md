@@ -14,7 +14,7 @@
 
 为了性能，我们实现了一个 `LruReadonlyPageCache`，顾名思义：LRU，Readonly，PageCache，并且，为了最大化性能，以单个 page 为 cache 的单位，这样就可以使用 hash table 去进行搜索，当然，多线程的支持是必须的。
 
-对于 LruCache，有一点很关键：每次访问时都需要对 lru list 进行修改，将访问到的那个节点移动到 lru head，这个操作需要修改 4 个结点，其中 head 伪结点总在 CPU cache 中，其它 3 个结点都是随机访问，当然，还有至少一次对 hash bucket 的随机访问（每多一个 hash 冲突，就多一个随机访问），所以，在 cache 命中的情况下，至少需要对内存进行 4 次随机访问，并且这些访问都要加锁。这还不包括对 buffer 的 memcpy，好在对 buffer 的 memcpy 不需要加锁，并且我们尽最大可能省略 memcpy。
+对于 LruCache，有一点很关键：每次访问时都需要对 lru list 进行修改，将访问到的那个节点移动到 lru head，这个操作需要修改 4 个结点，其中 head 伪结点总在 CPU cache 中，其它 3 个结点都是随机访问，当然，还有至少一次对 hash bucket 的随机访问（每多一个 hash 冲突，就多一个随机访问），所以，在 cache 命中的情况下，至少需要对内存进行 4 次随机访问，在 cache 很大时，全随机访问几乎总会导致 tlb miss，这样，就变成了 8 次对物理内存的随机访问，并且这些访问都要加锁。这还不包括对 buffer 的 memcpy，好在对 buffer 的 memcpy 不需要加锁，并且我们尽最大可能省略 memcpy。
 
 经过我们的仔细实现，最终达到这样的效果：
 * 假定每次 `read` 操作读入 `O(1)` 个 page: `O(1)` 的意思是说，不会一次性读入很多个 page
