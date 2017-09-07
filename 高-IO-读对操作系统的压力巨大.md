@@ -8,7 +8,9 @@
 
 代码很快改完并进入测试，然而情况依旧，`pread` 并没有达到我们预期的效果……
 
-有句话叫做“神挡杀神，佛挡杀佛”！我们决定自己做一个 user space page cache……
+## 神挡杀神，佛挡杀佛
+
+我们决定自己做一个 user space page cache……
 
 为了性能，我们实现了一个 `LruReadonlyPageCache`，顾名思义：LRU，Readonly，PageCache，并且，为了最大化性能，以单个 page 为 cache 的单位，这样就可以使用 hash table 去进行搜索，当然，多线程的支持是必须的。
 
