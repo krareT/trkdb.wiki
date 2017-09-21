@@ -12,7 +12,7 @@
 
 什么也不能阻止 TerarkDB 的性能，我们决定自己做一个 user space page cache……
 
-为了性能，我们实现了一个 `LruReadonlyPageCache`，顾名思义：LRU，Readonly，PageCache，并且，为了最大化性能，我们只针对高性能 SSD 做优化：以单个 page 为 cache 的单位，这样就可以使用 hash table 去进行搜索，当然，多线程的支持是必须的。
+为了性能，我们实现了一个 `LruReadonlyPageCache`，顾名思义：LRU，Readonly，PageCache，并且，为了最大化性能，我们只针对高性能 SSD 做优化：<br/>以单个 page 为 cache 的单位，这样就可以使用 hash table 去进行搜索，当然，多线程的支持是必须的。
 
 对于 LruCache，有一点很关键：每次访问时都需要对 lru list 进行修改，将访问到的那个节点移动到 lru head，这个操作需要修改 5 个结点(使用数组下标做链接):
 1. 从 lru list 中删除命中结点 x：需要修改命中结点的前后两个结点
