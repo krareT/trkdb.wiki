@@ -38,6 +38,7 @@ CREATE TABLE Student(
       * 从而，每个 vector 对应的总的 bit 个数就等于 `vector.size`
       * 如果该 BitMap 所有的 bit 都是 0，那说明，这个 index 实际上是 unique 的
 
+### 结论
 最终，我们得到了这样一个设计：
 ```c++
 template<class RankSelect1, class RankSelect2>
@@ -47,3 +48,5 @@ class CompositeUintIndex {...};
 * RankSelectBitMap
 * RankSelectAllZero
 * RankSelectFewOne
+
+在这个设计中，我们不用区分 Unique Index 和 Non Unique Index，当 RankSelect2 是 AllZero 时，它就是 Unique Index。恰好，MyRocks 的Index 结构中，中也没有区分 Unique Index 和 Non Unique Index……
