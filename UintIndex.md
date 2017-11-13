@@ -2,6 +2,7 @@
 
 这里面，最特殊的一类 Index，就是 UintIndex，顾名思义，就是 Key 为 unsigned int 时的 index。
 
+## 以 MySQL 为例
 在 MySQL 中，我们往往会建立这样一个表：
 ```mysql
 CREATE TABLE Student(
@@ -36,3 +37,16 @@ CREATE TABLE Student(
 |RankSelectFewZero|等效于 BitMap 极少数 bit 位 0，比如说只有 1% 的 bit 为 0<br/>只需要将这些为 0 的 bit 的位置保存为整数数组|
 
 那么，这三种情况，在形式上就可以统一起来！实际上，在代码实现中，这三种不同的 Rank-Select 实现是作为模板类 UintIndex 的模板参数的，在保持抽象的同时，又不损失性能。
+
+## 也可以应用到 MongoDB
+在 MongoDB 中，也存在类似 MySQL Student.id 这样的东西：
+
+MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Index：
+
+||Key|Value|
+|-|-|-|
+|RecordStore|RecordID uint64|Document|
+|UniqueIndex|IndexKey|RecordID uint64|
+|StandardIndex|IndexKey + RecordID uint64|
+
+这样，MongoDB 的 RecordStore 也可以利用 UintIndex
