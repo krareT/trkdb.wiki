@@ -6,7 +6,7 @@
 在 MySQL 中，我们往往会建立这样一个表：
 ```mysql
 CREATE TABLE Student(
-    sid INT PRIMARY KEY AUTO_INCREMENT,
+    id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255),
     KEY(name),
     -- others ...
