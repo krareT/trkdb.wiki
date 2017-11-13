@@ -100,10 +100,12 @@ Trie 可以用来实现 Index，下面这个 Succinct Trie 用的是 LOUDS 表�
 
 |||
 |--|--|
-|UintIndexFull|Key 是完整的整数范围，中间没有空洞|
+|[[UintIndex]]Full|Key 是完整的整数范围，中间没有空洞|
 |UintIndexFewHole|Key 是**非常密集**的整数范围，范围中只**缺失极少**的整数|
 |UintIndexBitMap |Key 是**比较密集**的整数范围，范围中有**缺失部分**的整数|
-|CompositeUintIndex|...|
+|[[CompositeUintIndex]]AllZero|...|
+|CompositeUintIndexBitMap|...|
+|CompositeUintIndexFewOne|...|
 
 这些 Index 的详细内容，我们会逐步介绍。
 
