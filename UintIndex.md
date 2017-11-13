@@ -50,3 +50,8 @@ MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Inde
 |StandardIndex|IndexKey + RecordID uint64|*Empty*|
 
 这样，MongoDB 的 RecordStore 也可以利用 UintIndex
+
+## 压缩率 & 性能
+压缩率自然不用说，UintIndexAllOne 的压缩率接近于无穷大，压缩率最差的 UintIndexBitMap，其压缩率也在 30 倍以上！
+
+性能，最关键的是性能，相比传统的块压缩，Nest Succinct Trie 最大的性能劣势在于顺序扫描（从头至尾顺序扫描，定位到某个点然后接着顺序扫描），因为对于 Nest Succinct Trie，即便是顺序扫描，它的计算也很复杂，并且内存访问非常随机。而对于 UintIndex，事情就简单多了，比 Nest Succinct Trie 会快 100 倍以上，其中占比最大的性能开销，就是函数调用本身！
