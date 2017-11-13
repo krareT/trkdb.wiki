@@ -1,4 +1,11 @@
-## CO-Index
+Terark 的可检索压缩（Searchable Compression）
+Terark 公司提出了“可检索压缩（Searchable Compression）”的概念，其核心也是直接在压缩的数据上执行搜索(search)和访问(extract)，但数据模型本身就是 KeyValue 模型，根据我们的测试，速度要比 FM-Index 快得多（两个数量级），具体来说：
+- 摒弃传统数据库的块压缩技术，采用全局压缩
+- 对 key 和 value 使用不同的全局压缩技术
+- 对 key 使用有搜索功能的全局压缩技术 CO-Index（对应 FM-Index 的 search）
+- 对 value 使用可定点访问的全局压缩技术 PA-Zip（对应 FM-Index 的 extract）
+
+## 对 Key 的压缩：CO-Index
 
 普通的索引技术，索引的尺寸相对于索引中原始 key 的尺寸大要大很多，有些索引使用前缀压缩，能在一定程度上缓解索引的膨胀，但仍然是治标不治本，无法解决索引占用内存过大的问题。
 Terark 提出了 CO-Index (Compressed Ordered Index) 的概念，并且通过一种叫做 Nested Succinct Trie 的数据结构实践了这个概念。
