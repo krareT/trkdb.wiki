@@ -45,18 +45,18 @@ struct Node { Node *left, *right; };
 #### Succinct Tree
 Succinct Tree 有很多种表达方式，这里列出常见的两种：
 
- ![DFUDS vs LOUDS](images/dfuds-louds.png)
+ ![DFUDS vs LOUDS](images/inside-terarkdb/dfuds-louds.png)
 
 **Succinct Trie = Succinct Tree + Trie Label**
 
 Trie 可以用来实现 Index，下面这个 Succinct Trie 用的是 LOUDS 表达方式，其中保存了 hat,is,it,a 四个 Key。
 
- ![LOUDS Trie](images/louds-trie.png)
+ ![LOUDS Trie](images/inside-terarkdb/louds-trie.png)
  
 #### Patricia Trie 加 嵌套
 仅使用 Succinct 技术，压缩率远远不够，所以又应用了路径压缩和嵌套。这样一来，压缩率就上了一个新的台阶。
 
- ![Nested Trie](images/nested-trie.png)
+ ![Nested Trie](images/inside-terarkdb/nested-trie.png)
 
 把上面这些技术综合到一起，就是 Terark 的 `Nest Succinct Trie`。
 
