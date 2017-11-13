@@ -1,5 +1,5 @@
 # TerarkDB 技术内幕
-TerarkDB 实现了存储引擎的性能巅峰，这里面包含了我们不懈的努力……
+TerarkDB 实现了存储引擎的性能巅峰，这里面，倾注着我们不懈的努力……
 
 ## 背景知识：FM-Index
 [FM-Index](https://en.wikipedia.org/wiki/FM-index) 的全名是 Full Text Matching Index，属于 [Succinct Data Structure](https://en.wikipedia.org/wiki/Succinct_data_structure) 家族，对数据有一定的压缩能力，并且可以直接在压缩的数据上执行搜索和访问。
