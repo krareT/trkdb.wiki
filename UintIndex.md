@@ -47,6 +47,6 @@ MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Inde
 |-|-|-|
 |RecordStore|RecordID uint64|Document|
 |UniqueIndex|IndexKey|RecordID uint64|
-|StandardIndex|IndexKey + RecordID uint64|
+|StandardIndex|IndexKey + RecordID uint64|*Empty*|
 
 这样，MongoDB 的 RecordStore 也可以利用 UintIndex
