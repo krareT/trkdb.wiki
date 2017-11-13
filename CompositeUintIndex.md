@@ -33,8 +33,9 @@ CREATE TABLE Student(
   * 在 Rank-Select 的 BitMap 中，为每个 `vector<PrimaryKey>` 添加起始标识和长度
     * 每个 vector 以 0 开始，vector 中有多少个 PrimaryKey，就在紧接着添加多少个 1
     * 在所有 vector 都结束后，末尾添加一个 0
-    * 我们已知，只要某个 SecondaryKey 存在，其对应的 `vector<PrimaryKey>` 的长度至少为 1，所以我们可以省去一个 bit，也就是说，起始
- 0 后面 1 的个数，等于 `vector.size - 1`，从而，每个 vector 对应的总的 bit 个数就是 1
+    * 我们已知，只要某个 SecondaryKey 存在，其对应的 `vector<PrimaryKey>` 的长度至少为 1，所以我们可以省去一个 bit
+      * 也就是说，起始 0 后面 1 的个数，等于 `vector.size - 1`
+      * 从而，每个 vector 对应的总的 bit 个数就等于 `vector.size`
       * 如果该 BitMap 所有的 bit 都是 0，那说明，这个 index 实际上是 unique 的
 
 最终，我们得到了这样一个设计：
