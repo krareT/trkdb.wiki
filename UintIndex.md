@@ -29,6 +29,7 @@ CREATE TABLE Student(
   - 利用 Rank-Select 的思想：内部ID = BitMap.rank1(id)
 
 进一步，在概念上，如果我们把 **一个空洞也没有** 和 **只有极少数的空洞** 也用 Rank-Select 来表达：
+
 |||
 |----|--|
 |RankSelectAllOne|等效于 BitMap 中所有 bit 都为 1，但并不需要保存这些 bit|
