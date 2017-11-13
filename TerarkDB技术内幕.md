@@ -35,7 +35,9 @@ struct Node { Node *left, *right; };
 ```
 每个结点占用 2ptr，如果我们对传统方法进行优化，结点指针用最小的 bits 数来表达，N 个结点就需要 <strong>2*⌈ log<sub>2</sub>⁡(N)⌉</strong> 个 bits。
 
-- 对比传统基本版和传统优化版，假设共有2^16个结点(包括null结点)，传统优化版需要2 bytes, 传统基本版需要4/8 bytes
+- 对比传统基本版和传统优化版，假设共有 2<sup>16</sup> 个结点(包括null结点)
+  - 传统优化版需要 2 bytes（整数作为指针：数组下标）
+  - 传统基本版需要 4 或 8 bytes（一个指针宽度）
 - 对比传统优化版和 Succinct，假设共有 10 亿(~2<sup>30</sup>)个结点
   - 传统优化版每个指针占用 ⌈log<sub>2</sub> (2<sup>30</sup>)⌉ = 30 bits，总内存占用：(<sup>(2*30)</sup>&frasl;<sub>8</sub>)*2<sup>30</sup> ≈ 7.5GB
   - 使用 Succinct，占用：（<sup>2.5</sup>&frasl;<sub>8</sub>）* 2<sup>30</sup> ≈ 312.5MB(每个结点 2.5 bits，其中 0.5 bits 是 rank-select 索引占用的空间）
