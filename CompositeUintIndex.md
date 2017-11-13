@@ -22,6 +22,7 @@ CREATE TABLE Student(
 * 以 [[UintIndex]] 的方式对待 SecondaryKey
 * 后面的 `PrimaryKey`，直接以数组的形式保存，我们只考虑 PrimaryKey 为定长的情况
   * PrimaryKey 为变长(例如String)时，占用空间可能会过多，此时将整个 `SecondaryKey + PrimaryKey` 使用 Nested Succinct Trie 表达会更合算
+  * PrimaryKey 为变长(例如String)的情况比较罕见
 
 ### 当索引非唯一时
 此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `StaticSortedMap<SecondaryKey, vector<PrimaryKey> >` ，同样，我们只考虑 PrimaryKey 为定长的情况。
