@@ -38,7 +38,7 @@ CREATE TABLE Student(
 
 那么，这三种情况，在形式上就可以统一起来！实际上，在代码实现中，这三种不同的 Rank-Select 实现是作为模板类 UintIndex 的模板参数的，在保持抽象的同时，又不损失性能。
 
-## 也可以应用到 MongoDB
+## 应用到 MongoDB
 在 MongoDB 中，也存在类似 MySQL Student.id 这样的东西：
 
 MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Index：
