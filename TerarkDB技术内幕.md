@@ -15,8 +15,9 @@ FM-Index 还支持更多其他操作，感兴趣的朋友可以进一步调研�
 但是，在 Terark 看来，FM-Index有几个致命的缺点：
 - 实现太复杂（这一点可以被少数的大牛们克服，不提也罢）
 - 压缩率不高（比流式压缩例如gzip差太多）
-- 搜索(search)和访问(extract)速度都很慢（在2016年最快的CPU i7-6700K 上，单线程吞吐率不超过 7MB/sec）
-- 压缩过程又慢又耗内存（Berkeley 的 Succinct压缩过程内存消耗是源数据的50倍以上）
+- 搜索(search)和访问(extract)速度都很慢
+  - 在2016年最快的CPU i7-6700K 上，单线程吞吐率不超过 7MB/sec
+- 压缩过程又慢又耗内存（Berkeley Succinct 压缩过程内存消耗是源数据的 50 倍以上）
 - 数据模型是 Flat Text，不是数据库的 KeyValue 模型
 
 可以用一种简单的方式把 Flat Model 转化成 KeyValue Model：挑选一个在 key 和 value 中都不会出现的字符 `#`（如果无法找出这样的字符，需要进行转义编码），每个key前后都插入该字符，key 之后紧邻的就是 value。这样，search(`#key#`) 返回了 `#key#` 出现的位置，我们就能很容易地拿到 value 了。
