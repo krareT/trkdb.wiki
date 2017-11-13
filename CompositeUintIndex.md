@@ -18,10 +18,31 @@ CREATE TABLE Student(
 <table><tr><td>PrefixID</td><td>SecondaryKey</td><td>PrimaryKey</td></tr></table>
 
 ### 当索引是 unique 索引时
-此时 `SecondaryKey` 和 `PrimaryKey` 是一对一的，这个索引可以看成是一个 `map<SecondaryKey, PrimaryKey>`。这个优化实现就非常简单了: 
-* 以 [[UintIndex]] 的方式对待 `Key Value Map` 的 `Key`
+此时 `SecondaryKey` 和 `PrimaryKey` 是一对一的，这个索引可以看成是一个 `StaticSortedMap<SecondaryKey, PrimaryKey>`。这个优化实现就非常简单了: 
+* 以 [[UintIndex]] 的方式对待 SecondaryKey
 * 后面的 `PrimaryKey`，直接以数组的形式保存，我们只考虑 PrimaryKey 为定长的情况
   * PrimaryKey 为变长(例如String)时，占用空间可能会过多，此时将整个 `SecondaryKey + PrimaryKey` 使用 Nested Succinct Trie 表达会更合算
 
 ### 当索引非唯一时
-此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `map<SecondaryKey, vector<PrimaryKey> >` 
+此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `StaticSortedMap<SecondaryKey, vector<PrimaryKey> >` ，同样，我们只考虑 PrimaryKey 为定长的情况。
+
+当习惯了 Rank-Select 思维方式时，很自然的：
+* 以 [[UintIndex]] 的方式对待 SecondaryKey
+* 后面的 `vector<PrimaryKey>`，使用 `Rank-Select + 数组` 的形式保存
+  * 把所有的 PrimaryKey 平铺开来，放到一个巨大的数组
+  * 在 Rank-Select 的 BitMap 中，为每个 `vector<PrimaryKey>` 添加起始标识和长度
+    * 每个 vector 以 0 开始，vector 中有多少个 PrimaryKey，就在紧接着添加多少个 1
+    * 在所有 vector 都结束后，末尾添加一个 0
+    * 我们已知，只要某个 SecondaryKey 存在，其对应的 `vector<PrimaryKey>` 的长度至少为 1，所以我们可以省去一个 bit，也就是说，起始
+ 0 后面 1 的个数，等于 `vector.size - 1`，从而，每个 vector 对应的总的 bit 个数就是 1
+      * 如果该 BitMap 所有的 bit 都是 0，那说明，这个 index 实际上是 unique 的
+
+最终，我们得到了这样一个设计：
+```c++
+template<class RankSelect1, class RankSelect2>
+class CompositeUintIndex {...};
+```
+`RankSelect1` 对应于 [[UintIndex]] 中的 RankSelect，RankSelect2 用来表达 `vector<PrimaryKey>`。同理，根据 0 和 1 的相对数量，RankSelect2 可以是：
+* RankSelectBitMap
+* RankSelectAllZero
+* RankSelectFewOne
