@@ -133,7 +133,7 @@ Terark 研发了一种叫做 `PA-Zip (Point Accessible Zip)` 的压缩技术：�
 |**压缩率**|比 FM-Index 的压缩率高 3 倍以上|
 	
 ## 结合 Key 与 Value
-Key 以全局压缩的形式保存在 IndexCO-Index 中，Value 以全局压缩的形式保存在 PA-Zip中。搜索一个 kKey，会得到一个内部 ID，根据这个内部 ID，去全局压缩的 Value 集合 PA-Zip 中定点访问该 ID 对应的 vValue，整个过程中只触碰访问需要的数据，不需要触碰其它数据。
+Key 以全局压缩的形式保存在 IndexCO-Index 中，Value 以全局压缩的形式保存在 PA-Zip中。搜索一个 kKey，会得到一个内部 ID，根据这个内部 ID，去全局压缩的 Value 集合 PA-Zip 中定点访问该 ID 对应的 Value，整个过程中只触碰访问需要的数据，不需要触碰其它数据。
 
 这样，不需要专用的缓存(例如 RocksDB 中的 DB Cache)，仅使用 mmap，完美配合文件系统缓存，整个 DB 只有 mmap 的文件系统缓存这一层缓存，再加上超高的压缩率，大幅降低了内存用量，并且大幅简化了系统的复杂性，最终大幅提高了数据库的性能。
 
