@@ -15,9 +15,11 @@ CREATE TABLE Student(
 这里的 `PRIMARY KEY` 最终体现到 MyRocks，是这样的形式：
 <table><tr><td>PrefixID</td><td>id</td></tr></table>
 
-通过配置，我们可以通过 `keyPrefixLen` 将 `PrefixID` 分离出去，这样，Index 中就只剩下一个 `id` 字段了，并且，在 SST 中，这些 `id` 往往都是比较紧密的范围（被删除的 `id` 是范围中的`空洞`），比如，在某个 SST 中，存储的 id 范围是 1,000,000~2,000,000。并且，我们知道，CO-Index 会将用户 Key(在这里就是 id 字段) 映射到一个 `内部ID`，再用这个 `内部ID` 去访问 PA-Zip……
+通过配置，我们可以通过 `keyPrefixLen` 将 `PrefixID` 分离出去，这样，Index 中就只剩下一个 `id` 字段了，并且，在 SST 中，这些 `id` 往往都是比较紧密的范围（被删除的 `id` 是范围中的`空洞`），比如，在某个 SST 中，存储的 id 范围是 1,000,000~2,000,000。
 
-在一个 SST 中，把这一切串起来，现在，我们就能使用简单且高效的方式来实现 Index 了：
+并且，我们知道，CO-Index 会将用户 Key(在这里就是 id 字段) 映射到一个 `内部ID`，再用这个 `内部ID` 去访问 PA-Zip……
+
+在一个 SST 中，把这一切串起来，我们就能使用简单且高效的方式来实现 Index 了：
 
 * 如果这个范围中，一个`空洞`也没有，那么，Index 中我们只需要保存 `id` 的最大最小值。
   - 内部ID = Student.id - MinStudentID
