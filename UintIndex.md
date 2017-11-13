@@ -33,6 +33,6 @@ CREATE TABLE Student(
 |||
 |----|--|
 |RankSelectAllOne|等效于 BitMap 中所有 bit 都为 1，但并不需要保存这些 bit|
-|RankSelectFewZero|等效于 BitMap 极少数 bit 位 0，<br/>只需要将这些为 0 的 bit 的位置保存为整数数组|
+|RankSelectFewZero|等效于 BitMap 极少数 bit 位 0，比如说只有 1% 的 bit 为 0<br/>只需要将这些为 0 的 bit 的位置保存为整数数组|
 
 那么，这三种情况，在形式上就可以统一起来！实际上，在代码实现中，这三种不同的 Rank-Select 实现是作为模板类 UintIndex 的模板参数的，在保持抽象的同时，又不损失性能。
