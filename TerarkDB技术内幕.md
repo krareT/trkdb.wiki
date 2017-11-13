@@ -1,4 +1,29 @@
-Terark 的可检索压缩（Searchable Compression）
+# TerarkDB技术内幕
+## 背景知识：FM-Index
+FM-Index 的全名是 Full Text Matching Index，属于 Succinct Data Structure 家族，对数据有一定的压缩能力，并且可以直接在压缩的数据上执行搜索和访问。
+
+FM-Index 的功能非常丰富，历史也已经相当悠久，不算是一种新技术，在一些特殊场景下也已经得到了广泛应用，但是因为各种原因，一直不温不火。最近几年，FM-Index开始有些活跃，首先是 github 上有个大牛实现了全套 Succinct 算法([sdsl-lite](https://github.com/simongog/sdsl-lite))，其中包括 FM-Index，其次 Berkeley 的 Succinct 项目也使用了 FM-Index 。
+
+FM-Index 属于 Offline 算法（一次性压缩所有数据，压缩好之后不可修改），一般基于 BWT 变换（BWT 变换基于后缀数组），压缩好的 FM-Index 支持以下两个最主要的操作：
+- data = extract(offset, length)
+- {offset} = search(string) ，返回多个匹配 string 的位置/偏移(offset)
+
+FM-Index 还支持更多其他操作，感兴趣的朋友可以进一步调研。
+
+但是，在笔者看来，FM-Index有几个致命的缺点：
+- 实现太复杂（这一点可以被少数的大牛们克服，不提也罢）
+- 压缩率不高（比流式压缩例如gzip差太多）
+- 搜索(search)和访问(extract)速度都很慢（在2016年最快的CPU i7-6700K 上，单线程吞吐率不超过 7MB/sec）
+- 压缩过程又慢又耗内存（Berkeley 的 Succinct压缩过程内存消耗是源数据的50倍以上）
+- 数据模型是 Flat Text，不是数据库的 KeyValue 模型
+
+可以用一种简单的方式把 Flat Model 转化成 KeyValue Model：挑选一个在 key 和 value 中都不会出现的字符 `#`（如果无法找出这样的字符，需要进行转义编码），每个key前后都插入该字符，key 之后紧邻的就是 value。这样，search(`#key#`) 返回了 `#key#` 出现的位置，我们就能很容易地拿到 value 了。
+
+Berkeley 的 Succinct项目在 FM-Index 的 Flat Text 模型上实现了更丰富的行列(Row-Column)模型，付出了巨大的努力，达到了一定的效果，但离实用还相差太远。
+
+感兴趣的朋友可以仔细调研下 FM-Index，相信会有一些有趣的发现。
+
+## Terark 的可检索压缩（Searchable Compression）
 Terark 公司提出了“可检索压缩（Searchable Compression）”的概念，其核心也是直接在压缩的数据上执行搜索(search)和访问(extract)，但数据模型本身就是 KeyValue 模型，根据我们的测试，速度要比 FM-Index 快得多（两个数量级），具体来说：
 - 摒弃传统数据库的块压缩技术，采用全局压缩
 - 对 key 和 value 使用不同的全局压缩技术
