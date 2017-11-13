@@ -1,6 +1,6 @@
 # TerarkDB技术内幕
 ## 背景知识：FM-Index
-FM-Index 的全名是 Full Text Matching Index，属于 Succinct Data Structure 家族，对数据有一定的压缩能力，并且可以直接在压缩的数据上执行搜索和访问。
+[FM-Index](https://en.wikipedia.org/wiki/FM-index) 的全名是 Full Text Matching Index，属于 [Succinct Data Structure](https://en.wikipedia.org/wiki/Succinct_data_structure) 家族，对数据有一定的压缩能力，并且可以直接在压缩的数据上执行搜索和访问。
 
 FM-Index 的功能非常丰富，历史也已经相当悠久，不算是一种新技术，在一些特殊场景下也已经得到了广泛应用，但是因为各种原因，一直不温不火。最近几年，FM-Index开始有些活跃，首先是 github 上有个大牛实现了全套 Succinct 算法([sdsl-lite](https://github.com/simongog/sdsl-lite))，其中包括 FM-Index，其次 Berkeley 的 [Succinct 项目](http://succinct.cs.berkeley.edu/)也使用了 FM-Index 。
 
