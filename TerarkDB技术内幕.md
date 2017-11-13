@@ -58,7 +58,7 @@ Terark 使用了自己研发的一种叫做 Nested Succinct Trie 的索引技术
 #### Succinct Data Structure 介绍
 Succinct Data Structure 是一种能够在接近于信息论下限的空间内来表达对象的技术，通常使用位图来表示，用位图上的 rank 和 select 来定位。
 
-虽然能够极大的降低内存占用量，但是实现起来较为复杂，并且性能低很多（时间复杂度的常数项很大）。目前比较流行的是 [SDSL-Lite](https://github.com/simongog/sdsl-lite)，Terark 使用[自己实现的 Rank-Select](http://github.com/Terark/terark-base)，性能更好。
+虽然能够极大的降低内存占用量，但是实现起来较为复杂，并且性能低很多（时间复杂度的常数项很大）。目前比较流行的是 [SDSL-Lite](https://github.com/simongog/sdsl-lite)，但是为了追求极致的性能，Terark [自己实现了 Rank-Select](http://github.com/Terark/terark-base)，性能对比: [terark vs SDSL-Lite](https://github.com/Terark/terark-wiki-zh_cn/blob/master/rankselect/rankselect.md)。
 
 #### 以二叉树为例
 传统的表现形式是一个结点中包含两个指针：
