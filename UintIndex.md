@@ -8,7 +8,7 @@
 CREATE TABLE Student(
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) INDEX,
-    dorm_id INT KEY,
+    dorm_id INT INDEX,
     -- others ...
 );
 ```
