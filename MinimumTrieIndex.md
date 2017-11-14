@@ -9,7 +9,7 @@ Nested Succinct Trie 作为变长 Key 的索引，有优异的压缩率和随机
 CREATE TABLE Student(
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) INDEX,
-    dorm_id INT KEY,
+    dorm_id INT INDEX,
     -- others ...
 );
 ```
