@@ -35,7 +35,7 @@ SST Builder 并不知道索引的 Schema，在把 `PrefixID` 剔除之后，剩�
   * 此时直接将后缀存储为元素长度为大于最小长度的某个值（例如 4 字节）
   * 此时就存在一个前缀对应多个后缀的情况，可以用 Rank Select 来进行解决，使用类似 [[CompositeUintIndex]] 的方式
     * 这种情况下，Reorder 会更复杂一些
-  * 使用了 Rank Select，前缀唯一（无重复）的情况就可以通过 `RankSelectAllZero`，就可以作为一种特殊解
+  * 使用了 Rank Select，前缀唯一（无重复）的情况就可以通过 `RankSelectAllZero` 来实现，作为一种特殊解
 
 ## 推广到 MongoDB
 MongoDB(MongoRocks) 的 `UniqueIndex`，不太需要这种优化，但是它的 `StandardIndex`，也就是 `NonUniqueIndex`，其存储方式跟 MySQL 是非常类似的：
