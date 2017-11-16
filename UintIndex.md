@@ -20,9 +20,11 @@ CREATE TABLE Student(
 
 并且，我们知道，CO-Index 会将用户 Key(在这里就是 id 字段) 映射到一个 `内部ID`，再用这个 `内部ID` 去访问 PA-Zip……
 
+在一个 SST 中，把这一切串起来，我们就能使用简单且高效的方式来实现 Index 了：
+
 ![UintIndex Image](images/co-index/UintIndex.png)
 
-在一个 SST 中，把这一切串起来，我们就能使用简单且高效的方式来实现 Index 了：
+图中的 `ValueOrd` 就是前面说的 `内部ID`.
 
 * 如果这个范围中，一个`空洞`也没有，那么，Index 中我们只需要保存 `id` 的最大最小值。
   - 内部ID = Student.id - MinStudentID
