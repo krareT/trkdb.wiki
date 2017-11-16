@@ -24,7 +24,7 @@ CREATE TABLE Student(
 
 ![UintIndex Image](images/co-index/UintIndex.png)
 
-图中的 `ValueOrd` 就是前面说的 `内部ID`.
+图中的 `ValueOrd` 就是前面说的 `内部ID`，Index 共有 108 个 Key，BitMap 中有 `MaxKey - MinKey + 1 = 229` 个 Bit。
 
 * 如果这个范围中，一个`空洞`也没有，那么，Index 中我们只需要保存 `id` 的最大最小值。
   - 内部ID = Student.id - MinStudentID
