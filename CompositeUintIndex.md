@@ -27,7 +27,7 @@ KeyValue 中的 `Value` 就直接为空。
 ### 当索引非唯一时
 此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `StaticSortedMap<SecondaryKey, Group<PrimaryKey> >` ，同样，我们只考虑 PrimaryKey 为定长的情况。
 
-当习惯了 Rank-Select 思维方式时，很自然的，我们以 [[UintIndex]] 的方式对待 SecondaryKey，对后面的 `Group<PrimaryKey>`，使用 `Rank-Select + 数组` 的形式保存：
+当习惯了 Rank-Select 思维方式时，很自然的，我们仍以 [[UintIndex]] 的方式对待 SecondaryKey，对后面的 `Group<PrimaryKey>`，则使用 `Rank-Select + 数组` 的形式保存：
 * 把所有的 PrimaryKey 平铺开来，放到一个巨大的数组
 * 在 Rank-Select 的 BitMap 中，为每个 `Group<PrimaryKey>` 添加起始标识和长度
   * 每个 Group 以 0 开始，Group 中有多少个 PrimaryKey，就在紧接着添加多少个 1
