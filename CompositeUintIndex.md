@@ -10,10 +10,10 @@ CREATE TABLE Student(
     -- others ...
 );
 ```
-这次我们看 dorm_id（宿舍ID）上的 `Secondary Index`:
-
-在 MyRocks 中，`Secondary Key` 的逻辑结构如下：
-<table><tr><td>PrefixID</td><td>SecondaryKey</td><td>PrimaryKey</td></tr></table>
+这次我们看 dorm_id（宿舍ID）上的 `Secondary Index`，对于 MyRocks，`Secondary Index` 对应到底层的 `KeyValue` 模型，`KeyValue`中
+ `Key` 的逻辑结构为：
+<span><table><tr><td>PrefixID</td><td>SecondaryKey</td><td>PrimaryKey</td></tr></table></span>
+KeyValue 中的 `Value` 为空。
 
 ### 当索引是 unique 索引时
 此时 `SecondaryKey` 和 `PrimaryKey` 是一对一的，这个索引可以看成是一个 `StaticSortedMap<SecondaryKey, PrimaryKey>`。这个优化实现就非常简单了: 
