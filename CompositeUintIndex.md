@@ -30,7 +30,7 @@ KeyValue 中的 `Value` 就直接为空。
 当习惯了 Rank-Select 思维方式时，很自然的，我们仍以 [[UintIndex]] 的方式对待 SecondaryKey，对后面的 `Group<PrimaryKey>`，则使用 `Rank-Select + 数组` 的形式保存：
 * 把所有的 PrimaryKey 平铺开来，放到一个巨大的数组
 * 在 Rank-Select 的 BitMap 中，为每个 `Group<PrimaryKey>` 添加起始标识和长度
-  * 每个 Group 以 0 开始，Group 中有多少个 PrimaryKey，就在紧接着添加多少个 1
+  * 每个 Group 以 0 开始，Group 中有多少个 PrimaryKey，就再紧接着添加多少个 1
   * 在所有 Group 都结束后，末尾添加一个额外的 0（用于简化代码）
   * 我们已知，只要某个 SecondaryKey 存在，其对应的 `Group<PrimaryKey>` 的长度就至少为 1，所以我们可以省去一个 bit
     * 也就是说，起始 0 后面 1 的个数，等于 `Group.size - 1`
