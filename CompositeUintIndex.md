@@ -1,7 +1,4 @@
-在**特殊的** CO-Index 中，除了 [[UintIndex]]，还有 CompositeUintIndex:
-* 有个 Uint 值在一定范围内的前缀，并且有一定的区分度。
-
-引入该 Index 的目的又是什么呢？
+在**特殊的** CO-Index 中，除了 [[UintIndex]]，还有 `CompositeUintIndex`：
 
 ## 仍以 MySQL 为例
 还是 [[UintIndex]] 中的那个表：
