@@ -70,13 +70,15 @@ MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Inde
 这样，MongoDB 的 `RecordStore` 可以使用 [[UintIndex]]，`UniqueIndex` 和 `StandardIndex` 则可以使用 `CompositeUintIndex`。
 
 以最常用的 `_id` 索引为例，`_id` 是 `UniqueIndex`，通常是 `ObjectId` 类型：
-<table border="1">
-     <caption>ObjectID layout</caption>
-     <tbody><tr>
+<table>
+     <tbody align="center">
+     <tr><th colspan="12">ObjectId layout</th></tr>
+<tr>
          <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
      </tr>
      <tr>
          <td colspan="4">time</td><td colspan="3">machine</td> <td colspan="2">pid</td><td colspan="3">inc</td>
      </tr>
 </tbody></table>
+
 这样，`time` 部分就对应 `CompositeUintIndex` 的 `PrefixKey`，余下的就是 `Suffix`。
