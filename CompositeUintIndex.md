@@ -54,4 +54,5 @@ class CompositeUintIndex {...};
 * RankSelectFewOne
 * RankSelectFewZero
 
-在这个设计中，我们不用区分 Unique Index 和 Non Unique Index，当 RankSelect2 是 AllZero 时，它就是 Unique Index。恰好，MyRocks 的Index 结构中，也没有区分 Unique Index 和 Non Unique Index……
+在这个设计中，我们不用区分 Unique Index 和 Non Unique Index，当 RankSelect2 是 AllZero 时，它就是 Unique Index。恰好，MyRocks 的
+ Index 结构中，也没有区分 Unique Index 和 Non Unique Index……
