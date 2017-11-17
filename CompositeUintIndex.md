@@ -81,6 +81,6 @@ MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Inde
 </tr>
 </tbody></table>
 
-实际上，存为 IndexKey 的时候，因为可以为任意类型，例如 `String`，或者 `Long`，而不光是`ObjectId`，所以最前面还有个一字节的 `type` 前缀，这样，`type+time` 部分就对应 `CompositeUintIndex` 的 `PrefixKey`，余下的就是 `Suffix`。
+实际上，存储为 IndexKey 的时候，因为可以为任意类型，例如 `String`，或者 `Long`，而不光是`ObjectId`，所以最前面还有个一字节的 `type` 前缀，这样，`type+time` 部分就对应 `CompositeUintIndex` 的 `PrefixKey`，余下的就是 `Suffix`。
 
 **彩蛋**：我们可以看到，`machine+pid` 在一个 MongoDB Server 进程中是永远不变的，所以，还可以进一步压缩……
