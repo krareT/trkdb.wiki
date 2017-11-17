@@ -25,19 +25,22 @@ CREATE TABLE Student(
   * PrimaryKey 为变长(例如String)的情况比较罕见
 
 ### 当索引非唯一时
-此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `StaticSortedMap<SecondaryKey, vector<PrimaryKey> >` ，同样，我们只考虑 PrimaryKey 为定长的情况。
+此时同一个 `SecondaryKey` 可能会对应多个 `PrimaryKey`，这个索引就可以看成是一个 `StaticSortedMap<SecondaryKey, Group<PrimaryKey> >` ，同样，我们只考虑 PrimaryKey 为定长的情况。
 
 当习惯了 Rank-Select 思维方式时，很自然的：
 * 以 [[UintIndex]] 的方式对待 SecondaryKey
-* 后面的 `vector<PrimaryKey>`，使用 `Rank-Select + 数组` 的形式保存
+* 后面的 `Group<PrimaryKey>`，使用 `Rank-Select + 数组` 的形式保存
   * 把所有的 PrimaryKey 平铺开来，放到一个巨大的数组
-  * 在 Rank-Select 的 BitMap 中，为每个 `vector<PrimaryKey>` 添加起始标识和长度
-    * 每个 vector 以 0 开始，vector 中有多少个 PrimaryKey，就在紧接着添加多少个 1
-    * 在所有 vector 都结束后，末尾添加一个 0
-    * 我们已知，只要某个 SecondaryKey 存在，其对应的 `vector<PrimaryKey>` 的长度至少为 1，所以我们可以省去一个 bit
-      * 也就是说，起始 0 后面 1 的个数，等于 `vector.size - 1`
-      * 从而，每个 vector 对应的总的 bit 个数就等于 `vector.size`
+  * 在 Rank-Select 的 BitMap 中，为每个 `Group<PrimaryKey>` 添加起始标识和长度
+    * 每个 Group 以 0 开始，Group 中有多少个 PrimaryKey，就在紧接着添加多少个 1
+    * 在所有 Group 都结束后，末尾添加一个 0
+    * 我们已知，只要某个 SecondaryKey 存在，其对应的 `Group<PrimaryKey>` 的长度至少为 1，所以我们可以省去一个 bit
+      * 也就是说，起始 0 后面 1 的个数，等于 `Group.size - 1`
+      * 从而，每个 Group 对应的总的 bit 个数就等于 `Group.size`
       * 如果该 BitMap 所有的 bit 都是 0，那说明，这个 index 实际上是 unique 的
+### 图示如下
+图中共有 `800 个 Key`，其中有 `108` 个不同的 `PrefixKey`，`MinPrefix = 130`，`MaxPrefix = 358`：
+![Graph for CompositeUintIndex](images/co-index/CompositeUintIndex.png)
 
 ### 结论
 最终，我们得到了这样一个设计：
@@ -45,7 +48,7 @@ CREATE TABLE Student(
 template<class RankSelect1, class RankSelect2>
 class CompositeUintIndex {...};
 ```
-`RankSelect1` 对应于 [[UintIndex]] 中的 RankSelect，RankSelect2 用来表达 `vector<PrimaryKey>`。同理，根据 0 和 1 的相对数量，RankSelect2 可以是：
+`RankSelect1` 对应于 [[UintIndex]] 中的 RankSelect，RankSelect2 用来表达 `Group<PrimaryKey>`。同理，根据 0 和 1 的相对数量，RankSelect2 可以是：
 * RankSelectBitMap
 * RankSelectAllZero
 * RankSelectFewOne
