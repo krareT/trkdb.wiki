@@ -37,12 +37,12 @@ KeyValue 中的 `Value` 就直接为空。
     * 从而，每个 Group 对应的总的 bit 个数就等于 `Group.size`
     * 如果该 BitMap 所有的 bit 都是 0，那说明，这个 index 实际上是 unique 的
 
-### 图示如下
+## 图示如下
 图中共有 `800 个 Key`，其中有 `108` 个不同的 `PrefixKey`，`MinPrefix = 130`，`MaxPrefix = 358`：
 
 ![Graph for CompositeUintIndex](images/co-index/CompositeUintIndex.png)
 
-### 结论
+## 结论
 最终，我们得到了这样一个设计：
 ```c++
 template<class RankSelect1, class RankSelect2>
@@ -56,3 +56,27 @@ class CompositeUintIndex {...};
 
 在这个设计中，我们不用区分 Unique Index 和 Non Unique Index，当 RankSelect2 是 AllZero 时，它就是 Unique Index。恰好，MyRocks 的
  Index 结构中，也没有区分 Unique Index 和 Non Unique Index……
+## 推广到 MongoDB
+我们将 [[UintIndex]] 中 MongoDB 的 Index 简介 Copy 过来：
+
+MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Index：
+
+||Key|Value|
+|-|-|-|
+|RecordStore|RecordID uint64|Document|
+|UniqueIndex|IndexKey|RecordID uint64|
+|StandardIndex|IndexKey + RecordID uint64|*Empty*|
+
+这样，MongoDB 的 `RecordStore` 可以使用 [[UintIndex]]，`UniqueIndex` 和 `StandardIndex` 则可以使用 `CompositeUintIndex`。
+
+以最常用的 `_id` 索引为例，`_id` 是 `UniqueIndex`，通常是 `ObjectId` 类型：
+<table border="1">
+     <caption>ObjectID layout</caption>
+     <tbody><tr>
+         <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+     </tr>
+     <tr>
+         <td colspan="4">time</td><td colspan="3">machine</td> <td colspan="2">pid</td><td colspan="3">inc</td>
+     </tr>
+</tbody></table>
+这样，`time` 部分就对应 `CompositeUintIndex` 的 `PrefixKey`，余下的就是 `Suffix`。
