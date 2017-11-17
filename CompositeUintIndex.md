@@ -10,7 +10,7 @@ CREATE TABLE Student(
     -- others ...
 );
 ```
-这次我们看 dorm_id（宿舍ID），我们知道，一个宿舍可能也就 4~8 个学生，所以，作为 Secondary Index 的 dorm_id 是有足够区分度的。
+这次我们看 dorm_id（宿舍ID）上的 `Secondary Index`:
 
 在 MyRocks 中，`Secondary Key` 的逻辑结构如下：
 <table><tr><td>PrefixID</td><td>SecondaryKey</td><td>PrimaryKey</td></tr></table>
