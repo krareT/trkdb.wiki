@@ -15,7 +15,7 @@ CREATE TABLE Student(
 <span><table><tr><td>PrefixID</td><td>SecondaryKey</td><td>PrimaryKey</td></tr></table></span>
 KeyValue 中的 `Value` 就直接为空。
 
-我们可以通过配置 `keyPrefixLen` 将 `PrefixID` 消除，这样，`Key` 就只剩下 <table><code>SecondaryKey + PrimaryKey</code></table>。
+我们可以通过配置 `keyPrefixLen` 将 `PrefixID` 消除，这样，`Key` 就只剩下 `SecondaryKey + PrimaryKey`。
 
 ### 当索引是 unique 索引时
 此时 `SecondaryKey` 和 `PrimaryKey` 是一对一的，这个索引可以看成是一个 `StaticSortedMap<SecondaryKey, PrimaryKey>`。这个优化实现就非常简单了: 
