@@ -74,7 +74,7 @@ MongoDB 有两大类 Key Value 数据，RecordStore（即 Collection） 和 Inde
 <tr><th colspan="12">ObjectId layout</th></tr>
 <tr>
   <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
-  <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td<td>11</td>
+  <td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
 </tr>
 <tr>
   <td colspan="4">time</td><td colspan="3">machine</td> <td colspan="2">pid</td><td colspan="3">inc</td>
