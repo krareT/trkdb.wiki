@@ -62,9 +62,9 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |float|estimateCompressionRatio|0.2|For reporting estimated output SST file size|
 |float|sampleRatio|0.03|sampleRatio for global value compression|
 |float|indexCacheRatio|0|typically `0`, or `0.001`|
-|int64|softZipWorkingMemLimit|16G|Limit zip working memory|
-|int64|hardZipWorkingMemLimit|32G|...|
-|int64|smallTaskMemory|1.2G|...|
+|int64|softZipWorkingMemLimit|SysTotal/8|Limit zip working memory|
+|int64|hardZipWorkingMemLimit|SysTotal/4|...|
+|int64|smallTaskMemory|SysTotal/4|...|
 
 **2) Options defined in class `ColumnFamilyOptions`**
 
@@ -72,10 +72,11 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |----|-------|-----------------------|
 |enum<br/>string|compaction_style|universal|
 |int|num_levels|5|
-|int64|write_buffer_size|1G|
-|int|max_write_buffer_number|5|
-|int64|target_file_size_base|1G|
-|int|target_file_size_multiplier|5|
+|int64|write_buffer_size|SysTotal/32|
+|int|max_write_buffer_number|3|
+|int64|target_file_size_base|16G|
+|int|target_file_size_multiplier|1|
+|int|level0_file_num_compaction_trigger|rocksdb<br/>default|
 
 **3) Options defined in class `DBOptions`**
 
@@ -86,7 +87,12 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |int|max_background_flushes|3|
 |int|max_subcompactions|1|
 
-**4) Other options**
+**4) Options defined in `ColumnFamilyOptions::compaction_options_universal`**
+|type|env var `suffix` or <br/>columnFamilyOptions.compaction_options_universal.`member`|Default|
+|int|min_merge_width|4|
+|int|max_merge_width|50|
+
+**5) Other options**
 
 |type|env var full name|Default|
 |----|-------|-----------------------|
