@@ -72,9 +72,9 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 |----|-------|-----------------------|
 |enum<br/>string|compaction_style|universal|
 |int|num_levels|5|
-|int64|write_buffer_size|SysTotal/32|
+|int64|write_buffer_size|SysTotalMem/32|
 |int|max_write_buffer_number|3|
-|int64|target_file_size_base|16G|
+|int64|target_file_size_base|SysTotalMem/2|
 |int|target_file_size_multiplier|1|
 |int|level0_file_num_compaction_trigger|rocksdb<br/>default|
 
