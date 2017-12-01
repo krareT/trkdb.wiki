@@ -90,6 +90,7 @@ All options defined by env var have the prefix `TerarkZipTable_`. For example, f
 **4) Options defined in `ColumnFamilyOptions::compaction_options_universal`**
 
 |type|env var `suffix` or <br/>columnFamilyOptions.compaction_options_universal.`member`|Default|
+|---|---------------|-|
 |int|min_merge_width|4|
 |int|max_merge_width|50|
 
