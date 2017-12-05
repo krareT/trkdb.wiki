@@ -15,4 +15,11 @@ rocksdb 发展至今，绝大部分使用场景都是以下组合:
 |compaction style|level compaction|
 
 ## universal compaction 的 allow\_trivial\_move
+`CompactionOptionsUniversal::allow_trivial_move` 表示，在 compact 时，如果碰到不重叠的文件，直接把它 move 到相应的位置（目标
+ Level 的某个位置），这个值默认是 false，最终会传递给 `Compaction::is_trivial_move_`，我们把它设成了 true，这就是一个噩梦的开始……
+
+在某些条件下，我们发现数据库总是出错，最后定位到是某个 Level 的 SST 顺序乱了，经过若干个不眠夜，我们最终发现，是因为
+ `Compaction::is_trivial_move_` 没有初始化……
+
+很低级的 Bug，但是一直在 RocksDB 中存在了好几年，可能是因为使用 Universal Compaction 的人确实太少了！
 
