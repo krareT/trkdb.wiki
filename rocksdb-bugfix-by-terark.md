@@ -23,3 +23,7 @@ rocksdb 发展至今，绝大部分使用场景都是以下组合:
 
 很低级的 Bug，但是一直在 RocksDB 中存在了好几年，可能是因为使用 Universal Compaction 的人确实太少了！
 
+## 已关闭的文件句柄
+在函数 `PosixEnv::NewRandomAccessFile` 中，把打开的 fd 传播到了 `PosixMmapReadableFile::fd_`，但是，该 fd 在函数返回之前就被关闭了，也就是说，通过 `PosixMmapReadableFile::fd_` 长期持有的 fd 是个已关闭的 fd，这个 bug 在原版 rocksdb 中甚至算不上是一个 bug，因为 `PosixMmapReadableFile::fd_` 实际上没有被使用过……
+
+但是，我们为了在 mmap 时仍然可以使用 pread 去读数据，就真的使用了这个 fd，然后悲剧就发生了……
