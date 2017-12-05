@@ -25,7 +25,7 @@ SST Builder 并不知道索引的 Schema，在把 `PrefixID` 剔除之后，剩�
 
 无论如何，只需要经过一遍扫描，我们就可以把每个 Key 分为 `最短可区分前缀` 和 `剩余后缀` 两部分，前缀部分使用 Nested Succinct Trie 来表达，后面一部分，使用 `ZipOffsetStrVec` 来表达，这样在空间占用上能达到最优。
 
-与 BlobStore 类似，使用 LOUDS Succinct Trie，需要对后缀的进行 Reorder：在 LOUDS Trie 中，Key 的编号不是字典序，从而需要对相应的 
+与 BlobStore 类似，使用 LOUDS Succinct Trie，需要对后缀进行 Reorder：在 LOUDS Trie 中，Key 的编号不是字典序，从而需要对相应的 
 后缀进行 Reorder，才能与与前缀对应起来。
 
 然而，`ZipOffsetStrVec` 仍有缺点，它的随机访问稍微有点慢，所以，我们可以再进行折衷，对`剩余后缀`部分建立统计直方图（Histogram），利用直方图给出的信息，采用不同的存储方式：
