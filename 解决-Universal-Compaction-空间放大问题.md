@@ -29,7 +29,9 @@ Universal Compaction 100% 的空间放大来自于：
 * 每个 Compact 是个原子操作，Compact 结束时，加载所有新文件，删除所有旧文件
 * 全量 Compact 时，参与 Compact 的是所有文件
 
-根据 Universal Compaction 的特点，上面**第二点**是必须的，没法改变，那么，**第一点**，Compact 必须是原子操作吗？首先澄清概念：
+根据 Universal Compaction 的特点，上面**第二点**是必须的，没法改变，那么，**第一点**，Compact 必须是原子操作吗？
+
+首先澄清概念：
 
 * SST, Static Sorted Table
   * 每个 SST 文件中的 (Key,Value) 集合按照 Key 从小到大排列
