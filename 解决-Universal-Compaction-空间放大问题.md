@@ -1,4 +1,4 @@
-# Compaction 策略
+## Compaction 策略
 RocksDB 默认的 Compact 策略是 Level Compaction，Level Compaction 在大多数情况下工作得很好，但是面对高压力的随机写，就有点扛不住了。此时如果使用 Universal Compaction，可以大大改善性能。
 
 原版 RocksDB Compaction 策略比较:
@@ -19,12 +19,12 @@ RocksDB 默认的 Compact 策略是 Level Compaction，Level Compaction 在大�
 
 更多内容，请参考 [Universal Compaction 的官方文档](https://github.com/facebook/rocksdb/wiki/Universal-Compaction)
 
-# TerarkDB 集成
+## TerarkDB 集成
 TerarkDB 的核心是 TerarkZipTable，这是使用 Terark 技术对 SST(Static Sorted Table) 的实现。除去内在算法上的不同，外在表现上的主要不同，是 SST 的尺寸，RocksDB 默认的 BlockBasedTable 尺寸是 64M（默认值），改成更小的值（例如 2M）一般也没问题。
 
 但是 TerarkZipTable 只有在尺寸更大时才显示出更大的优势，尺寸小的时候优势不明显。这样的情况，对 Level Compaction 更不友好，所以，再综合写放大因素，TerarkDB 使用了 Universal Compaction。
 
-# Universal Compaction 的空间放大问题可以解决吗？
+## 解决 Universal Compaction 的空间放大问题
 Universal Compaction 100% 的空间放大来自于：
 * 每个 Compact 是个原子操作，Compact 结束时，加载所有新文件，删除所有旧文件
 * 全量 Compact 时，参与 Compact 的是所有文件
