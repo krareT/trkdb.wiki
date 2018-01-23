@@ -57,6 +57,6 @@ Universal Compaction 100% 的空间放大来自于：
 
 |   增大以下配置值          |产生以下后果|
 |-------------------------:|---------|
-|max_background_compactions|总体 Compact 的速度更快，写放大更严重|
-|max_subcompactions|大的 Compact 的速度更快，写放大更严重|
-|target_file_size_base|压缩率更好，搜索性能更好，写放大更严重|
+|max_background_compactions|总体 Compact 的速度更快，写放大更坏|
+|max_subcompactions|大的 Compact 的速度更快，写放大更坏|
+|target_file_size_base|压缩率更好，搜索性能更好，写放大更更坏|
