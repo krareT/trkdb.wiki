@@ -55,8 +55,24 @@ Universal Compaction 100% 的空间放大来自于：
 
 从而，我们就可以通过限制 SST 尺寸和并发 Compact 数量来限制空间放大，下表列出各种参数的影响。
 
-|   增大以下配置值          |产生以下后果|
-|-------------------------:|---------|
+|    增大以下配置值          |产生以下后果|
+|-------------------------:|:---------|
 |max_background_compactions|总体 Compact 的速度更快，写放大更坏|
 |max_subcompactions|大的 Compact 的速度更快，写放大更坏|
 |target_file_size_base|压缩率更好，搜索性能更好，写放大更更坏|
+
+## 配置建议
+根据 `额外空间占用 = Compact并发数 * SST.size * 2`，我们可以计算：
+
+假定我们希望额外空间占用不超过数据库压缩后的尺寸的 20%，那么我们需要保证以下值：
+```
+max_background_compactions * max_subcompactions * target_file_size_base * 2
+```
+小于 `磁盘SSD.size * 20%`
+
+TerarkDB 的默认默认设置为：
+```
+ max_background_compactions = 3
+         max_subcompactions = 1
+      target_file_size_base = 物理内存总数 / 8
+```
