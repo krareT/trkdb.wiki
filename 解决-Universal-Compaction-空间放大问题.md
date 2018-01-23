@@ -55,7 +55,7 @@ Universal Compaction 100% 的空间放大来自于：
 
 从而，我们就可以通过限制 SST 尺寸和并发 Compact 数量来限制空间放大，下表列出各种参数的影响。
 
-|                          |---增大---|
+|   增大以下配置值          |产生以下后果|
 |-------------------------:|---------|
 |max_background_compactions|提高总体 Compact 的速度，增大写放大|
 |max_subcompactions|提高大的 Compact 的速度，增大写放大|
