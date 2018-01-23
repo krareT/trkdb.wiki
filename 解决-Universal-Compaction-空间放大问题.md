@@ -1,58 +1,60 @@
-# Compaction ����
-RocksDB Ĭ�ϵ� Compact ������ Level Compaction��Level Compaction �ڴ��������¹����úܺã�������Ը�ѹ�������д�����е㿸��ס�ˡ���ʱ���ʹ�� Universal Compaction�����Դ��������ܡ�
+# Compaction 策略
+RocksDB 默认的 Compact 策略是 Level Compaction，Level Compaction 在大多数情况下工作得很好，但是面对高压力的随机写，就有点扛不住了。此时如果使用 Universal Compaction，可以大大改善性能。
 
-ԭ�� RocksDB Compaction ���ԱȽ�:
+原版 RocksDB Compaction 策略比较:
 
-| Compaction<br/>Style | д�Ŵ�(����д����) | �ռ�Ŵ�(��ֵ�ռ�) | SST �ߴ� |
+| Compaction<br/>Style | 写放大(体现写性能) | 空间放大(峰值空间) | SST 尺寸 |
 |----------:|--------------------|---------------------|-----------------|
-|     Level | **��**��д����**��** | **С**��һ��С��   5% | �ߴ�ԽС������Խ�� |
-| Universal | **С**��д����**��** | **��**��һ������ 100% | ��ߴ��޹�|
+|     Level | **大**，写性能**低** | **小**，一般小于   5% | 尺寸越小，优势越大 |
+| Universal | **小**，写性能**高** | **大**，一般至少 100% | 与尺寸无关|
 
-������ı�����Կ�����
-1 Universal Compaction ��Ҫ�������Ƿ�ֵ�ռ�ռ��
-  * ������ȫ�� Compact ʱ����Ҫ 100% �Ķ���ռ�
-  * ʵ�ʵĿռ�ռ�û�����΢��һ�㣬���� 110%
-2 Level Compaction SST �ߴ�ԽС������Խ��
-  * Level Compaction ÿ��ѡȡһ���ϲ��ļ����ҵ��²��ļ��� Key Range ����ϲ��ļ��н������ļ���һ����� Compact������Ĭ�����ã�ÿ����ܳߴ�����һ��� 10 ��(max_bytes_for_level_multiplier)��������ÿ���ϲ��ļ��� Key Range �Ḳ�ǵ� 12(����ֵ) ���²��ļ����Ӷ�д�Ŵ���� 13��ÿһ�� 13������� 7 �㣬��Լ���� 13*(7-1) = 78���ںܶ�ʵ�ⱨ���У�д�Ŵ��� 50 ���ҡ�
-  * ����ÿ�� Compact ���ļ����ǻ�������ģ��Ӷ����� SST �ߴ�ԽС������ÿ�� Compact �������ܳߴ��ԽС��ϵͳ���־�Խƽ��
+从上面的表格可以看出：
 
-�������ݣ���ο� [Universal Compaction �Ĺٷ��ĵ�](https://github.com/facebook/rocksdb/wiki/Universal-Compaction)
+* Universal Compaction 主要的问题是峰值空间占用
+  * 理论上全量 Compact 时，需要 100% 的额外空间
+  * 实际的空间占用还会稍微高一点，比如 110%
+* Level Compaction SST 尺寸越小，优势越大
+  * Level Compaction 每次选取一个上层文件，找到下层文件中 Key Range 与该上层文件有交集的文件，一起进行 Compact，按照默认配置，每层的总尺寸是上一层的 10 倍(max_bytes_for_level_multiplier)，这样，每次上层文件的 Key Range 会覆盖的 12(期望值) 个下层文件。从而写放大就是 13。每一层 13，如果有 7 层，大约就是 13*(7-1) = 78，在很多实测报告中，写放大是 50 左右。
+  * 参与每次 Compact 的文件数是基本不变的，从而单个 SST 尺寸越小，参与每次 Compact 的数据总尺寸就越小，系统表现就越平滑
 
-# TerarkDB ����
-TerarkDB �ĺ����� TerarkZipTable������ʹ�� Terark ������ SST(Static Sorted Table) ��ʵ�֡���ȥ�����㷨�ϵĲ�ͬ�����ڱ����ϵ���Ҫ��ͬ���� SST �ĳߴ磬RocksDB Ĭ�ϵ� BlockBasedTable �ߴ��� 64M��Ĭ��ֵ�����ĳɸ�С��ֵ������ 2M��һ��Ҳû���⡣
+更多内容，请参考 [Universal Compaction 的官方文档](https://github.com/facebook/rocksdb/wiki/Universal-Compaction)
 
-���� TerarkZipTable ֻ���ڳߴ����ʱ����ʾ����������ƣ��ߴ�С��ʱ�����Ʋ����ԡ�������������� Level Compaction �����Ѻã����ԣ����ۺ�д�Ŵ����أ�TerarkDB ʹ���� Universal Compaction��
+# TerarkDB 集成
+TerarkDB 的核心是 TerarkZipTable，这是使用 Terark 技术对 SST(Static Sorted Table) 的实现。除去内在算法上的不同，外在表现上的主要不同，是 SST 的尺寸，RocksDB 默认的 BlockBasedTable 尺寸是 64M（默认值），改成更小的值（例如 2M）一般也没问题。
 
-# Universal Compaction �Ŀռ�Ŵ�������Խ����
-Universal Compaction 100% �Ŀռ�Ŵ������ڣ�
-1 ÿ�� Compact �Ǹ�ԭ�Ӳ�����Compact ����ʱ�������������ļ���ɾ�����о��ļ�
-2 ȫ�� Compact ʱ������ Compact ���������ļ�
+但是 TerarkZipTable 只有在尺寸更大时才显示出更大的优势，尺寸小的时候优势不明显。这样的情况，对 Level Compaction 更不友好，所以，再综合写放大因素，TerarkDB 使用了 Universal Compaction。
 
-���� Universal Compaction ���ص㣬����**�ڶ���**�Ǳ���ģ�û���ı䣬��ô��**��һ��**��Compact ������ԭ�Ӳ��������ȳ�����
-1 SST, Static Sorted Table
-  * ÿ�� SST �ļ��е� (Key,Value) ���ϰ��� Key ��С��������
-1 Sorted Run
-  * ÿ�� Sorted Run �ɶ������һ����SST �ļ����
-  * �ļ��� Key ��С���У���ͬ�ļ��� Key �޽�����prev.MaxKey < next.MinKey
+# Universal Compaction 的空间放大问题可以解决吗？
+Universal Compaction 100% 的空间放大来自于：
+* 每个 Compact 是个原子操作，Compact 结束时，加载所有新文件，删除所有旧文件
+* 全量 Compact 时，参与 Compact 的是所有文件
 
-����������ϸ����һ�£�
-1 Compact �������Ƕ�� Sorted Run��ÿ������ Sorted Run ������һ���ļ�
-1 Compact �������һ�� Sorted Run�������� Sorted Run һ���Ƕ���ļ�
-1 Compact �����У���Ȼ��������һЩʱ�̣�
-  * Tx: Input Iterator �պû�����ĳ�� Sorted Run �е�ĳ���ļ�
-  * Ty: �����һ�� Output SST
+根据 Universal Compaction 的特点，上面**第二点**是必须的，没法改变，那么，**第一点**，Compact 必须是原子操作吗？首先澄清概念：
 
-���е� Tx ����һ������ Tx1, Tx2, Tx3 ....<br/>
-���е� Ty ����һ������ Ty1, Ty2, Ty3 ....
+* SST, Static Sorted Table
+  * 每个 SST 文件中的 (Key,Value) 集合按照 Key 从小到大排列
+* Sorted Run
+  * 每个 Sorted Run 由多个（或一个）SST 文件组成
+  * 文件按 Key 大小排列，不同文件的 Key 无交集：prev.MaxKey < next.MinKey
 
-��ÿ�� Ty ֮ǰ���е� Tx ��Ӧ����Щ�ļ������е����ݱ�Ȼ��ȫ����������ɵģ�һ�������� Output SST �У�����������Щ Ty ʱ�̣������ϣ����ǾͿ����������ɵ� Output SST ȡ����Ӧ�� Input SST���Ӷ������� Compact �Ͳ�����ԭ�ӵġ�
+现在我们仔细分析一下：
+* Compact 的输入是多个 Sorted Run，每个输入 Sorted Run 有至少一个文件
+* Compact 的输出是一个 Sorted Run，这个输出 Sorted Run 一般是多个文件
+* Compact 过程中，必然存在这样一些时刻：
+  * Tx: Input Iterator 刚好划过了某个 Sorted Run 中的某个文件
+  * Ty: 完成了一个 Output SST
 
-˳�����˼·�����ǽ���� Universal Compaction �Ŀռ�Ŵ����⣬���գ��ռ�Ŵ�ȡ�������� Compact �������ж�󣬶���ȡ���ڣ����� SST �ĳߴ磨����Ӧ����ʱ�ļ��ߴ磩����һ���棬��Ϊ�����ж���������е� Comapct�����ԣ������¶���Ŀռ�ռ�þ��� `Compact������ * SST.size * 2` ��*2 ����Ϊ Temp.size �� SST.size����
+所有的 Tx 构成一个序列 Tx1, Tx2, Tx3 ....<br/>
+所有的 Ty 构成一个序列 Ty1, Ty2, Ty3 ....
 
-�Ӷ������ǾͿ���ͨ������ SST �ߴ�Ͳ��� Compact ���������ƿռ�Ŵ��±��г����ֲ�����Ӱ�졣
+在每个 Ty 之前所有的 Tx 对应的那些文件，其中的数据必然完全包含在已完成的（一个或多个） Output SST 中，这样，在这些 Ty 时刻，理论上，我们就可以用新生成的 Output SST 取代相应的 Input SST，从而，整个 Compact 就不必是原子的。
 
-|                          |---����---|
+顺着这个思路，我们解决了 Universal Compaction 的空间放大问题，最终，空间放大不取决于整个 Compact 的输入有多大，而是取决于：单个 SST 的尺寸（和相应的临时文件尺寸）；另一方面，因为可以有多个并发运行的 Comapct，所以，最坏情况下额外的空间占用就是 `Compact并发数 * SST.size * 2` （*2 是因为 Temp.size ≈ SST.size）。
+
+从而，我们就可以通过限制 SST 尺寸和并发 Compact 数量来限制空间放大，下表列出各种参数的影响。
+
+|                          |---增大---|
 |-------------------------:|---------|
-|max_background_compactions|������� Compact ���ٶȣ�����д�Ŵ�|
-|max_subcompactions|��ߴ�� Compact ���ٶȣ�����д�Ŵ�|
-|target_file_size_base|���ѹ���ʣ�����������ܣ�����д�Ŵ�|
+|max_background_compactions|提高总体 Compact 的速度，增大写放大|
+|max_subcompactions|提高大的 Compact 的速度，增大写放大|
+|target_file_size_base|提高压缩率，提高搜索性能，增大写放大|
