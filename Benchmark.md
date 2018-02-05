@@ -28,3 +28,8 @@ We have benchmarked TerarkDB and RocksDB with two different servers:
 | Memory Freq.                                                       | DDR4 2133Hz                               | DDR4 1866Hz                                      |
 | SSD Capacity                                                       | 2TB x 1                                   | 480GB x 4                                        |
 | SSD IOPS                                       | 20000<br/>(Network virtual SSD, not local SSD) | Two Intel 730 IOPS 89000<br/>Two Intel 530 IOPS 41000 |
+
+## 3. 其他分布式数据库的性能测试报告
+### TiDB
+1. [TiDB Sysbench official](https://github.com/pingcap/docs-cn/blob/master/benchmark/sysbench.md)
+1. [sysbench issue #5328](https://github.com/pingcap/tidb/issues/5328)
