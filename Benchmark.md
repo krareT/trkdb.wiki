@@ -31,5 +31,6 @@ We have benchmarked TerarkDB and RocksDB with two different servers:
 
 ## 3. 其他分布式数据库的性能测试报告
 ### TiDB
-1. [TiDB Sysbench official](https://github.com/pingcap/docs-cn/blob/master/benchmark/sysbench.md)
+1. [TiDB Sysbench 官方测试报告(中文版)](https://github.com/pingcap/docs-cn/blob/master/benchmark/sysbench.md)
+1. [TiDB Sysbench official report English](https://github.com/pingcap/docs/blob/master/benchmark/sysbench.md)
 1. [sysbench issue #5328](https://github.com/pingcap/tidb/issues/5328)
