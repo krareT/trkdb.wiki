@@ -59,11 +59,11 @@
 
 最终，发现了一段可疑代码：
 ```c++
-	// 没错，这就是下面要说的 避免多次 read 同一 page
-	while (!nodes[p].is_loaded) {
-		// waiting for other threads to load the page
-		std::this_thread::yield();
-	}
+  // 没错，这就是下面要说的 避免多次 read 同一 page
+  while (!nodes[p].is_loaded) {
+    // waiting for other threads to load the page
+    std::this_thread::yield();
+  }
 ```
 在目标代码中 yield 之后，没有重新读 `nodes[p].is_loaded`，该值的加载被提到了循环外！
 
