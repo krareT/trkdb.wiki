@@ -56,7 +56,8 @@
 
 在某些情况下，多个线程可能会同时去读某个相同的 page，这个 case 发生的概率很低，但我们仍然在一开始就做了处理。
 
-虽然，对于 page cache 来说，即使没有处理这种情况，对性能的冲击也不会太大，但是，如果缓存的是重量级对象，这可能会造成非常严重的问题。例如，[MyRocks](https://github.com/facebook/mysql-5.6) 的 [max_open_files 在 fb-prod201704 release](https://github.com/facebook/mysql-5.6/blob/fb-prod201704/storage/rocksdb/ha_rocksdb.cc#L4101-L4108) 中被画蛇添足，强制设成非 -1 ，在 RocksDB 中，这就意味着，**打开数据库时，总是不加载任何 SST，只有在第一次用到某个 SST 时，才加载该 SST**，从而导致了一系列严重的问题：
+虽然，对于 page cache 来说，即使没有处理这种情况，对性能的冲击也不会太大，但是，如果缓存的是重量级对象，这可能会造成非常严重的问题。例如（*以下为题外话*）：<hr>
+[MyRocks](https://github.com/facebook/mysql-5.6) 的 [max_open_files 在 fb-prod201704 release](https://github.com/facebook/mysql-5.6/blob/fb-prod201704/storage/rocksdb/ha_rocksdb.cc#L4101-L4108) 中被画蛇添足，强制设成非 -1 ，在 RocksDB 中，这就意味着，**打开数据库时，总是不加载任何 SST，只有在第一次用到某个 SST 时，才加载该 SST**，从而导致了一系列严重的问题：
 * 导致非预期的，不可控的，难以忍受的延时（加载 SST 很慢）
 * 更严重的是，我们的单个 SST(TerarkZipTable) 尺寸经常在 GB 级别，并且加载时默认会进行数据校验，这需要把整个 SST 读一遍，例如加载一个
 50GB 的 SST 需要好几分钟
@@ -70,3 +71,5 @@
 
 最终，我们修复了 RocksDB Cache 的多线程 Get 问题，还有 MyRocks 那个画蛇添足的问题([MyRocks 官方也修复了这个画蛇添足的问题](https://github.com/facebook/mysql-5.6/commit/9c1183075fc52c765e323c4a74fe295892c5ba13#diff-5a5525d170a985d103b518fa307b17ccL4105))。
 
+---*题外话结束*---
+<hr>
