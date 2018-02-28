@@ -67,5 +67,5 @@
 
 所以，该解决的问题就一定要解决，不存在的问题，最好不要画蛇添足！
 
-最终，我们修复了 RocksDB Cache 的多线程 Get 问题，还有 MyRocks 那个画蛇添足的问题([MyRocks 也修复了这个画蛇添足的问题](https://github.com/facebook/mysql-5.6/commit/9c1183075fc52c765e323c4a74fe295892c5ba13#diff-5a5525d170a985d103b518fa307b17ccL4105))。
+最终，我们修复了 RocksDB Cache 的多线程 Get 问题，还有 MyRocks 那个画蛇添足的问题([MyRocks 官方也修复了这个画蛇添足的问题](https://github.com/facebook/mysql-5.6/commit/9c1183075fc52c765e323c4a74fe295892c5ba13#diff-5a5525d170a985d103b518fa307b17ccL4105))。
 
