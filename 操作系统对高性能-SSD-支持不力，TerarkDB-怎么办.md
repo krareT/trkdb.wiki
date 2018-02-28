@@ -56,10 +56,14 @@
 
 在某些情况下，多个线程可能会同时去读某个相同的 page，这个 case 发生的概率很低，但我们仍然在一开始就做了处理。
 
-虽然，对于 page cache 来说，即使没有处理这种情况，对性能的冲击也不会太大，但是，如果缓存的是重量级对象，这可能会造成非常严重的问题。例如，[MyRocks](https://github.com/facebook/mysql-5.6) 的 [max_open_files 在 fb-prod201704 release](https://github.com/facebook/mysql-5.6/blob/fb-prod201704/storage/rocksdb/ha_rocksdb.cc#L4101-L4108) 中被强制设成非 -1 。从而导致了一个严重问题：
+虽然，对于 page cache 来说，即使没有处理这种情况，对性能的冲击也不会太大，但是，如果缓存的是重量级对象，这可能会造成非常严重的问题。例如，[MyRocks](https://github.com/facebook/mysql-5.6) 的 [max_open_files 在 fb-prod201704 release](https://github.com/facebook/mysql-5.6/blob/fb-prod201704/storage/rocksdb/ha_rocksdb.cc#L4101-L4108) 中被画蛇添足，强制设成非 -1 。从而导致了一个严重问题：
 * 打开数据库时，总是不加载任何 SST，只有在第一次用到某个 SST 时，才加载该 SST
   * 这导致非预期的，不可控的，难以忍受的延时（加载 SST 很慢）
   * 更严重的是，我们的单个 SST(TerarkZipTable) 尺寸经常在 GB 级别，并且加载时会进行数据校验，这需要把整个 SST 读一遍，例如加载一个
-50GB 的 SST 需要好几分钟。
+50GB 的 SST 需要好几分钟
+  * 最严重的是，这暴露出了 RocksDB Cache 严重的设计问题：**多线程同时 Get 某个对象时，该对象会被多次创建……**
+    * 80 个 Mysql 连接，就是 80 个服务线程！
+    * SST 加载本来就很慢，相同 SST 被加载 80 次，相同文件就 mmap 80 次，就需要 80 倍的虚存！
+    * 效果就是系统卡死，虚存急剧飙升，乍看上去还以为是出了严重的内存泄露
 
-这个问题不光验证了违反 `KISS` 原则，画蛇添足是多么可怕，而且暴露 RocksDB Cache 设计上的一个问题：**多线程同时 Get 某个对象时，该对象会被多次创建……**
+所以，该解决的问题就一定要解决，不存在的问题，最好不要画蛇添足……
