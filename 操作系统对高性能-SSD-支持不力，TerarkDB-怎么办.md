@@ -65,7 +65,7 @@
     std::this_thread::yield();
   }
 ```
-在目标代码中 yield 之后，没有重新读 `nodes[p].is_loaded`，该值的加载被提到了循环外！
+在目标代码中，yield 之后，没有重新读 `nodes[p].is_loaded`，该值的加载被提到了循环外！
 
 解决的办法很简单，把 `is_loaded` 的定义为 volatile 即可！
 
