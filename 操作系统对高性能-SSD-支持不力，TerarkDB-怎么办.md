@@ -85,7 +85,7 @@ RocksDB 中 SST 是作为 Cachable Object 来管理的，参数 max_open_files �
   * 效果就是系统卡死，虚存急剧飙升，乍看上去还以为是出了严重的内存泄露……
 * 其实，从根上讲，至少在 OLTP 的场景下，**SST 对象应该是永久驻留的**，不应该被当作 Cachable Object 去换入换出。
 
-所以，该解决的问题就一定要解决，不存在的问题，最好不要画蛇添足！
+所以，真问题，一定要解决；伪问题，不要画蛇添足！识别真问题与伪问题，是一个程序员的基本修养。
 
 最终，我们修复了 RocksDB Cache 的多线程 Get 问题，还有 MyRocks 那个画蛇添足的问题([MyRocks 官方也修复了这个画蛇添足的问题](https://github.com/facebook/mysql-5.6/commit/9c1183075fc52c765e323c4a74fe295892c5ba13#diff-5a5525d170a985d103b518fa307b17ccL4105))。
 
