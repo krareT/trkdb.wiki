@@ -1,5 +1,5 @@
 [English](Notes-about-mmap-and-cgroup)
-## mmap 和 操作系统 page cache
+## mmap 与 page cache
 
 我这里不会介绍 mmap 和操作系统的的原理等背景知识，这些背景知识你可以参考 [memory-faq](https://landley.net/writing/memory-faq.txt)。
 
