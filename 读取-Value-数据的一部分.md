@@ -1,4 +1,4 @@
-This solution was discarded because we have a more elegant solution.
+# **This solution was discarded because we have a more elegant solution.**
 
 [English](Partial-Read-on-value-data)
 
