@@ -16,13 +16,20 @@
 1. **随机访问** `mmap` 的数据进行时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
 
 ## 错误的 read ahead 有多可怕
-我们曾经碰到过这样的问题：在少量内存下，配合高端 SSD，对 terarkdb 进行随机读测试，但是没有开启 `POSIX_MADV_RANDOM`，出现了这样的现象：`major page fault` 很高，SSD 5GB+ 的带宽全被耗尽，但同时 terarkdb 进程的内存用量依然很低！
+我们曾经碰到过这样的问题：在少量内存下，配合高端 SSD，对 terarkdb 进行随机读测试，但是没有开启 `POSIX_MADV_RANDOM`，导致 TerarkDB 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度完全失去响应。
+
+监控显示： `major page fault` 很高，SSD 5GB+ 的带宽全被耗尽，但同时 TerarkDB 进程的内存用量却很低！
+
+天生异象，必有妖孽：
 
 每次对 `mmap` 内存的随机访问，都会导致 read ahead，这些 read ahead 进来的 page 既毫无用处，又被当作“很有可能被访问”的数据，导致访问频率稍低，但仍然真正会被访问到的那些 page，都被挤出去了，这一点表现在进程刚启动时内存用量是 140GB （terarkdb 默认对 index 进行 preload，这 140G 主要是 index），几分钟后就降到了 **80GB**，但是，使用 vmtouch 却能看到 terarkdb 的文件占用了接近 **500GB** 的系统 cache！
 <table><tr><td>
+<p>
 mmap 能看到的内存(进程的 SHR 内存)只有 80GB，但这些 mmap 关联的文件却消耗了 500GB 的系统缓存，这样就可以推测出：read ahead 进来的数据并没有马上关联到 mmap！
-
+</p>
+<p>
 再深入探究一下，我们就知道：read ahead 进来的数据，要等待一个对 mmap 的访问，产生一个 `page fault`，在该 page fault 的处理中，将来自 read ahead 的 page cache，关联到该 mmap，这样的 page fault，叫做 `minor page fault`。
+</p>
 </td></tr></table>
 
 此时 terarkdb 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度完全失去响应。
