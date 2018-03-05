@@ -13,8 +13,12 @@
     * 在大多数情况下，如果我们访问一个 page，紧邻这个 page 的后面一些 page 也大概率会很快就被访问。
     * 所以操作系统会执行 read ahead（前向预读，有些操作系统还会执行 read behind，即后向预读），对于 linux，默认会前向预读 31 个 page，再加上那个 page 本身，相当于一次 `major page fault` 会载入 32 个 page。
 1. 前向预读的那些 page 只会放入操作系统 cache，不会放入引发这个前向预读的 `mmap`，只有被用户层访问到的那个 page 才会放入 `mmap`。预读的这些 page 只有在后来的 `minor page fault` 中才会放入 `mmap`。
-1. 当我们对 `mmap` 的数据进行`随机访问`时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
-    * 我们曾经就碰到过这个问题：我们在少量内存下，配合高端 SSD，对 terarkdb 进行随机读测试，但是没有开启 `POSIX_MADV_RANDOM`，当时的现象是：对 `mmap` 内存的随机访问产生了大量的 `major page fault`，SSD 超过 5GB 的带宽全被耗尽，并且，terarkdb 进程的内存用量依然很低！ read ahead 进来的 page 虽然毫无用处，但是它也被当作“很有可能被访问”的数据，从而访问频率稍低，但仍然真正会被访问到的那些 page，都被挤出去了，这一点表现在进程刚启动时内存用量是 140GB （terarkdb 默认对 index 进行 preload，这 140G 主要是 index），几分钟后就降到了 80GB，但是，使用 vmtouch 却能看到 terarkdb 的文件占用了接近 500GB 的系统 cache！此时 terarkdb 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度失去响应。
+1. **随机访问** `mmap` 的数据进行时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
+
+## 错误的 read ahead 有多可怕
+我们曾经碰到过这样的问题：在少量内存下，配合高端 SSD，对 terarkdb 进行随机读测试，但是没有开启 `POSIX_MADV_RANDOM`，出现了这样的现象：`major page fault` 很高，SSD 5GB+ 的带宽全被耗尽，但同时 terarkdb 进程的内存用量依然很低！
+
+每次对 `mmap` 内存的随机访问，都会导致 read ahead，这些 read ahead 进来的 page 既毫无用处，又被当作“很有可能被访问”的数据，导致访问频率稍低，但仍然真正会被访问到的那些 page，都被挤出去了，这一点表现在进程刚启动时内存用量是 140GB （terarkdb 默认对 index 进行 preload，这 140G 主要是 index），几分钟后就降到了 80GB，但是，使用 vmtouch 却能看到 terarkdb 的文件占用了接近 500GB 的系统 cache！此时 terarkdb 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度完全失去响应。
 
 ## cgroup 内存限制
 在 [cgroup 文档](https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt) 讲到：
