@@ -28,7 +28,7 @@
 mmap 能看到的内存(进程的 SHR 内存)只有 80GB，但这些 mmap 关联的文件却消耗了 500GB 的系统缓存，这样就可以推测出：read ahead 进来的数据并没有马上关联到 mmap！
 </p>
 <p>
-再深入探究一下，我们就知道：read ahead 进来的数据，要等待一个对 mmap 的访问，产生一个 page fault，在该 page fault 的处理中，将来自 read ahead 的 page cache，关联到该 mmap，这样的 page fault 就是一种 minor page fault。
+再深入探究一下，我们就知道：read ahead 进来的数据，要等待一个对 mmap 的访问，产生一个 page fault，在该 page fault 的处理中，将来自 read ahead 的 page cache，关联到该 mmap，这就是前面说的 minor page fault。
 </p>
 </td></tr></table>
 
