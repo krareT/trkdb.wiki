@@ -16,7 +16,7 @@
 1. **随机访问** `mmap` 的数据进行时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
 
 ## 随机访问中使用 read ahead 有多可怕
-我们曾经碰到过这样的问题：在少量内存下，配合高端 SSD，对 terarkdb 进行随机读测试，但是没有开启 `POSIX_MADV_RANDOM`，导致 TerarkDB 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度完全失去响应。
+曾经：512G内存 + 6T SSD(iops 50万)，对 TerarkDB 进行随机读压测，但是没有开启 `POSIX_MADV_RANDOM`，结果是 QPS 低的一塌糊涂，机器负载高到完全失去响应！
 
 监控显示： `major page fault` 很高，SSD 5GB+ 的带宽全被耗尽，但同时 TerarkDB 进程的内存用量却很低！
 
