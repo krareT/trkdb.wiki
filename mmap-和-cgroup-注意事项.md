@@ -32,8 +32,6 @@ mmap 能看到的内存(进程的 SHR 内存)只有 80GB，但这些 mmap 关联
 </p>
 </td></tr></table>
 
-此时 terarkdb 的 qps 低的一塌糊涂，但是机器负载非常高，甚至一度完全失去响应。
-
 ## cgroup 内存限制
 在 [cgroup 文档](https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt) 讲到：
 ```
