@@ -44,3 +44,7 @@ page will eventually get charged for it (once it is uncharged from
 the cgroup that brought it in -- this will happen on memory pressure).
 ```
 这就意味着：如果我们先通过系统调用 `read` 读文件，或者系统调用 `write` 写文件，然后再 `mmap` 这个文件，我们就可以绕过 cgroup 的内存限制了！因为文件内容已经通过 `read` 或 `write` 进入了操作系统缓存中，再调用 `mmap` 时，已在操作系统缓存中的那些 page 不会被 cgroup 记账。此时，如果我们通过 `top` 等监控命令查看，就会发现进程的内存占用远大于 cgroup 内存限制。
+
+从这一点看，cgroup 的隔离性还是太差，只能在完全受控的环境中使用。
+
+好消息是，Linux 新版中，已在考虑将 File System Cache 也纳入 cgroup 的记账表……
