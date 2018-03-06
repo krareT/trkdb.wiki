@@ -30,5 +30,5 @@ rocksdb 发展至今，绝大部分使用场景都是以下组合:
 
 ## MergingIterator 的 AddIterator
 Code : [MergingIterator::AddIterator](https://github.com/facebook/rocksdb/blob/15f55e5e06feb931fe951a4a57092859d2a6d72e/table/merging_iterator.cc#L67-L71)  
-栈对象取日志存入vector，元素添加元素导致children失效。  
+栈对象取指针存入容器，children添加元素导致所有元素指针失效。  
 两个C++低级错误！
