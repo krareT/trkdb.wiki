@@ -20,7 +20,7 @@
 
 监控显示： `major page fault` 很高，SSD 5GB+ 的带宽全被耗尽，但同时 TerarkDB 进程的内存用量却很低！
 
-天生异象，必有妖孽：
+**天生异象，必有妖孽**：
 
 每次对 `mmap` 内存的随机访问，都会导致 read ahead，这些 read ahead 进来的 page 既毫无用处，又被当作“很有可能被访问”的数据，导致访问频率稍低，但仍然真正会被访问到的那些 page，都被挤出去了，这一点表现在进程刚启动时内存用量是 140GB （terarkdb 默认对 index 进行 preload，这 140G 主要是 index），几分钟后就降到了 **80GB**，但是，使用 vmtouch 却能看到 terarkdb 的文件占用了接近 **500GB** 的系统 cache！
 <table><tr><td>
