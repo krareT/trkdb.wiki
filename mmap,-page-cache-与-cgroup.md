@@ -13,7 +13,7 @@
     * 在大多数情况下，如果我们访问一个 page，紧邻这个 page 的后面一些 page 也大概率会很快就被访问。
     * 所以操作系统会执行 read ahead（前向预读，有些操作系统还会执行 read behind，即后向预读），对于 linux，默认会前向预读 31 个 page，再加上那个 page 本身，相当于一次 `major page fault` 会载入 32 个 page。
 1. 前向预读的那些 page 只会放入操作系统 cache，不会放入引发这个前向预读的 `mmap`，只有被用户层访问到的那个 page 才会放入 `mmap`。预读的这些 page 只有在后来的 `minor page fault` 中才会放入 `mmap`。
-1. **随机访问** `mmap` 的数据进行时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
+1. **随机访问** `mmap` 的数据时，read ahead 毫无用处，并且还会极大地降低系统性能。操作系统当然也提供了对这种情况的处理，对于 posix 系统，用 `POSIX_MADV_RANDOM` 参数调用 `posix_madvise`，可以告诉操作系统：这块内存我们是随机访问的，请不要进行 read ahead。
 
 ## 随机访问中使用 read ahead 有多可怕
 曾经：512G内存 + 6T SSD(iops 50万)，对 TerarkDB 进行随机读压测，但是没有开启 `POSIX_MADV_RANDOM`，结果是 QPS 低的一塌糊涂，机器负载高到完全失去响应！
