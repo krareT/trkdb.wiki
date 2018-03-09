@@ -27,4 +27,4 @@ At the beginning of first-pass scan, we write the values along with the keys, un
 A very simple strategy, but it is very efficient!
 
 ## The rest tasks
-We need to change/add some RocksDB code to provide a mechenic  SST b 
+We need to change/add some RocksDB code to provide a mechanics to support the second-pass omition in SST building.
