@@ -1,18 +1,18 @@
-# TerarkDB needs two-pass scan on input data
-
+## Background
 We know, for a (Key, Value) store, in most cases, key length is much smaller than value length, and key index is required to search values by keys.
 
 A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory.
 
-During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once! 
+## TerarkDB needs two-pass scan on input data
+During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once(one pass)! 
 
-To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to temporary files to realize the second-pass scan.
+To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to temporary files in the first-pass scan, to read the input sequence second-pass in `SSTBuilder.Finish()`, just read the temporary file. Accurately, the second pass scan is just to scan the `value` part, so the temporary file for second pass scan just contains `value`.
 
 We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
 * If configured memory is sufficient, the index building will be executed at once.
 * Else the index building will be delayed(by queuing) until memory is sufficient.
 
-## Trivial two-pass scan
+## Trivial two-pass scan without temporary file
 Initially, the values are assumed to be much longer than keys, so if we also write the values to file, the temporary disk/SSD space will greatly increased, this is not acceptable! The result is we never write the values to file, instead, a second-pass scan is execute to read the values.
 
 ## Ideal concurrent execute first & second pass scan
