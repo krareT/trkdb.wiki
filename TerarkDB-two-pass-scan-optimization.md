@@ -55,15 +55,15 @@ At the beginning of first-pass scan, we write the values along with the keys, un
 
 A very simple strategy, but it is very efficient!
 
-## The rest tasks
-We need to change/add some RocksDB code to provide a mechanic to support the second-pass omition in SST building.
-
-## Ideal concurrent execute first & second pass scan
+## Concurrent index building
 In MyRocks and MongoRocks(and other RocksDB based database):
 * Each key is prefixed by an uint32 id which identifier a subset
 * Each subset is for an index/table
 * An SST can have many subset: data of same subset is adjacent in key space.
 
+When subset1 is finished in first-pass scan(a different prefix id is met), if memory is sufficient at this time, the index builder for subset1 can be executed in another thread while the first-pass scan (for subset2...) is continuing in current thread.
+
+## Ideal concurrent execute first & second pass scan
 If memory is sufficient, first & second pass scan can be executed in a pipeline manner:
 * iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1
 * If subset1 is finished in first-pass scan, second-pass scan on subset1 can be started while first-pass scan of subset2 is running
