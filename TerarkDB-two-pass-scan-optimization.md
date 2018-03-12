@@ -14,7 +14,9 @@ We always write key data to file during first pass scan, this file will be read 
 * Else the index building will be `delayed(by queuing)` until memory is sufficient.
 
 ## Trivial two-pass scan without temporary file
-Initially, the values are assumed to be much longer than keys, so if we also write the values to file, the temporary disk/SSD space will greatly increased, this is not acceptable! The result is we never write the values to file, instead, a second-pass scan is execute to read the values.
+Writing value sequence to temporary file works, but requires disk/SSD space, when output SST is large, the temporary space usage is larger. This issue is much more serious to us, because our SST file is much larger(in GB) than RocksDB's native SST(in MB), this is unacceptable!
+
+In RocksDB world, there is no idea... We need to hack RocksDB, reading and hacking RocksDB is full of pain... Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects(`Merger`, `CompactionFilter`, `RangeDelAggregator`...) must be cloned altogether!
 
 ## Ideal concurrent execute first & second pass scan
 If memory is sufficient, first & second pass scan can be executed in a pipeline manner, iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1.
