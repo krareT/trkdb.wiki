@@ -59,7 +59,14 @@ A very simple strategy, but it is very efficient!
 We need to change/add some RocksDB code to provide a mechanic to support the second-pass omition in SST building.
 
 ## Ideal concurrent execute first & second pass scan
-If memory is sufficient, first & second pass scan can be executed in a pipeline manner, iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1.
+In MyRocks and MongoRocks(and other RocksDB based database):
+* Each key is prefixed by an uint32 id which identifier a subset
+* Each subset is for an index/table
+* An SST can have many subset: data of same subset is adjacent in key space.
+
+If memory is sufficient, first & second pass scan can be executed in a pipeline manner:
+* iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1
+* If subset1 is finished in first-pass scan, second-pass scan on subset1 can be started while first-pass scan of subset2 is running
 
 But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world.
 
