@@ -16,7 +16,9 @@ We always write key data to a file during first pass scan, this file will be rea
 ## Trivial two-pass scan without temporary file
 Writing value sequence to temporary file works, but requires disk/SSD space, when output SST is large, the temporary space usage is larger. This issue is much more serious to us, because our SST file is much larger(in GB) than RocksDB's native SST(in MB), this is unacceptable!
 
-In RocksDB world, there is no idea, so we need to hack RocksDB, reading and hacking RocksDB is full of pain... Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects(`Merger`, `CompactionFilter`, `RangeDelAggregator`...) must be cloned altogether!
+In RocksDB world, there is no idea, so we need to hack RocksDB, reading and hacking RocksDB is full of pain.
+
+Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects(`Merger`, `CompactionFilter`, `RangeDelAggregator`...) must be cloned altogether!
 
 ## Iterator is too slow...
 It seems we got a perfect solution: Now we can build our SST with limited memory and disk/SSD space, and...
