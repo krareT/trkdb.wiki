@@ -6,7 +6,7 @@ A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usag
 ## TerarkDB needs two-pass scan on input data
 During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once(one pass)! 
 
-To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to temporary files in the first-pass scan, to read the input sequence second-pass(in `SSTBuilder.Finish()`), we just read the temporary file. Accurately, the second pass scan is just need to scan the `value` part, so the temporary file for second pass scan just contains `value`.
+To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to a temporary file in the first-pass scan, to read the input sequence second-pass(in `SSTBuilder.Finish()`), we just read the temporary file. Accurately, the second pass scan is just need to scan the `value` part, so the temporary file for second pass scan just contains `value`.
 
 ## Memory control 2
 We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
