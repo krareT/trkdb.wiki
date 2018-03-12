@@ -11,7 +11,7 @@ To read the input sequence again(second-pass scan), we need some extra work to d
 ## Memory control 2
 We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
 * If configured memory is sufficient, the index building will be executed at once.
-* Else the index building will be delayed(by queuing) until memory is sufficient.
+* Else the index building will be `delayed(by queuing)` until memory is sufficient.
 
 ## Trivial two-pass scan without temporary file
 Initially, the values are assumed to be much longer than keys, so if we also write the values to file, the temporary disk/SSD space will greatly increased, this is not acceptable! The result is we never write the values to file, instead, a second-pass scan is execute to read the values.
