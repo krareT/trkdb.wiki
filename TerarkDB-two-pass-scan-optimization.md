@@ -18,13 +18,26 @@ Writing value sequence to temporary file works, but requires disk/SSD space, whe
 
 In RocksDB world, there is no idea... We need to hack RocksDB, reading and hacking RocksDB is full of pain... Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects(`Merger`, `CompactionFilter`, `RangeDelAggregator`...) must be cloned altogether!
 
-## Ideal concurrent execute first & second pass scan
-If memory is sufficient, first & second pass scan can be executed in a pipeline manner, iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1.
+## Iterator is too slow...
+It seems we got a perfect solution: Now we can build our SST with limited memory and disk/SSD space, and...
+* Terark SST is much smaller than RocksDB native SST in SST file size
+* Terark SST is much smaller than RocksDB native SST in query time memory usage
+* Terark SST is much faster than RocksDB native SST on random point search
 
-But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world.
+The good date ends when we encountered a table with many indices in MyRocks...
+
+MyRocks produce *n* (Key, Value) pairs per row for a table with *n* indices(including primary index), and (Key, Value) pairs for all secondary indices entry has empty `Value` part.
+
+In RocksDB compaction, multiple sorted runs(1 sorted run can have *many* files) are **merged** into one sorted run.
+
+The input iterator is a multi-run merging(e.g. by a heap of keys, per-key-per-run), and the merging operation is quite slow:
+* When the value length is much larger than key length, the overall throughput is dominated by the value, thus the slowness of merging is not significant.
+* When the value length is small(e.g. empty in MyRocks index), the overall throughput is dominated by the merging, the slowness is very extraordinary.
+
+The second-pass scan/merge performs same as first-pass scan/merge, the slowness become 2x slow!
 
 ## Omit two-pass scan for small value
-On some situation, number of (key,value) pair is very large, and the length of value is very small, e.g. MyRocks table index which produce many (key,value) pairs in which values are empty.
+On these situations, number of (Key,Value) pair is very large, and the length of value is very small.
 
 So, first we need to define "`small values`", this is simple: if the average value length is less than the average key length, we say these values are "small values".
 
@@ -44,3 +57,9 @@ A very simple strategy, but it is very efficient!
 
 ## The rest tasks
 We need to change/add some RocksDB code to provide a mechanic to support the second-pass omition in SST building.
+
+## Ideal concurrent execute first & second pass scan
+If memory is sufficient, first & second pass scan can be executed in a pipeline manner, iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1.
+
+But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world.
+
