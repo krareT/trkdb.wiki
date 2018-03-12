@@ -69,8 +69,8 @@ When subset1 is finished in first-pass scan(a different prefix id is met), if me
 
 ## Ideal concurrent execute first & second pass scan
 If memory is sufficient, first & second pass scan can be executed in a pipeline manner:
-* iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1
-* If subset1 is finished in first-pass scan, second-pass scan on subset1 can be started while first-pass scan of subset2 is running
+* We know iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1
+* If subset1 is finished in first-pass scan, second-pass scan on subset1 can be started in another thread while first-pass scan of subset2 is running in current thread
 
 But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world.
 
