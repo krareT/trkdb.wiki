@@ -65,7 +65,7 @@ In MyRocks and MongoRocks(and other RocksDB based database):
 * Each subset is for an index/table
 * An SST can have many subset: data of same subset is adjacent in key space.
 
-When subset1 is finished in first-pass scan(a different prefix id is met), if memory is sufficient at this time, the index builder for subset1 can be executed in another thread while the first-pass scan (for subset2...) is continuing in current thread.
+When subset1 is finished in first-pass scan(a different prefix id is met), if memory is sufficient at this time, the index builder for subset1 can be concurrently executed in another thread while the first-pass scan (for subset2...) is continuing in current thread.
 
 ## Ideal concurrent execute first & second pass scan
 If memory is sufficient, first & second pass scan can be executed in a pipeline manner:
