@@ -59,6 +59,8 @@ At the beginning of first-pass scan, we write the values along with the keys, un
 
 A very simple strategy, but it is very efficient!
 
+### Add `Seek()` to `CompactionIterator`
+
 ## Concurrent index building
 In MyRocks and MongoRocks(and other RocksDB based database):
 * Each key is prefixed by an uint32 id which identifier a subset
