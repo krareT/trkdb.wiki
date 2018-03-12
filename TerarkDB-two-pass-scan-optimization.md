@@ -1,5 +1,13 @@
 # TerarkDB needs two-pass scan on input data
 
+We know, for a (Key, Value) store, in most cases, key length is much smaller than value length, and key index is required to search values by keys.
+
+A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory.
+
+During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once! 
+
+To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to temp files to realize the second-pass scan.
+
 We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
 * If configured memory is sufficient, the index building will be executed at once.
 * Else the index building will be delayed(by queuing) until memory is sufficient.
@@ -24,12 +32,12 @@ To recognize small values, the straight forward way is to scan all (key,value) p
 * If only compute lengths in first-pass scan, the second-pass scan is still required.
 * If we write all values to file in first-pass scan, the space usage is too large.
 
-How should we do? This problem had not taken our much time. As long as we realized this problem, the solution will be near us...
+How should we do? This problem had not taken our much time -- As long as we realized this problem, the solution will be near us...
 
 **Speculatively writing value data**:
-At the beginning of first-pass scan, we write the values along with the keys, until the accumulate values length is up to a configured size(such as 50MB) and the scanned average value length is less than key length.
+At the beginning of first-pass scan, we write the values along with the keys, until the accumulate values length is up to a configured size(such as 50MB) and the scanned average value length is larger than key length.
 
 A very simple strategy, but it is very efficient!
 
 ## The rest tasks
-We need to change/add some RocksDB code to provide a mechanics to support the second-pass omition in SST building.
+We need to change/add some RocksDB code to provide a mechanic to support the second-pass omition in SST building.
