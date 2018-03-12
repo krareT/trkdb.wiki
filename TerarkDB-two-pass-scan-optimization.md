@@ -34,7 +34,7 @@ The input iterator is a multi-run merging(e.g. by a heap of keys, per-key-per-ru
 * When the value length is much larger than key length, the overall throughput is dominated by the value, thus the slowness of merging is not significant.
 * When the value length is small(e.g. empty in MyRocks index), the overall throughput is dominated by the merging, the slowness is very extraordinary.
 
-The second-pass scan/merge performs same as first-pass scan/merge, the slowness become 2x slow!
+The second-pass scan/merge performs same as first-pass scan/merge, the slowness become 2x slower!
 
 ## Omit two-pass scan for small value
 On these situations, number of (Key,Value) pair is very large, and the length of value is very small.
