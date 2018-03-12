@@ -28,7 +28,7 @@ It seems we got a perfect solution: Now we can build our SST with limited memory
 * Terark SST is much smaller than RocksDB native SST in query time memory usage
 * Terark SST is much faster than RocksDB native SST on random point search
 
-The good date ends when we encountered a table with many indices in MyRocks...
+The good days ends when we encountered a table with many indices in MyRocks...
 
 MyRocks produce *n* (Key, Value) pairs per row for a table with *n* indices(including primary index), and (Key, Value) pairs for all secondary indices entry has empty `Value` part.
 
