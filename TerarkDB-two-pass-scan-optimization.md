@@ -1,14 +1,14 @@
 ## Background
 We know, for a (Key, Value) store, in most cases, key length is much smaller than value length, and key index is required to search values by keys.
 
-A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory.
+A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory, this is the basic memory control(Memory control 1).
 
 ## TerarkDB needs two-pass scan on input data
 During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once(one pass)! 
 
 To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to temporary files in the first-pass scan, to read the input sequence second-pass(in `SSTBuilder.Finish()`), we just read the temporary file. Accurately, the second pass scan is just need to scan the `value` part, so the temporary file for second pass scan just contains `value`.
 
-## Memory control
+## Memory control 2
 We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
 * If configured memory is sufficient, the index building will be executed at once.
 * Else the index building will be delayed(by queuing) until memory is sufficient.
