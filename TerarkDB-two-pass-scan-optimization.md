@@ -9,7 +9,7 @@ During SST building, RocksDB iterate the input and send each item by `SSTBuilder
 To read the input sequence again(second-pass scan), we need some extra work to do. At the beginning, we write input sequence to a temporary file in the first-pass scan, to read the input sequence second-pass(in `SSTBuilder.Finish()`), we just read the temporary file. Accurately, the second pass scan is just need to scan the `value` part, so the temporary file for second pass scan just contains `value`.
 
 ## Memory control 2
-We always write key data to file during first pass scan, this file will be read into memory when the index building is scheduled:
+We always write key data to a file during first pass scan, this file will be read into memory when the index building is scheduled:
 * If configured memory is sufficient, the index building will be executed at once.
 * Else the index building will be `delayed(by queuing)` until memory is sufficient.
 
