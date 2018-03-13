@@ -3,7 +3,7 @@ We know, for a (Key, Value) store, in most cases, key length is much smaller tha
 
 A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory, this is the basic memory control(Memory control 1).
 
-* **CO-Index**: **C**ompressed **O**rdered **I**ndex, mapping a `ByteArray` key to an integer *id*, the *id* is used to access PA-Zip.
+* **CO-Index**: **C**ompressed **O**rdered **Index**, mapping a `ByteArray` key to an integer *id*, the *id* is used to access PA-Zip.
 * **PA-Zip**: **P**oint **A**ccessible **Zip**, an abstract `array<ByteArray>` which support random access an array item by its integer *id*, used for value compression. 
 
 ## TerarkDB needs two-pass scan on input data
