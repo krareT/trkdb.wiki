@@ -1,10 +1,11 @@
 ## Background
 We know, for a (Key, Value) store, in most cases, key length is much smaller than value length, and key index is required to search values by keys.
 
-A core concept of TerarkDB is [CO-Index] and [PA-Zip]. For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory, this is the basic memory control(Memory control 1).
-
+A core concept of TerarkDB is [CO-Index] and [PA-Zip]:
 * **CO-Index**: **C**ompressed **O**rdered **Index**, mapping a `ByteArray` key to an integer *id*, the *id* is used to access PA-Zip.
 * **PA-Zip**: **P**oint **A**ccessible **Zip**, an abstract `array<ByteArray>` which support random access an array item by its integer *id*, used for value compression. 
+
+For speed and memory usage, in SST building, we put all key data of CO-Index in memory, and just put critical data(dictionary) of PA-Zip in memory, this is the basic memory control(Memory control 1).
 
 ## TerarkDB needs two-pass scan on input data
 During SST building, RocksDB iterate the input and send each item by `SSTBuilder.Add(Key,Value)`, when finishing a SST, `SSTBuilder.Finish()` will be called. That is to say: the input sequence can only be read once(one pass)! 
