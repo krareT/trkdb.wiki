@@ -46,7 +46,7 @@ PA-Zip 也一样，如果内存超限(字典需要大量内存)，也必须排�
 RocksDB Compact 相当于对多路(按Key)有序的输入序列进行归并，产生一个有序的输出序列，其中，可以把多路输入和归并算法封装起来，对外抽象成 `MergeIterator`，归并的过程相当慢，RocksDB 的归并算法用 Heap，但即使用 LoserTree，也快不到哪里去。这里的主要问题在于：
 
 如果数据的总量(KeyValue 的总字节数)相同
-* 当 value 很**长**的时候，KeyValue 的条目数就很小，整体的性能取决于 value 的解压速度，`MergeIterator` 慢一点无所谓
-* 当 value 很**短**的时候，在 MyRocks 甚至短到了 0，整体的性能就取决于 `MergeIterator` 了
-* ，
+* 当 value 很**长**的时候，KeyValue 的条目数就很**小**，整体的性能取决于 value 的解压速度，`MergeIterator` 慢一点无所谓
+* 当 value 很**短**的时候，KeyValue 的条目数就很**大**，整体的性能取决于 `MergeIterator`
+  * MyRocks 辅助索引的 value 甚至短到了 0，从而整体的性能就完全取决于 `MergeIterator`
 
