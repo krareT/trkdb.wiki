@@ -63,17 +63,24 @@ At the beginning of first-pass scan, we write the values along with the keys, un
 A very simple strategy, but it is very efficient!
 
 ### Add `Seek()` to `CompactionIterator`
-`CompactionIterator` is used for scanning input sequence, to omit (second pass) scanning some (ranges of) data, is really skip some ranges, `skip` is the minimum required feature, even don't need backward move iterator position.
 
-We realize `skip` feature by `Seek`, although functionality of `Seek` is stronger than `skip`, the implementation and performance is the same.
+In most cases, each output SST only has one logical (Key,Value) store, the above solution is sufficed. But there are more complicated scenarios:
 
-The algorithm for `Seek` is simple, but the implementation detail is nasity, `UserKey`, MVCC `SeqNum` ... must be correctly handled.
-
-## Concurrent index building
 In MyRocks and MongoRocks(and other RocksDB based database):
 * Each key is prefixed by an uint32 id which identifier a subset
 * Each subset is for an index/table
 * An SST can have many subset: data of same subset is adjacent in key space.
+
+When subset1 is finished in first-pass scan(next larger prefix id is met, which is for subset2), and subset1 satisfing `small value` condition, when subset2 is finished later and subset2 does not satisfing `small value` condition, then subset2 needs second pass scan.
+
+Now we know, in the input sequence, subset1 is before subset2, and second pass scan needs to be omited for subset1 and kept for subset2. So `skip` is required for `CompactionIterator` which is used for scanning the input sequence.
+
+We realize `skip` feature by `Seek`, although functionality of `Seek` is stronger than `skip`, the implementation and performance is the same.
+
+The algorithm for `Seek` is simple, but the implementation detail is nasity: `UserKey`, MVCC `SeqNum` ... must be correctly handled.
+
+## Concurrent index building
+*subset1 and subset2 in this section is the same as the above*.
 
 When subset1 is finished in first-pass scan(a different prefix id is met), if memory is sufficient at this time, the index builder for subset1 can be concurrently executed in another thread while the first-pass scan (for subset2...) is continuing in current thread.
 
