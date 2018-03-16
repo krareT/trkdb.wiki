@@ -59,13 +59,13 @@ To recognize small values, the straight forward way is to scan all (key,value) p
 How should we do? This problem had not taken our much time -- As long as we realized this problem, the solution will be near us...
 
 **Speculatively writing value data**:
-At the beginning of first-pass scan, we write the values along with the keys, until the accumulate values length is up to a configured size(such as 50MB) and the scanned average value length is larger than key length.
+At the beginning of first-pass scan, we write the values along with the keys, until the accumulate values length is up to a configured size(such as 5MB) and the scanned average value length is larger than key length.
 
 A very simple strategy, but it is very efficient!
 
 ### Add `Seek()` to `CompactionIterator`
 
-In most cases, each output SST only has one logical (Key,Value) store, the above solution is sufficed. But there are more complicated scenarios:
+In most cases, each output SST only has one physical (Key,Value) store, the above solution is sufficed. But there are more complicated scenarios:
 
 In MyRocks and MongoRocks(and other RocksDB based database):
 * Each key is prefixed by an uint32 id which identifier a subset
