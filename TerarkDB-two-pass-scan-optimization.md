@@ -75,7 +75,7 @@ When subset1 is finished in first-pass scan(next larger prefix id is met, which 
 
 Now we know, in the input sequence, subset1 is before subset2, and second pass scan needs to be omited for subset1 and kept for subset2. So `skip` is required for `CompactionIterator` which is used for scanning the input sequence.
 
-We realize `skip` feature by `Seek`, although functionality of `Seek` is stronger than `skip`, the implementation and performance is the same.
+We realize `skip` feature by `Seek`, although functionality of `Seek` is stronger than `skip`, the implementation effort and performance is the same.
 
 The algorithm for `Seek` is simple, but the implementation detail is nasity: `UserKey`, MVCC `SeqNum` ... must be correctly handled.
 
