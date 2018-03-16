@@ -48,5 +48,5 @@ RocksDB Compact 相当于对多路(按Key)有序的输入序列进行归并，�
 如果数据的总量(KeyValue 的总字节数)相同
 * 当 value 很**长**的时候，KeyValue 的条目数就很**小**，整体的性能取决于 value 的解压速度，`MergeIterator` 慢一点无所谓
 * 当 value 很**短**的时候，KeyValue 的条目数就很**大**，整体的性能取决于 `MergeIterator`
-  * MyRocks 辅助索引的 value 甚至短到了 0，从而整体的性能就完全取决于 `MergeIterator`
+  * MyRocks 辅助索引的 value 甚至短到了 0，`MergeIterator` 就几乎完全决定了总体的性能
 
