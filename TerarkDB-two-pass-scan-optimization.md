@@ -63,6 +63,11 @@ At the beginning of first-pass scan, we write the values along with the keys, un
 A very simple strategy, but it is very efficient!
 
 ### Add `Seek()` to `CompactionIterator`
+`CompactionIterator` is used for scanning input sequence, to omit (second pass) scanning some (ranges of) data, is really skip some ranges, `skip` is the minimum required feature, even don't need backward move iterator position.
+
+We realize `skip` feature by `Seek`, although functionality of `Seek` is stronger than `skip`, the implementation and performance is the same.
+
+The algorithm for `Seek` is simple, but the implementation detail is nasity, `UserKey`, MVCC `SeqNum` ... must be correctly handled.
 
 ## Concurrent index building
 In MyRocks and MongoRocks(and other RocksDB based database):
