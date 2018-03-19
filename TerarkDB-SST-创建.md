@@ -31,7 +31,7 @@ PA-Zip 也一样，如果内存超限(字典需要大量内存)，也必须排�
 
 在官方版 RocksDB 的框架内，实现两遍扫描没有别的办法，所以我们只有自己去魔改 RocksDB，魔改的过程充满了各种曲折……
 
-最终，我们还是找到了办法：创建一个专用的 iterator 进行第二遍扫描，这个 iterator 实际上是 RocksDB 自身第一遍扫描用的那个 iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `CompactionFilter`, `RangeDelAggregator` ... 都需要为第二遍扫描的 iterator 创建一个副本。
+最终，我们还是找到了办法：创建一个专用的 iterator 进行第二遍扫描，这个 iterator 实际上是 RocksDB 自身第一遍扫描用的那个 iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `RangeDelAggregator` ... 都需要为第二遍扫描的 iterator 创建一个副本，`CompactionFilter` 不能深拷贝，两个 Iterator 必须用同一个。
 
 ## iterator 太慢
 貌似所有的问题都已经解决，我们只需要一点磁盘临时空间，和很小的内存，就可以创建出 Terark SST，各项指标非常优异：
@@ -67,4 +67,30 @@ RocksDB Compact 相当于对多路(按Key)有序的输入序列进行归并，�
 
 ### 给 `CompactionIterator` 增加 `Seek()` 功能
 
-在大多数情况下，单个 SST 只有单个物理的 `map<Key,Value>` 对象，上面的这些策略足以应付。 
+在大多数情况下，单个 SST 只有单个物理的 `map<Key,Value>` 对象，上面的这些策略足以应付。但是，存在一些更复杂的情况：
+<table><tr><td>
+首先，因为 RocksDB 作为 KeyValue 存储，是按 Key 有序的，从而，前缀相同的 Key 集合，在逻辑上是相邻的，在 RocksDB API 上就体现在：通过 `Iterator.Seek` 搜索一个前缀 `P`，会将 Iterator 定位到以 `P` 为前缀的 Key (有序)集合的第一个(最小的) KeyValue 所在的位置，接着调用 `Iterator.Next`，遍历就可以得到所有以 `P` 为前缀的 KeyValue 集合。利用这个特性，可以实现更多的以 `P` 为前缀的搜索功能：Range 搜索，前缀搜索，等等。
+</td></tr></table>
+MyRocks 和 MongoRocks (以及其它一些基于 RocksDB 的数据库) 就利用这个特性实现所有需要跨表跨库跨索引的功能：
+* 每个 Key 包含一个前缀，该前缀用来区分一个 KeyValue 子集
+* 每个 KeyValue 子集就是一个 **表/索引** 的实现
+* 每个 SST 可以包含多个不同的前缀 `P`，从而包括多个 **表/索引**
+ 
+在 SSTBuilder 的第一遍扫描中，如果 KeyValue 的 subset1 已扫描结束(碰到了下一个*大一点的*前缀，对应 subset2)，并且 subset1 满足 `短 Value` 条件，在扫描 subset2 的过程中，发现 subset2 不满足 `短 Value` 条件。
+
+到此为止，我们知道 subset1 在前，subset2 在后，其中 subset1 不需要第二遍扫描，subset2 需要第二遍扫描。所以，我们就需要在第二遍扫描的 `CompactionIterator` 中 **跳过** subset1 对应的那个 Key Range。我们通过 `Seek` 来实现这个 **跳过** 的功能（一般而言，功能越强大，需要的代价越大，在这里 `Seek` 的功能比 **跳过** 更强大，但实际上 `Seek` 的实现难度和性能和 **跳过** 都差不多）。
+
+`Seek` 需要的算法并不难，但其中需要处理很多繁琐的细节，比如需要正确处理 UserKey, MVCC SeqNum 等等。
+
+## 并发的 Index 构建
+*这里沿用上面讲的 subset1 和 subset2*.
+在 SSTBuilder 的第一遍扫描中，在 KeyValue 的 subset1 扫描结束时(碰到了下一个*大一点的*前缀，对应 subset2)，如果此时内存用量没有超限，subset1 的 Index 构建就可以立即在另一个线程中开始，而当前线程同时接着扫描 subset2, subset3 ...
+
+如果 subset1 不需要第二遍扫描，它的 PA-Zip(Value 存储) 也可以并发构建。
+
+## SST Builder 并发执行的理想状态
+如果内存、CPU 够用，应该尽量并发执行更多的工作：
+* 我们知道第一遍扫描用的是 Iterator1，第二遍扫描用的是 Iterator2，并且，Iterator1 (的位置)领先于 Iterator2
+* 如果 subset1 的第一遍已经扫描完成，并且 subset1 也需要第二遍扫描，那么仍然可以立刻并发执行 subset1 的第二遍扫描和 subset2 的第一遍扫描
+
+现实是 RocksDB 支持插拔式的 `CompactionFilter`，我们无法预测这个 `CompactionFilter` 会有什么陷阱，前面讲到，第二遍扫描的 Iterator 不会对 `CompactionFilter` 进行深拷贝，这都是我们 MyRocks 和 MongoRocks 中的 `CompactionFilter` 中发现的……
