@@ -69,8 +69,9 @@ RocksDB Compact 相当于对多路(按Key)有序的输入序列进行归并，�
 
 在大多数情况下，单个 SST 只有单个物理的 `map<Key,Value>` 对象，上面的这些策略足以应付。但是，存在一些更复杂的情况：
 <table><tr><td>
-首先，因为 RocksDB 作为 KeyValue 存储，是按 Key 有序的，从而，前缀相同的 Key 集合，在逻辑上是相邻的，在 RocksDB API 上就体现在：通过 `Iterator.Seek` 搜索一个前缀 `P`，会将 Iterator 定位到以 `P` 为前缀的 Key (有序)集合的第一个(最小的) KeyValue 所在的位置，接着调用 `Iterator.Next`，遍历就可以得到所有以 `P` 为前缀的 KeyValue 集合。利用这个特性，可以实现更多的以 `P` 为前缀的搜索功能：Range 搜索，前缀搜索，等等。
+首先，因为 RocksDB 作为 KeyValue 存储，是按 Key 有序的，从而，前缀相同的 Key 集合，在逻辑上是相邻的，在 RocksDB API 上就体现在：通过 <code>Iterator.Seek</code> 搜索一个前缀 <code>P</code>，会将 Iterator 定位到以 <code>P</code> 为前缀的 Key (有序)集合的第一个(最小的) KeyValue 所在的位置，接着调用 <code>Iterator.Next</code>，遍历就可以得到所有以 <code>P</code> 为前缀的 KeyValue 集合。利用这个特性，可以实现更多的以 <code>P</code> 为前缀的搜索功能：Range 搜索，前缀搜索，等等。
 </td></tr></table>
+
 MyRocks 和 MongoRocks (以及其它一些基于 RocksDB 的数据库) 就利用这个特性实现所有需要跨表跨库跨索引的功能：
 * 每个 Key 包含一个前缀，该前缀用来区分一个 KeyValue 子集
 * 每个 KeyValue 子集就是一个 **表/索引** 的实现
