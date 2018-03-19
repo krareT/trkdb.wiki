@@ -31,7 +31,7 @@ PA-Zip 也一样，如果内存超限(字典需要大量内存)，也必须排�
 
 在官方版 RocksDB 的框架内，实现两遍扫描没有别的办法，所以我们只有自己去魔改 RocksDB，魔改的过程充满了各种曲折……
 
-最终，我们还是找到了办法：创建一个专用的 iterator 进行第二遍扫描，这个 iterator 实际上是 RocksDB 自身第一遍扫描用的那个 iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `RangeDelAggregator` ... 都需要为第二遍扫描的 iterator 创建一个副本，`CompactionFilter` 不能深拷贝，两个 Iterator 必须用同一个。
+最终，我们还是找到了办法：创建一个专用的 iterator 进行第二遍扫描，这个 iterator 实际上是 RocksDB 自身第一遍扫描用的那个 iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `RangeDelAggregator` ... 都需要为第二遍扫描的 iterator 创建一个副本，但`CompactionFilter` 不能深拷贝，两个 Iterator 必须用同一个 `CompactionFilter`。
 
 ## iterator 太慢
 貌似所有的问题都已经解决，我们只需要一点磁盘临时空间，和很小的内存，就可以创建出 Terark SST，各项指标非常优异：
