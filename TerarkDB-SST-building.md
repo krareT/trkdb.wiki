@@ -24,7 +24,7 @@ Writing value sequence to temporary file works, but requires disk/SSD space, whe
 
 In RocksDB world, there is no idea, so we need to hack RocksDB, reading and hacking RocksDB is full of pain...
 
-Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects(`Merger`, `CompactionFilter`, `RangeDelAggregator`...) must be cloned altogether!
+Then we got the solution: create a dedicated iterator to perform the second-pass scan, this iterator is a deep clone of native RocksDB's first-pass scan iterator, all helper objects `Merger`, `RangeDelAggregator`... must be cloned altogether， but `CompactionFilter` must not be cloned!
 
 ## Iterator is too slow...
 It seems we got a perfect solution: Now we can build our SST with limited memory and disk/SSD space, and...
@@ -59,7 +59,7 @@ To recognize small values, the straight forward way is to scan all (key,value) p
 How should we do? This problem had not taken our much time -- As long as we realized this problem, the solution will be near us...
 
 **Speculatively writing value data**:
-At the beginning of first-pass scan, we write the values along with the keys, until the accumulate values length is up to a configured size(such as 5MB) and the scanned average value length is larger than key length.
+At the beginning of first-pass scan, we write the values along with the keys, until **the accumulate values length is up to a configured size(such as 5MB)** and the scanned average value length is larger than key length. The **bold** text is what the **Speculation** means.
 
 A very simple strategy, but it is very efficient!
 
@@ -90,5 +90,5 @@ If memory is sufficient, first & second pass scan can be executed in a pipeline 
 * We know iterator1 for first pass scan, iterator2 for second pass scan, and iterator2 is after iterator1
 * If subset1 is finished in first-pass scan, second-pass scan on subset1 can be started in another thread while first-pass scan of subset2 is running in current thread
 
-But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world.
+But this solution can only be realized in an ideal world, RocksDB has a customizable/plugin-able `CompactionFilter`, which may destroy the ideal world(This is shown in MyRocks and MongoRocks).
 
