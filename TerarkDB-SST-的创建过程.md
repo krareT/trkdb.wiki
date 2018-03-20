@@ -89,7 +89,7 @@ MyRocks 和 MongoRocks (以及其它一些基于 RocksDB 的数据库) 就利用
 
 如果 subset1 不需要第二遍扫描，它的 PA-Zip(Value 存储) 也可以并发构建。
 
-## 需要第二遍扫描时不能并发构建 PA-Zip
+## 不能并发构建 PA-Zip 的情况
 理论上讲，subset1 的 PA-Zip 是否可以并发构建与它是否需要第二遍扫描并没有关系，只要内存、CPU 够用，就应该尽量并发执行更多的工作：
 * 我们知道第一遍扫描用的是 Iterator1，第二遍扫描用的是 Iterator2，并且，Iterator1 (的位置)领先于 Iterator2
 * 如果 subset1 的第一遍已经扫描完成，并且 subset1 也需要第二遍扫描，那么仍然可以立刻并发执行 subset1 的第二遍扫描和 subset2 的第一遍扫描
