@@ -4,6 +4,7 @@
 TerarkDB 有两个核心概念：CO-Index 和 PA-Zip
 * **CO-Index**: 即 **C**ompressed **O**rdered **Index**，把一个类型为 `ByteArray` 的 Key，映射到一个整数 ID，这个 ID 用来访问 PA-Zip 中相应的那条 Value。
 * **PA-Zip**: **P**oint **A**ccessible **Zip**，可以看做是一个抽象的 `array<ByteArray>`，核心功能是把 ID 作为抽象数组的下标，去访问该抽象数组的元素，当然，这些元素都是压缩存储的。
+* CO-Index 和 PA-Zip 一起，构成一个逻辑上的 `map<Key, Value>`
 
 Terark SST 由 CO-Index 和 PA-Zip 组成，创建 SST 的时候，实际上是创建 CO-Index 和 PA-Zip，Key 很短，Value 很长，为了兼顾性能和内存用量。创建 CO-Index 时，我们会把相应的 Key 都放在内存中，创建 PA-Zip 时，我们只把关键数据(例如字典)放入内存，这算是最简单的内存控制（暂且叫做**内存控制-1**）。
 
