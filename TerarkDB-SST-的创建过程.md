@@ -31,7 +31,7 @@ PA-Zip 也一样，如果内存超限(字典需要大量内存)，也必须排�
 
 在官方版 RocksDB 的框架内，实现两遍扫描没有别的办法，所以我们只有自己去魔改 RocksDB，魔改的过程充满了各种曲折……
 
-最终，我们还是找到了办法：创建一个专用的 iterator 进行第二遍扫描，这个 iterator 实际上是 RocksDB 自身第一遍扫描用的那个 iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `RangeDelAggregator` ... 都需要为第二遍扫描的 iterator 创建一个副本，但`CompactionFilter` 不能深拷贝，两个 Iterator 必须用同一个 `CompactionFilter`。
+最终，我们还是找到了办法：创建一个专用的 Iterator 进行第二遍扫描，这个 Iterator 实际上是 RocksDB 自身第一遍扫描用的那个 Iterator 的深拷贝，所有相关的辅助对象，例如 `Merger`, `RangeDelAggregator` ... 都需要为第二遍扫描的 Iterator 创建一个副本，但`CompactionFilter` 不能深拷贝，两个 Iterator 必须用同一个 `CompactionFilter`。
 
 ## Iterator 太慢
 貌似所有的问题都已经解决，我们只需要一点磁盘临时空间，和很小的内存，就可以创建出 Terark SST，各项指标非常优异：
@@ -95,4 +95,4 @@ MyRocks 和 MongoRocks (以及其它一些基于 RocksDB 的数据库) 就利用
 * 我们知道第一遍扫描用的是 Iterator1，第二遍扫描用的是 Iterator2，并且，Iterator1 (的位置)领先于 Iterator2
 * 如果 subset1 的第一遍已经扫描完成，并且 subset1 也需要第二遍扫描，那么仍然可以立刻并发执行 subset1 的第二遍扫描和 subset2 的第一遍扫描
 
-现实是 RocksDB 支持插拔式的 `CompactionFilter`，我们无法预测这个 `CompactionFilter` 会有什么陷阱，前面讲到，第二遍扫描的 Iterator 不会对 `CompactionFilter` 进行深拷贝，这都是我们在 MyRocks 和 MongoRocks 中的 `CompactionFilter` 中发现的……
+现实是 RocksDB 支持插拔式的 `CompactionFilter`，我们无法预测这个 `CompactionFilter` 会有什么陷阱，前面讲到，Iterator2 不会对 `CompactionFilter` 进行深拷贝，这都是我们在 MyRocks 和 MongoRocks 中的 `CompactionFilter` 中发现的……
