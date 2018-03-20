@@ -85,8 +85,6 @@ MyRocks 和 MongoRocks (以及其它一些基于 RocksDB 的数据库) 就利用
 `Seek` 需要的算法并不难，但其中需要处理很多繁琐的细节，比如需要正确处理 UserKey, MVCC SeqNum 等等。
 
 ## 并发的 Index 构建
-*这里沿用上面讲的 subset1 和 subset2*.
-
 在 SSTBuilder 的第一遍扫描中，在 KeyValue 的 subset1 扫描结束时(碰到了下一个*大一点的*前缀，对应 subset2)，如果此时内存用量没有超限，subset1 的 Index 构建就可以立即在另一个线程中开始，而当前线程同时接着扫描 subset2, subset3 ...
 
 如果 subset1 不需要第二遍扫描，它的 PA-Zip(Value 存储) 也可以并发构建。
