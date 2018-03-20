@@ -9,7 +9,9 @@ TerarkDB 有两个核心概念：CO-Index 和 PA-Zip
 Terark SST 由 CO-Index 和 PA-Zip 组成，创建 SST 的时候，实际上是创建 CO-Index 和 PA-Zip，既然 Key 很短，Value 很长，为了兼顾性能和内存用量：创建 CO-Index 时，我们会把相应的 Key 都放在内存中，创建 PA-Zip 时，只把关键数据(例如字典)放入内存，这算是最简单的内存控制（暂且叫做**内存控制-1**）。
 
 ## 创建 Terark SST 需要对输入扫描两遍
-创建 SST 的时候，RocksDB 会扫描输入序列，对每条数据调用 `SSTBuilder.Add(Key,Value)`，完成一个 SST 的构建时，调用 `SSTBuilder.Finish()`，以这样的方式，SSTBuilder 就只能对输入序列扫描一次。
+创建 PA-Zip 时，我们需要对输入扫描两遍，第一遍计算 Value 的各种统计特征，并且收集全局字典，第二遍执行压缩。
+
+RocksDB 使用 SSTBuilder 来创建 SST，它会对每条数据调用 `SSTBuilder.Add(Key,Value)`，完成一个 SST 的构建时，调用 `SSTBuilder.Finish()`，以这样的方式，SSTBuilder 就只能对输入序列扫描一次。
 
 如果要对输入做第二次扫描，就需要付出一些努力。开始的时候，我们在第一次扫描的过程中，把拿到的数据保存到一个临时文件中，第二遍扫描直接读那个临时文件。实际上，第二遍扫描只是按第一遍扫描的顺序，把 value 读一遍，所以这个临时文件只需要保存 value。
 
