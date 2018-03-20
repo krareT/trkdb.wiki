@@ -6,7 +6,7 @@ TerarkDB 有两个核心概念：CO-Index 和 PA-Zip
 * **PA-Zip**: **P**oint **A**ccessible **Zip**，可以看做是一个抽象的 `array<ByteArray>`，核心功能是把 ID 作为抽象数组的下标，去访问该抽象数组的元素，当然，这些元素都是压缩存储的。
 * CO-Index 和 PA-Zip 一起，构成一个逻辑上的 `map<Key, Value>`
 
-Terark SST 由 CO-Index 和 PA-Zip 组成，创建 SST 的时候，实际上是创建 CO-Index 和 PA-Zip，既然 Key 很短，Value 很长，为了兼顾性能和内存用量：创建 CO-Index 时，我们会把相应的 Key 都放在内存中，创建 PA-Zip 时，我们只把关键数据(例如字典)放入内存，这算是最简单的内存控制（暂且叫做**内存控制-1**）。
+Terark SST 由 CO-Index 和 PA-Zip 组成，创建 SST 的时候，实际上是创建 CO-Index 和 PA-Zip，既然 Key 很短，Value 很长，为了兼顾性能和内存用量：创建 CO-Index 时，我们会把相应的 Key 都放在内存中，创建 PA-Zip 时，只把关键数据(例如字典)放入内存，这算是最简单的内存控制（暂且叫做**内存控制-1**）。
 
 ## 创建 Terark SST 需要对输入扫描两遍
 创建 SST 的时候，RocksDB 会扫描输入序列，对每条数据调用 `SSTBuilder.Add(Key,Value)`，完成一个 SST 的构建时，调用 `SSTBuilder.Finish()`，以这样的方式，SSTBuilder 就只能对输入序列扫描一次。
