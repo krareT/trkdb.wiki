@@ -44,9 +44,9 @@ PA-Zip 也一样，如果内存超限(字典需要大量内存)，也必须排�
 
 有一天，我们在 MyRocks 中碰到一个场景，好日子忽然到头了……
 
-在 MyRocks 中，如果某个 table 有 *n* 个索引(包括主键索引)，对每一条 SQL 数据，在 RocksDB 存储层就有 *n* 条 KeyValue 数据，每个索引占一条，其中，辅助索引(Secondary Index)的 value 是空的。如果某个 table 有很多个辅助索引，就会产生很多条 value 为空的数据，这就是 Compaction 性能杀手，下面我们解释原因：
+在 MyRocks 中，如果某个 table 有 *n* 个索引(包括主键索引)，对每一条 SQL 数据，在 RocksDB 存储层就有 *n* 条 KeyValue 数据，每个索引占一条，其中，辅助索引(Secondary Index)的 value 是空的。如果某个 table 有很多个辅助索引，就会产生很多条 value 为空的数据，这就是 Compact 性能杀手，下面我们解释原因：
 
-RocksDB Compact 相当于对多路(按Key)有序的输入序列进行归并，产生一个有序的输出序列，其中，可以把多路输入和归并算法封装起来，对外抽象成 `MergeIterator`，归并的过程相当慢，RocksDB 的归并算法用 Heap，但即使用 LoserTree，也快不到哪里去。这里的主要问题在于：
+Compact 相当于对多路(按Key)有序的输入序列进行归并，产生一个有序的输出序列，其中，可以把多路输入和归并算法封装起来，对外抽象成 `MergeIterator`，归并的过程相当慢，RocksDB 的归并算法用 Heap，但即使用 LoserTree，也快不到哪里去。这里的主要问题在于：
 
 如果数据的总量(KeyValue 的总字节数)相同
 * 当 value 很**长**的时候，KeyValue 的条目数就很**小**，整体的性能取决于 value 的解压速度，`MergeIterator` 慢一点无所谓
