@@ -16,12 +16,12 @@ You may need to use a smaller SSTable size, since client users are likely to del
 ## 2. Write triggers
 |config name|RocksDB default|
 |----------:|:------:|
-|level0_file_num_compaction_trigger|8|
+|level0_file_num_compaction_trigger|4|
 |level0_slowdown_writes_trigger|20|
 |level0_stop_writes_trigger|36|
 
 ### `level0_file_num_compaction_trigger`
-
+Number of files to trigger level-0 compaction. A value <0 means that level-0 compaction will not be triggered by number of files at all.
 ### `level0_slowdown_writes_trigger` and `level0_stop_writes_trigger`
 TerarkDB is faster on read, and slower on write, we should pay read for write, so these 2 config for TerarkDB should be larger than RocksDB.
 
