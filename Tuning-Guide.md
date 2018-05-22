@@ -15,7 +15,7 @@ You may need to use a smaller SSTable size, since client users are likely to del
 
 ## 2. Write triggers
 |config name|RocksDB default|
-|-----------|-------|
+|----------:|:------:|
 |level0_file_num_compaction_trigger|8|
 |level0_slowdown_writes_trigger|20|
 |level0_stop_writes_trigger|36|
