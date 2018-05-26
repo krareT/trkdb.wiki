@@ -80,7 +80,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 </tr>
 <tr>
   <td>random</td>
-  <td align="right">7000</td>
+  <td align="right">4000</td>
   <td>CPU Cache & TLB miss is <strong>heavy</strong></td>
 </tr>
 <tr>
