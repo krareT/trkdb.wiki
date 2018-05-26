@@ -74,13 +74,13 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">TerarkDB</th>
   <td>sequential</td>
-  <td align="right">3000</td>
+  <td align="right">8000</td>
   <td rowspan="2">all data exactly in memory<br/>no page cache miss</td>
   <td>CPU Cache & TLB miss is <strong>medium</strong></td>
 </tr>
 <tr>
   <td>random</td>
-  <td align="right">2000</td>
+  <td align="right">7000</td>
   <td>CPU Cache & TLB miss is <strong>heavy</strong></td>
 </tr>
 <tr>
@@ -108,7 +108,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 <tr>
   <th rowspan="2">TerarkDB</th>
   <td>sequential</td>
-  <td align="right">2000</td>
+  <td align="right">5000</td>
   <td>hot data always fit in cache</td>
 </tr>
 <tr>
