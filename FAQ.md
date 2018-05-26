@@ -113,7 +113,7 @@ As a general rule, below showing the relative comparable magnitudes of read spee
 </tr>
 <tr>
   <td>random</td>
-  <td align="right">10</td>
+  <td align="right">100</td>
   <td>no hot data, heavy cache miss</td>
 </tr>
 <tr>
