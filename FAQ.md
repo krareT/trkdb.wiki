@@ -32,6 +32,10 @@ To give you an example, to compress 2TB of data, in which "keys" are 30GB:
 ## 7. Why use universal compaction, instead of level compaction?
 Level compaction has larger write amplification, resulting slower compression speed and shorter SSD lifetime.
 
+We also improved 'universal compaction' than RocksDB's native version.
+
+If TerarkDB use " level compaction", all things will work well.
+
 ## 8. TerarkDB is faster in random read and smaller in compressed data size, but what is the trade-off?
 The compression speed is slower, and use more memory during compression. This does not impact instant writes. SINGLE thread compression speed is about 15~50 MB/s, so multiple threads are used for compression.
 
@@ -146,3 +150,68 @@ On TPC-H lineitem of ~550G, keys are ~22G, values are ~528G. Average row len is 
 ## 15. How does the length of key/value impact the compression ratio?
 - For key, < 80 bytes will be best fit, and of course >80 Bytes still works.
 - For value, between 50 bytes and 30KB will be best fit, and it works for other length too.
+
+## 16. Are there any more details(e.g. pseudo code) about TerarkDB?
+the high level pseudo code:
+```c++
+int id = indexStore.find(key); // indexStore is mmap'ed
+if (id >= 0) {
+  // metadata is mmap, content is mmap or pread or by user cache
+  value = valueStore.get(id);
+}
+```
+## 17. Have you run any benchmarks comparing just the PA-Zip algorithm with other standard compression algorithms (particularly LZ77) for parameters such as compression ratio, compression/decompression performance.
+
+If we ignore the Point Accessible feature, and only compare compression capabilities.
+For different data set, the metrics would be vary, here is a rough metric(on [Amazon movie data](https://snap.stanford.edu/data/web-Movies.html)):
+
+| compression<br/>ratio | compression<br/>speed | decompression<br/>speed | Point<br/>Accessible |
+|:-----:|:---:|:-----:|:----:|
+|PA-Zip | 5x | 3x | 50x| Yes |
+|bzip2  | 5x | 1x | 1x | No  |
+|gzip   | 3x | 3x | 3x | No  |
+|snappy | 2x |15x |25x | No  |
+|zstd   | 3x |10x |15x | No  |
+
+## 18. How does compression ratio and performance compare to (for example) using something like Zstandard and training it on a large portion of a given table and using it to compress each row.
+
+We had benchmarked zstd with training mode, the trained result(dictionary) is too small and can not be large enough. zstd compression speed with such training mode is much slower(compress each record with pre-trained dictionary) than PA-Zip, and the compression ratio is worse.
+
+Almost all traditional compression algorithms support such kind of "training mode", and rocksdb also supports such feature (it just sampling fixed size fragments as dictionary):
+Set `rocksdb::CompressionOptions::max_dict_bytes` (in `options.h`) to a nonzero value indicating the maximum per-file dictionary size.
+
+For decompression(Point Access), zstd is also much slower than PA-Zip.
+
+PA-Zip is dedicated for Point Access, we hadn't find any other algorithm has such feature.
+
+## 19. Is PA-Zip only addressable or does it allow more?
+Yes, PA-Zip does not support more features, For example:
+<table>
+<tr>
+<th align="left">
+Does it supprot regex search?<br/>
+(I don't mean search all records one by one!)
+</th>
+<td>
+PA-Zip does not support regex search.<br/>
+CO-Index support regex search!
+</td>
+</tr>
+<tr>
+<th align="left">
+ Is it only addressable<br/>("seekable extract functionality")?
+</th>
+<td>
+Yes! It just does what it can do well:<br/><strong>Point Access</strong> -- extract a record by an integer id
+</td>
+</tr>
+</table>
+
+
+## 20. In your estimate, how much of the improved performance and compression ratio is due to CO-index and how much is due to PA-Zip?
+
+It depends, if the "value" is relatively smaller, CO-Index contributes more, if the "value" is relatively larger, PA-Zip contributes more. As a general perspective:
+
+Point Search on CO-Index: 20MB/s, if average keylen is 20 bytes, the QPS is 1M.
+Point Access on PA-Zip: 500MB/s, if average keylen is 500 bytes, the QPS is 1M.
+Comprise the CO-Index and PA-Zip above, the QPS is 500K. (single thread)
