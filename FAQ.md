@@ -220,7 +220,7 @@ Comprise the CO-Index and PA-Zip above, the QPS is 500K. (single thread)
 
 Technically, running many DB instance on a single machine is a very bad design, there is no any DB can efficiently handle such cases, esp. for TerarkDB, TerarkDB is highly optimized for big database instance, and is likely worse than other DB on very small DB instances(e.g. smaller than 1GB).
 
-The real requirement which using many DB instances is to make a `namespace`, a good solutino should be **Using PrefixID**:<br/>
+The real requirement which using many DB instances is to make a `namespace`, a good solution should be **Using PrefixID**:<br/>
 &nbsp;&nbsp;&nbsp;Databases based on RocksDB(such as MyRocks and MongoRocks) using `PrefixID` to emulate DB namespace, `PrefixID` schema can handle millions of DB namespaces.
 
 
