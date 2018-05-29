@@ -216,7 +216,7 @@ Point Search on CO-Index: 20MB/s, if average keylen is 20 bytes, the QPS is 1M.
 Point Access on PA-Zip: 500MB/s, if average keylen is 500 bytes, the QPS is 1M.
 Comprise the CO-Index and PA-Zip above, the QPS is 500K. (single thread)
 
-## 21. Can TerarkDB efficiently handle many(such as 1000) DB instances on a single machine?
+## 21. Can TerarkDB efficiently handle many DB instances(such as 1000 instances) on a single machine?
 
 Technically, running many DB instance on a single machine is a very bad design, there is no any DB can efficiently handle such cases, esp. for TerarkDB, TerarkDB is highly optimized for big database instance, and is likely worse than other DB on very small DB instances(e.g. smaller than 1GB).
 
