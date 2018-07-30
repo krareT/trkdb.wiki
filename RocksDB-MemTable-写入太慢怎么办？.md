@@ -56,14 +56,14 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <th colspan="2">PatriciaTrie</th>
 </tr>
 <tr>
-  <th>OPS<br/>M/sec</th>
-  <th>吞吐率<br/>MB/sec</th>
+  <th>OPS<br/>M/s</th>
+  <th>吞吐率<br/>MB/s</th>
   <th>倍率</th>
   <th>OPS<br/>M/sec</th>
-  <th>吞吐率<br/>MB/sec</th>
+  <th>吞吐率<br/>MB/s</th>
   <th>倍率</th>
   <th>OPS<br/>M/sec</th>
-  <th>吞吐率<br/>MB/sec</th>
+  <th>吞吐率<br/>MB/s</th>
 </tr>
 <tr>
   <td>顺序插入</td>
