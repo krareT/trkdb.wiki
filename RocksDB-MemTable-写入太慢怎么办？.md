@@ -50,8 +50,8 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 <tr>
   <td rowspan="2" align="left"><strong>FileList</strong><br/>avglen =<br/>76.362</td>
   <th colspan="2">RbTree</th>
-  <th colspan="2">PatriciaTrie</th>
   <th colspan="2">sort</th>
+  <th colspan="2">PatriciaTrie</th>
 </tr>
 <tr>
   <th>OPS<br/>M/sec</th>
@@ -65,6 +65,8 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td>顺序插入</td>
   <td align="right">1.811</td>
   <td align="right">138.306</td>
+  <td align="right">2.302</td>
+  <td align="right">175.807</td>
   <td align="right">2.574</td>
   <td align="right">196.567</td>
 </tr>
@@ -72,22 +74,28 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td>随机插入</td>
   <td align="right">0.639</td>
   <td align="right">48.831</td>
+  <td align="right">1.251</td>
+  <td align="right">95.554</td>  
   <td align="right">1.319</td>
-  <td align="right">100.721</td>
+  <td align="right">111.302</td>
 </tr>
 <tr>
   <td>顺序搜索</td>
-  <td align="right">1.854</td>
-  <td align="right">141.548</td>
-  <td align="right">4.449</td>
-  <td align="right">339.740</td>
+  <td align="right">2.921</td>
+  <td align="right">223.020</td>
+  <td align="right">2.543</td>
+  <td align="right">194.167</td>
+  <td align="right">5.752</td>
+  <td align="right">439.243</td>
 </tr>
 <tr>
   <td>随机搜索</td>
-  <td align="right">1.659</td>
-  <td align="right">126.660</td>
-  <td align="right">3.111</td>
-  <td align="right">237.580</td>
+  <td align="right">0.626</td>
+  <td align="right">47.822</td>
+  <td align="right">1.251</td>
+  <td align="right">95.554</td>
+  <td align="right">1.769</td>
+  <td align="right">135.109</td>
 </tr>
 </table>
 
