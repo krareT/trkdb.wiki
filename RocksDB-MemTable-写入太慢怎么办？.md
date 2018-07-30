@@ -40,6 +40,8 @@ CREATE TABLE Counting(
 
 表中 **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索。
 
+表中 **倍率** 指 rbtree 或 sort 的性能是 Patricia Trie 的百分之多少。
+
 作为对比，我们在表中加入出了 sort 列和 shuf 列：
 
 sort 列的插入指对 `StringVector` 进行排序，sort 列的搜索指使用 std::lower_bound 在 `StringVector` 上执行搜索。
@@ -49,15 +51,17 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 <table>
 <tr>
   <td rowspan="2" align="left"><strong>FileList</strong><br/>avglen =<br/>76.362</td>
-  <th colspan="2">RbTree</th>
-  <th colspan="2">sort</th>
+  <th colspan="3">RbTree</th>
+  <th colspan="3">sort</th>
   <th colspan="2">PatriciaTrie</th>
 </tr>
 <tr>
   <th>OPS<br/>M/sec</th>
   <th>吞吐率<br/>MB/sec</th>
+  <th>倍率</th>
   <th>OPS<br/>M/sec</th>
   <th>吞吐率<br/>MB/sec</th>
+  <th>倍率</th>
   <th>OPS<br/>M/sec</th>
   <th>吞吐率<br/>MB/sec</th>
 </tr>
@@ -65,8 +69,10 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td>顺序插入</td>
   <td align="right">1.811</td>
   <td align="right">138.306</td>
+  <td align="right">70.68%</td>
   <td align="right">2.302</td>
   <td align="right">175.807</td>
+  <td align="right">89.07%</td>
   <td align="right">2.574</td>
   <td align="right">196.567</td>
 </tr>
@@ -74,26 +80,32 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td>随机插入</td>
   <td align="right">0.639</td>
   <td align="right">48.831</td>
+  <td align="right">43.20%</td>
   <td align="right">1.251</td>
   <td align="right">95.554</td>  
+  <td align="right">84.89%</td>  
   <td align="right">1.319</td>
   <td align="right">111.302</td>
 </tr>
 <tr>
   <td>顺序搜索</td>
-  <td align="right">2.921</td>
-  <td align="right">223.020</td>
-  <td align="right">2.543</td>
-  <td align="right">194.167</td>
-  <td align="right">5.752</td>
-  <td align="right">439.243</td>
+  <td align="right">2.943</td>
+  <td align="right">224.695</td>
+  <td align="right">51.08%</td>
+  <td align="right">2.527</td>
+  <td align="right">192.938</td>
+  <td align="right">43.85%</td>
+  <td align="right">5.761</td>
+  <td align="right">439.925</td>
 </tr>
 <tr>
   <td>随机搜索</td>
   <td align="right">0.626</td>
   <td align="right">47.822</td>
+  <td align="right">33.90%</td>
   <td align="right">1.251</td>
   <td align="right">95.554</td>
+  <td align="right">36.91%</td>
   <td align="right">1.769</td>
   <td align="right">135.109</td>
 </tr>
