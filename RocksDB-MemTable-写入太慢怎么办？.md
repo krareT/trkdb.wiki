@@ -65,10 +65,10 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 <tr>
   <th>OPS<br/>M/s</th>
   <th>吞吐率<br/>MB/s</th>
-  <th>倍率</th>
+  <th>倍率<br/>%</th>
   <th>OPS<br/>M/sec</th>
   <th>吞吐率<br/>MB/s</th>
-  <th>倍率</th>
+  <th>倍率<br/>%</th>
   <th>OPS<br/>M/sec</th>
   <th>吞吐率<br/>MB/s</th>
 </tr>
