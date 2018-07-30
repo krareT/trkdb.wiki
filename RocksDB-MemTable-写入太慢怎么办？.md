@@ -20,7 +20,7 @@ CREATE TABLE Counting(
 
 ## 第二次尝试：使用动态 Patricia Trie
 
-我们知道，Trie 是一种 DFA（确定性的有穷自动机），Patricia Trie 是附加了路径压缩的自动机，而自动机天生就是用来做匹配、搜索的。
+我们知道，Trie 是一种 DFA（确定性的有穷自动机），Patricia Trie 是附加了路径压缩的自动机，而自动机天生就是用来做匹配和搜索的。
 
 并且，TerarkDB 中，TerarkZipTable 的索引就是用了 NLT(Nested Louds Trie)，更全面准确的名称，应该是：Nested Louds Succinct Patricia Trie。但 NLT 是静态的，创建之后不可修改，只能用在创建之后无需修改的 SST 上，不能用在需要动态插入数据的 MemTable 上。
 
