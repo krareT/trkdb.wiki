@@ -54,11 +54,11 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <th colspan="2">sort</th>
 </tr>
 <tr>
-  <th>OPS: M/sec</th>
+  <th>OPS<br/>M/sec</th>
   <th>吞吐率</th>
-  <th>OPS: M/sec</th>
+  <th>OPS<br/>M/sec</th>
   <th>吞吐率</th>
-  <th>OPS: M/sec</th>
+  <th>OPS<br/>M/sec</th>
   <th>吞吐率</th>
 </tr>
 <tr>
