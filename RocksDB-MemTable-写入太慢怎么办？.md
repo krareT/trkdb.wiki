@@ -48,6 +48,8 @@ sort 列的插入指对 `StringVector` 进行排序，sort 列的搜索指使用
 
 shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指按照 shuf 序填充 `StringVector`：从源中随机取，往目标中顺序填。
 
+**顺序 LB** 和 **随机 LB** 中的 **LB** 指 `lower_bound`。
+
 <table>
 <tr>
   <th rowspan="3" valign="top">
@@ -115,6 +117,28 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 </tr>
 <tr>
   <td>随机搜索</td>
+  <td align="right">0.626</td>
+  <td align="right">47.82</td>
+  <td align="right">33.90%</td>
+  <td align="right">1.251</td>
+  <td align="right">95.55</td>
+  <td align="right">36.91%</td>
+  <td align="right">1.769</td>
+  <td align="right">135.11</td>
+</tr>
+<tr>
+  <td>顺序 LB</td>
+  <td align="right">2.943</td>
+  <td align="right">224.70</td>
+  <td align="right">51.08%</td>
+  <td align="right">2.527</td>
+  <td align="right">192.94</td>
+  <td align="right">43.85%</td>
+  <td align="right">5.761</td>
+  <td align="right">439.93</td>
+</tr>
+<tr>
+  <td>随机 LB</td>
   <td align="right">0.626</td>
   <td align="right">47.82</td>
   <td align="right">33.90%</td>
