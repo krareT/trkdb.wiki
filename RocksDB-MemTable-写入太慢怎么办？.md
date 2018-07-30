@@ -50,7 +50,14 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 
 <table>
 <tr>
-  <td rowspan="2" align="left"><strong>FileList</strong><br/>avglen =<br/>76.362</td>
+  <th rowspan="3" valign="top">
+     FileList
+  </th>
+  <td align="left" colspan="8">
+    avglen = 76.362 &nbsp;&nbsp;&nbsp; lines = 1,307,768 &nbsp;&nbsp;&nbsp; size = 101,171,201
+  </td>
+</tr>
+<tr>
   <th colspan="3">RbTree</th>
   <th colspan="3">sort</th>
   <th colspan="2">PatriciaTrie</th>
