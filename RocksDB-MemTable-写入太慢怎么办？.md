@@ -70,8 +70,10 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 </tr>
 <tr>
   <td>随机插入</td>
-  <td align="right">100.721</td>
+  <td align="right">0.639</td>
   <td align="right">48.831</td>
+  <td align="right">1.319</td>
+  <td align="right">100.721</td>
 </tr>
 <tr>
   <td>顺序搜索</td>
