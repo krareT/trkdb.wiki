@@ -68,46 +68,46 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 <tr>
   <td>顺序插入</td>
   <td align="right">1.811</td>
-  <td align="right">138.306</td>
+  <td align="right">138.31</td>
   <td align="right">70.68%</td>
   <td align="right">2.302</td>
-  <td align="right">175.807</td>
+  <td align="right">175.81</td>
   <td align="right">89.07%</td>
   <td align="right">2.574</td>
-  <td align="right">196.567</td>
+  <td align="right">196.57</td>
 </tr>
 <tr>
   <td>随机插入</td>
   <td align="right">0.639</td>
-  <td align="right">48.831</td>
+  <td align="right">48.83</td>
   <td align="right">43.20%</td>
   <td align="right">1.251</td>
-  <td align="right">95.554</td>  
+  <td align="right">95.55</td>  
   <td align="right">84.89%</td>  
   <td align="right">1.319</td>
-  <td align="right">111.302</td>
+  <td align="right">111.30</td>
 </tr>
 <tr>
   <td>顺序搜索</td>
   <td align="right">2.943</td>
-  <td align="right">224.695</td>
+  <td align="right">224.70</td>
   <td align="right">51.08%</td>
   <td align="right">2.527</td>
-  <td align="right">192.938</td>
+  <td align="right">192.94</td>
   <td align="right">43.85%</td>
   <td align="right">5.761</td>
-  <td align="right">439.925</td>
+  <td align="right">439.93</td>
 </tr>
 <tr>
   <td>随机搜索</td>
   <td align="right">0.626</td>
-  <td align="right">47.822</td>
+  <td align="right">47.82</td>
   <td align="right">33.90%</td>
   <td align="right">1.251</td>
-  <td align="right">95.554</td>
+  <td align="right">95.55</td>
   <td align="right">36.91%</td>
   <td align="right">1.769</td>
-  <td align="right">135.109</td>
+  <td align="right">135.11</td>
 </tr>
 </table>
 
