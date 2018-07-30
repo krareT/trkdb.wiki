@@ -55,35 +55,37 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 </tr>
 <tr>
   <th>OPS<br/>M/sec</th>
-  <th>吞吐率</th>
+  <th>吞吐率<br/>MB/sec</th>
   <th>OPS<br/>M/sec</th>
-  <th>吞吐率</th>
+  <th>吞吐率<br/>MB/sec</th>
   <th>OPS<br/>M/sec</th>
-  <th>吞吐率</th>
+  <th>吞吐率<br/>MB/sec</th>
 </tr>
 <tr>
   <td>顺序插入</td>
-  <td>1.811</td>
-  <td>138.306</td>
-  <td>2.574</td>
-  <td>196.567</td>
+  <td align="right">1.811</td>
+  <td align="right">138.306</td>
+  <td align="right">2.574</td>
+  <td align="right">196.567</td>
 </tr>
 <tr>
   <td>随机插入</td>
-  <td>100.721</td>
-  <td>48.831</td>
+  <td align="right">100.721</td>
+  <td align="right">48.831</td>
 </tr>
 <tr>
   <td>顺序搜索</td>
-  <td>1.854</td>
-  <td>141.548</td>
-  <td>4.449</td>
-  <td>339.740</td>
+  <td align="right">1.854</td>
+  <td align="right">141.548</td>
+  <td align="right">4.449</td>
+  <td align="right">339.740</td>
 </tr>
 <tr>
   <td>随机搜索</td>
-  <td>1.659</td>
-  <td>126.660</td>
+  <td align="right">1.659</td>
+  <td align="right">126.660</td>
+  <td align="right">3.111</td>
+  <td align="right">237.580</td>
 </tr>
 </table>
 
