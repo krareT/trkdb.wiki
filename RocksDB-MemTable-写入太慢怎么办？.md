@@ -52,11 +52,8 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <th colspan="2">RbTree</th>
   <th colspan="2">PatriciaTrie</th>
   <th colspan="2">sort</th>
-  <th colspan="2">shuf</th>
 </tr>
 <tr>
-  <th>OPS: M/sec</th>
-  <th>吞吐率</th>
   <th>OPS: M/sec</th>
   <th>吞吐率</th>
   <th>OPS: M/sec</th>
