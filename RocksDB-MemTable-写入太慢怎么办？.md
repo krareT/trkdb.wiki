@@ -6,6 +6,7 @@
 CREATE TABLE Counting(
     name     varchar(100) PRIMARY KEY, # 实际平均长度约 30 字节
     count    INT(10)
+);
 ```
 每天会进行一次批量数据更新，大约更新 1亿条 数据，这个更新过程，MySQL 原版需要 12分钟，TerarkSQL 需要 17分钟。
 
@@ -17,4 +18,79 @@ CREATE TABLE Counting(
 
 我们启用自己的 MemTable: rbtree，基于红黑树的的 MemTable，结果有一点改善，从 17分钟降到了 15分钟，仍然比 InnoDB 的 12分钟要慢。
 
-## 第二次尝试：使用 Patricia Trie
+## 第二次尝试：使用动态 Patricia Trie
+
+我们知道，Trie 是一种 DFA（确定性的有穷自动机），Patricia Trie 是附加了路径压缩的自动机，而自动机天生就是用来做匹配、搜索的。
+
+并且，TerarkDB 中，TerarkZipTable 的索引就是用了 NLT(Nested Louds Trie)，更全面准确的名称，应该是：Nested Louds Succinct Patricia Trie。但 NLT 是静态的，创建之后不可修改，只能用在创建之后无需修改的 SST 上，不能用在需要动态插入数据的 MemTable 上。
+
+早在多年前，我们就把自动机算法引入了常规的工程实践中，例如 [把自动机用作 Key-Value 存储](http://nark.cc/p/?p=172)，是用我们已有的技术，可以实现基于 DFA 的 MemTable，但是预期中的性能肯定不够高，内存占用也会比较大。
+
+### 实现一个 Dynamic Patricia Trie
+因为这个 Dynamic Patricia Trie 是要为 MemTable 服务的，所以性能需求十分苛刻，按照预期：
+
+1. 插入性能至少要达到 rbtree 的 150%
+2. 精确搜索的性能至少要达到 rbtree 的 300%
+3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
+4. 最坏情况下的内存占用不能超过 rbtree
+
+经过一个多月紧张的开发，我们达到了远超预期的结果：
+
+表中 **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度。
+
+表中 **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索。
+
+作为对比，我们在表中加入出了 sort 列和 shuf 列：
+
+sort 列的插入指对 `StringVector` 进行排序，sort 列的搜索指使用 std::lower_bound 在 `StringVector` 上执行搜索。
+
+shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指按照 shuf 序填充 `StringVector`：从源中随机取，往目标中顺序填。
+
+<table>
+<tr>
+  <td rowspan="2" align="left"><strong>FileList</strong><br/>avglen =<br/>76.362</td>
+  <th colspan="2">RbTree</th>
+  <th colspan="2">PatriciaTrie</th>
+  <th colspan="2">sort</th>
+  <th colspan="2">shuf</th>
+</tr>
+<tr>
+  <th>OPS: M/sec</th>
+  <th>吞吐率</th>
+  <th>OPS: M/sec</th>
+  <th>吞吐率</th>
+  <th>OPS: M/sec</th>
+  <th>吞吐率</th>
+  <th>OPS: M/sec</th>
+  <th>吞吐率</th>
+</tr>
+<tr>
+  <td>顺序插入</td>
+  <td>1.811</td>
+  <td>138.306</td>
+  <td>2.574</td>
+  <td>196.567</td>
+</tr>
+<tr>
+  <td>随机插入</td>
+  <td>100.721</td>
+  <td>48.831</td>
+</tr>
+<tr>
+  <td>顺序搜索</td>
+  <td>1.854</td>
+  <td>141.548</td>
+  <td>4.449</td>
+  <td>339.740</td>
+</tr>
+<tr>
+  <td>随机搜索</td>
+  <td>1.659</td>
+  <td>126.660</td>
+</tr>
+</table>
+
+1. 插入性能大约是 rbtree 的 200%
+2. 精确搜索的性能至少要达到 rbtree 的 300%
+3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
+4. 最坏情况下的内存占用不能超过 rbtree
