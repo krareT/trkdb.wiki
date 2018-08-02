@@ -76,11 +76,11 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 </tr>
 <tr>
   <td>内存占用</td>
-  <td align="center" colspan="2">194.023 MB</td>
+  <th align="center" colspan="2">194.023 MB</th>
   <td align="right">483.45%</td>
-  <td align="center" colspan="2">110.326 MB</td>
+  <th align="center" colspan="2">110.326 MB</th>
   <td align="right">274.90%</td>
-  <td align="center" colspan="2">40.133 MB</td>
+  <th align="center" colspan="2">40.133 MB</th>
 </tr>
 <tr>
   <td>顺序插入</td>
