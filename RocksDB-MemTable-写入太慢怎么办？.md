@@ -105,7 +105,7 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td align="right">111.30</td>
 </tr>
 <tr>
-  <td>顺序搜索</td>
+  <td>顺序点查</td>
   <td align="right">2.943</td>
   <td align="right">224.70</td>
   <td align="right">51.08%</td>
@@ -116,7 +116,7 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td align="right">439.93</td>
 </tr>
 <tr>
-  <td>随机搜索</td>
+  <td>随机点查</td>
   <td align="right">0.626</td>
   <td align="right">47.82</td>
   <td align="right">33.90%</td>
