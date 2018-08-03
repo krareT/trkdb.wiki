@@ -177,9 +177,9 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 <tr>
   <td>内存占用</td>
   <th align="center" colspan="2">67.526 MB</th>
-  <td align="right">483.45%</td>
+  <td align="right">334.895%</td>
   <th align="center" colspan="2">12.973 MB</th>
-  <td align="right">274.90%</td>
+  <td align="right">53.044%</td>
   <th align="center" colspan="2">24.457 MB</th>
 </tr>
 <tr>
