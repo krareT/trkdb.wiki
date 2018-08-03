@@ -150,7 +150,109 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
 </tr>
 </table>
 
+<table>
+<tr>
+  <th rowspan="3" valign="top">
+     RandKey<br/>作为<br/>测试数据
+  </th>
+  <td align="left" colspan="8">
+    avglen = 5.982 &nbsp;&nbsp;&nbsp; lines = 865,910 &nbsp;&nbsp;&nbsp; size = 6,045,903
+  </td>
+</tr>
+<tr>
+  <th colspan="3">RbTree</th>
+  <th colspan="3">sort</th>
+  <th colspan="2">PatriciaTrie</th>
+</tr>
+<tr>
+  <th>OPS<br/>M/s</th>
+  <th>吞吐率<br/>MB/s</th>
+  <th>倍率<br/>%</th>
+  <th>OPS<br/>M/sec</th>
+  <th>吞吐率<br/>MB/s</th>
+  <th>倍率<br/>%</th>
+  <th>OPS<br/>M/sec</th>
+  <th>吞吐率<br/>MB/s</th>
+</tr>
+<tr>
+  <td>内存占用</td>
+  <th align="center" colspan="2">67.526 MB</th>
+  <td align="right">483.45%</td>
+  <th align="center" colspan="2">12.973 MB</th>
+  <td align="right">274.90%</td>
+  <th align="center" colspan="2">24.457 MB</th>
+</tr>
+<tr>
+  <td>顺序插入</td>
+  <td align="right">2.36</td>
+  <td align="right">14.10</td>
+  <td align="right">42.11%</td>
+  <td align="right">6.89</td>
+  <td align="right">41.24</td>
+  <td align="right">123.17%</td>
+  <td align="right">5.60</td>
+  <td align="right">33.49</td>
+</tr>
+<tr>
+  <td>随机插入</td>
+  <td align="right">1.29</td>
+  <td align="right">7.74</td>
+  <td align="right">31.00%</td>
+  <td align="right">3.49</td>
+  <td align="right">20.89</td>  
+  <td align="right">83.73%</td>  
+  <td align="right">4.17</td>
+  <td align="right">24.95</td>
+</tr>
+<tr>
+  <td>顺序点查</td>
+  <td align="right">5.43</td>
+  <td align="right">32.46</td>
+  <td align="right">21.23%</td>
+  <td align="right">6.42</td>
+  <td align="right">38.38</td>
+  <td align="right">25.09%</td>
+  <td align="right">25.57</td>
+  <td align="right">152.94</td>
+</tr>
+<tr>
+  <td>随机点查</td>
+  <td align="right">1.27</td>
+  <td align="right">7.60</td>
+  <td align="right">10.53%</td>
+  <td align="right">2.14</td>
+  <td align="right">12.79</td>
+  <td align="right">17.72%</td>
+  <td align="right">12.07</td>
+  <td align="right">72.20</td>
+</tr>
+<tr>
+  <td>顺序 LB</td>
+  <td align="right">5.72</td>
+  <td align="right">34.24</td>
+  <td align="right">34.02%</td>
+  <td align="right">6.69</td>
+  <td align="right">40.00</td>
+  <td align="right">39.75%</td>
+  <td align="right">16.82</td>
+  <td align="right">100.64</td>
+</tr>
+<tr>
+  <td>随机 LB</td>
+  <td align="right">1.30</td>
+  <td align="right">7.76</td>
+  <td align="right">14.10%</td>
+  <td align="right">2.153</td>
+  <td align="right">12.88</td>
+  <td align="right">23.39%</td>
+  <td align="right">9.21</td>
+  <td align="right">55.06</td>
+</tr>
+</table>
+
+
 1. 插入性能大约是 rbtree 的 200%
 2. 精确搜索的性能至少要达到 rbtree 的 300%
 3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
 4. 最坏情况下的内存占用不能超过 rbtree
+
