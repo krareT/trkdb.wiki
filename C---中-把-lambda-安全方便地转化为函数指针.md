@@ -100,6 +100,6 @@ c_style_callback_fetcher<Lambda> gen_c_style_callback(Lambda&) {
 ```c++
 table_reader->RangeScan(&k, &get_from_link, gen_c_style_callback(get_from_link));
 ```
-在 Visual C++ 2017 中，看生成的汇编代码，`c_style_callback_fetcher::callback` 只有一个跳转指令 `jmp XXXX`。
+在 Visual C++ 2017 中，看生成的汇编代码，`c_style_callback_fetcher::callback` 只有一个跳转指令 `jmp XXXX`……，我们期待编译器可以将 `jmp` 的目标内联过去。
 
 全文完！
