@@ -45,7 +45,7 @@ auto gen_combinator_cpp11(Lambda&)
 
 要知道，强迫症是不能中途放弃治疗的，还有个多余的 `<const Slice&, const Slice&>` 在那里杵着扎眼呢！
 
-但是，理论上，Lambda 可以是个用户自定义的 struct/class，其中的 `operator()` 是可以重载的，Lambda 只能提供自身的类型信息，无法提供`如何调用`的信息。
+理论上，Lambda 可以是个用户自定义的 struct/class，其中的 `operator()` 是可以重载的，Lambda 只能提供自身的类型信息，无法提供`如何调用`的信息。
 
 `如何调用`，只要意识到这一点，问题的解决就有了方向：`Lambda` 对象的类型，是 `右值` 的类型，我们把 `左值`的类型也用上：
 ```c++
