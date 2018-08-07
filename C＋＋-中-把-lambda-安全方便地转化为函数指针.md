@@ -23,7 +23,7 @@ table_reader->RangeScan(&k, &get_from_link,
     gen_combinator<const Slice&, const Slice&>(get_from_link));
 ```
 细心的人可能已经看到，这里的 variadic template 不是最后一个模板参数，而我们能找到的 variadic template 示例，它都是最后一个模板参数……
-其实，这样的用法，我也是第一次使用，使用时也曾有点疑虑，但是仔细一想，这又不是 C 语言的 printf，C++ 的变参列表是有完整类型信息的。
+其实，这样的用法，我也是第一次使用，使用时也曾有点疑虑，但是仔细一想，这又不是 C 语言的 printf，C++ 的变参列表是有完整类型信息的！
 
 再者，`gen_combinator` 的这个实现，还需要 C++14 的支持，而 C++14 的支持，虽然各大编译器都没问题，但是架不住大家用的都是老版本的编译器呀。
 
