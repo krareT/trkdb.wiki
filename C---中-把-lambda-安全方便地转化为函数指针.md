@@ -4,10 +4,10 @@
 
 以前，我们的修改没有触碰到 callback 这些代码，但是这次不同，我们有好几处修改都跟这些 callback 有关。作为重度强迫症患者，我们不能容忍这种丑陋的代码，我们必须找出一种美化方案……
 
-最开始，只是想让代码不要太难看：![callback-ugly](callback-ugly.png)
+最开始，只是想让代码不要太难看：![callback-ugly](images/callback-ugly.png)
 
 然后，我们意识到可以对 lambda 应用 `decltype` 操作，代码就变成了这样：
-![callback-decltype](callback-decltype.png)
+![images/callback-decltype](callback-decltype.png)
 
 能不能更美观、更优雅呢？手工的 `decltype` 应该可以改进一下：
 ```c++
