@@ -20,9 +20,10 @@ int main() {
     B<int> a;
     B<int>::X().foo(&a);
     return 0;
-}```
-在 Visual C++ 2017 中编译、测试完成之后，开始在 gcc 中编译、测试，然后 `g++ fail` 那行就出现了诡异的编译错误：
+}
 ```
+在 Visual C++ 2017 中编译、测试完成之后，开始在 gcc 中编译、测试，然后 `g++ fail` 那行就出现了诡异的编译错误：
+```c++
 template_friend.cpp:12:21: error: expected nested-name-specifier before ‘X’
   friend typename    X; // g++ fail
                      ^
@@ -40,4 +41,4 @@ template_friend.cpp:15:10: note: declared private here
   int a = 1234;
           ^~~~
 ```
-我们已经在 gcc 官方网站报告了[这个 bug](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86876).
+我们已经在 gcc 官方网站报告了 [这个 bug](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86876).
