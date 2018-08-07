@@ -41,4 +41,6 @@ template_friend.cpp:15:10: note: declared private here
   int a = 1234;
           ^~~~
 ```
+还好，这段代码稍作修改就可以正确地通过编译（参见紧邻的 `g++ ok` 那行代码）。
+
 我们已经在 gcc 官方网站报告了 [这个 bug](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86876).
