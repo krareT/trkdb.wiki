@@ -7,7 +7,7 @@
 最开始，只是想让代码不要太难看：![callback-ugly](images/callback-ugly.png)
 
 然后，我们意识到可以对 lambda 应用 `decltype` 操作，代码就变成了这样：
-![images/callback-decltype](callback-decltype.png)
+![callback-decltype](images/callback-decltype.png)
 
 能不能更美观、更优雅呢？手工的 `decltype` 应该可以改进一下：
 ```c++
