@@ -102,6 +102,10 @@ c_style_callback_fetcher<Lambda> gen_c_style_callback(Lambda&) {
 ```c++
 table_reader->RangeScan(&k, &get_from_link, gen_c_style_callback(get_from_link));
 ```
-在 Visual C++ 2017 中，看生成的汇编代码，`c_style_callback_fetcher::callback` 只有一个跳转指令 `jmp XXXX`……，我们期待编译器可以将 `jmp` 的目标内联过去。
+在 Visual C++ 2017 中，看生成的汇编代码，`c_style_callback_fetcher::callback` 只有一个跳转指令 `jmp XXXX`……
+
+我们期待编译器可以将 `jmp` 的目标内联过去，进一步提高性能。
+
+这里使用的 `operator` 技巧，可以参见：[怎样让C++函数重载时连返回值类型也加入重载决议?](http://nark.cc/p/?p=131)
 
 全文完！
