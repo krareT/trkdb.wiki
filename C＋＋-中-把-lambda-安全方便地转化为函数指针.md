@@ -9,7 +9,7 @@
 然后，我们意识到可以对 lambda 应用 `decltype` 操作，代码就变成了这样：
 ![callback-decltype](images/callback-decltype.png)
 
-能不能更美观、更优雅呢？手工的 `decltype` 应该可以改进一下：
+能不能更美观、更优雅呢？上面这种手工的 `decltype` 可以改进成这样：
 ```c++
 template<class... Args, class Lambda>
 auto gen_combinator(Lambda&) {
