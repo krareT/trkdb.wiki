@@ -65,6 +65,8 @@ c_style_callback_fetcher<Lambda> gen_c_style_callback(Lambda&) {
   return c_style_callback_fetcher<Lambda>();
 }
 ```
+在这段代码中，`左值`的类型就是那个函数指针，函数指针的类型，为 `Args` 的类型推导提供了信息。
+
 然而，这段完全符合 C++11 语法的代码，在 Visual C++ 2017 中爆出诡异的编译错误：
 ```
 error C2544: expected ')' for operator '()'
