@@ -11,7 +11,9 @@
 #### 偏移对齐到 4，寻址空间扩大 4 倍，从 4G 扩大到 16G
 ### 使用 Copy On Write 解决并发问题
 #### 多个并发级别: 
+
 |并发级别|限制条件|
+|-------|--------|
 |NoWriteReadOnly|只读，不可修改|
 |SingleThreadStrict|插入导致 Iterator 失效|
 |SingleThreadShared|插入保持 Iterator 有效|
