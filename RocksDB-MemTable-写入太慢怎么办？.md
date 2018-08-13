@@ -34,7 +34,9 @@ CREATE TABLE Counting(
 
 ## 第一次尝试：使用 rbtree
 
-我们启用自己的 MemTable: rbtree，基于红黑树的的 MemTable，结果有一点改善，从 17分钟降到了 15分钟，仍然比 InnoDB 的 12分钟要慢。
+我们启用自己的 MemTable: rbtree，基于红黑树的的 MemTable，红黑树最坏情况下的理论时间复杂度优于 SkipList，但是不支持并发写。
+
+最终的测试结果有一点改善，从 17分钟降到了 15分钟，仍然比 InnoDB 的 12分钟要慢。
 
 ## 第二次尝试：使用动态 Patricia Trie
 
