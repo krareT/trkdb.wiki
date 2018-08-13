@@ -14,6 +14,22 @@ CREATE TABLE Counting(
 
 虽然锅是 MyRocks 的，但客户只看结果，不管你在其他方面表现有多好，只要有一个地方不好，就会失去客户的认可。
 
+## RocksDB 的 MemTable
+RocksDB 使用 SkipList 作为默认的 MemTable，其最大的优点是可以并发插入。然而，RocksDB 的整个 MemTable 体系有诸多问题：
+
+1. MemTable 不允许插入失败：每个 MemTable 有内存上限（`write_buffer_size`），是否达到内存上限，通过一种很猥琐的方式来判定：
+   * MemTable 需要自己实现一个虚函数，用来报告自己的内存用量
+   * `管理层`根据 MemTable 报告的内存用量，决定是否冻结当前 MemTable 并创建新的 MemTable
+   * 如此，引发了一个很严重的问题：[#4056](https://github.com/facebook/rocksdb/issues/4056)
+   * 这个问题非常致命，直接导致内存用量无法精确控制，严重阻碍优化方案的实现；更致命的是相关的代码错综复杂，几乎无法修改，我们进行了大量的尝试，最终还是只能放弃，退回到次优化的实现
+2. MemTable 限死了 KeyValue 的编码方式：都由带 var int 前缀的方式编码，这又带来了至少两个严重的问题：
+   * 对 var int 的解码需要 CPU 时间，并且 key value 都无法自然对齐（对齐到 4 字节或 8 字节）
+   * 新的 MemTable 无法使用别的存储方式，例如基于 Trie 树的 MemTable 不需要保存 Key，而是在搜索/扫描的过程中重建 Key
+   * 这个问题可以通过重构来解决，我们已经提交了相关的 pull request
+3. 工厂机制形同摆设，新的 MemTable 不能无缝 plugin，这个问题我们也提交了相关的 pull request
+
+架构上的改进，如果没有高效的实现来验证，总是缺乏一些说服力，我们经过不懈的努力，在算法层面获得了 3 倍以上的性能提升，同时 MemTable 的内存用量还大大降低……
+
 ## 第一次尝试：使用 rbtree
 
 我们启用自己的 MemTable: rbtree，基于红黑树的的 MemTable，结果有一点改善，从 17分钟降到了 15分钟，仍然比 InnoDB 的 12分钟要慢。
