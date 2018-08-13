@@ -80,6 +80,7 @@ if __name__ == "__main__":
 
 2. `rocksdb_commit_in_the_middle = off`
 |**fsync** |innodb|rocksdb|
+-----------|------|--------
 |**on**   |381.5 sec|479.8 sec|
 |**off**  |383.7 sec|175.8 sec|
 
