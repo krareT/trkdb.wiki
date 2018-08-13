@@ -75,16 +75,17 @@ if __name__ == "__main__":
 
 |**fsync** |innodb|rocksdb|
 ----------|------|-------
-|on   |381.5 sec|479.8 sec|
-|off  |383.7 sec|175.8 sec|
+|on   |381.5 sec|419.3 sec|
+|off  |383.7 sec|185.8 sec|
 
 2. `rocksdb_commit_in_the_middle = off`
+
 |**fsync** |innodb|rocksdb|
 -----------|------|--------
-|**on**   |381.5 sec|479.8 sec|
-|**off**  |383.7 sec|175.8 sec|
+|**on**   |381.5 sec|431.4 sec|
+|**off**  |383.7 sec|426.6 sec|
 
-## Top functions:
+## Top functions are similar what ever fsync is.
 
 1. rocksdb
 ```
@@ -116,6 +117,5 @@ if __name__ == "__main__":
 ```
 ## Conclusion
 1. The slowness is caused by fsync, when fsync = 0, rocksdb is faster than innodb.
-2. `rocksdb_commit_in_the_middle = off` help performance on `fsync=1`<br/>
-`rocksdb_commit_in_the_middle = off` kill performance on `fsync=0`
+2. `rocksdb_commit_in_the_middle = on` can enhance performance.
 
