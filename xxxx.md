@@ -31,6 +31,7 @@ rocksdb
 default-storage-engine=rocksdb
 skip-innodb
 default-tmp-storage-engine = MyISAM
+rocksdb_default_cf_options = write_buffer_size=20g
 rocksdb_bulk_load_size          = 1000
 rocksdb_commit_in_the_middle    = ON # this conf is set by demand
 rocksdb_flush_log_at_trx_commit = 1  # this conf is set by demand
@@ -69,6 +70,8 @@ if __name__ == "__main__":
 ```
 
 ## Test result
+We wrote `data-gen.py` to generate simulate data: 70,000,000 items with total 2.37 GB.
+
 `innodb` result is copyed in each table for compare with `rocksdb`:
 
 1. `rocksdb_commit_in_the_middle = on` and `rocksdb_bulk_load_size = 1000`
