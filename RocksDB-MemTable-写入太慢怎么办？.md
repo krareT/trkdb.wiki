@@ -15,7 +15,9 @@ CREATE TABLE Counting(
 虽然锅是 MyRocks 的，但客户只看结果，不管你在其他方面表现有多好，只要有一个地方不好，就会失去客户的认可。
 
 ## RocksDB 的 MemTable
-RocksDB 使用 SkipList 作为默认的 MemTable，其最大的优点是可以并发插入。然而，RocksDB 的整个 MemTable 体系有诸多问题：
+架构上，RocksDB MemTable 的设计目标是可插拔的不同实现的，在具体实现上，RocksDB 使用 SkipList 作为默认的 MemTable，其最大的优点是可以并发插入。
+
+然而，RocksDB MemTable 的架构设计实际上有诸多的问题：
 
 1. MemTable 不允许插入失败：每个 MemTable 有内存上限（`write_buffer_size`），是否达到内存上限，通过一种很猥琐的方式来判定：
    * MemTable 需要自己实现一个虚函数，用来报告自己的内存用量
