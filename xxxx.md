@@ -78,8 +78,8 @@ We wrote `data-gen.py` to generate simulate data: 70,000,000 items with total 2.
 
 |**fsync** |innodb|rocksdb|
 ----------|------|-------
-|on   |381.5 sec|419.3 sec|
-|off  |383.7 sec|185.8 sec|
+|**on**   |381.5 sec|419.3 sec|
+|**off**  |383.7 sec|185.8 sec|
 
 2. `rocksdb_commit_in_the_middle = off`
 
