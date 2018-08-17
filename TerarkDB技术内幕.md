@@ -121,7 +121,7 @@ Terark 研发了一种叫做 `PA-Zip (Point Accessible Zip)` 的压缩技术：�
 压缩率更高，没有双缓存的问题，只要把压缩后的数据装进内存，不需要专用缓存，可以按 RowID/RecordID 直接读取单条数据，如果把这种读取单条数据看作是一种解压，那么——
 - 按 RowID 顺序解压时，解压速度（Throughput）一般在 500MB/sec (单线程)，最高达到约 7GB/s，可以用于适合离线分析性场景需求，传统数据库压缩也能做到这一点
 - 按 RowID 随机解压时，解压速度一般在 300MB每秒(单线程)，最高达到约 3GB/s，适合在线服务需求，这一点完胜传统数据库压缩：按随机解压 300MB/s 算，如果每条记录平均长度 1K，相当于 QPS = 30万，如果每条记录平均长度300个字节，相当于QPS = 100万！
-- 预热(warmup)，在某些特殊场景下，数据库可能需要预热。因为去掉了专用缓存，Terark存储引擎，TerarkDB 的预热非常简单却又极其高效，只要把 mmap 的内存预热一下（避免 Page Fault 即可）设置 mmapPopulate，数据库加载成功后就是预热好的，这个预热的 Throughput 就是 SSDssd 连续读的 IOio 性能(较新的 SSDssd 读性能是超过以 5GB/s计的)
+- 预热(warmup)，在某些特殊场景下，数据库可能需要预热。因为去掉了专用缓存，Terark存储引擎，TerarkDB 的预热非常简单却又极其高效，只要把 mmap 的内存预热一下（避免 Page Fault 即可）设置 mmapPopulate，数据库加载成功后就是预热好的，这个预热的 Throughput 就是 SSDssd 连续读的 IO 性能(较新的 SSDssd 读性能是超过以 5GB/s计的)
 - NVDIMM 适用性，一般情况下，PA-Zip 中的大部分数据（90%以上）可以放入 NVDIMM 并直接访问，这样，在获得更高性能的同时，还会进一步降低成本。<table><tr><td>
 <ul>
 <li>NVDIMM 是 Non-Volatile DIMM，即数据持久化的内存，可以当 RAM 用，操作系统对 NVDIMM 的访问会绕过Page Cache。</li>
