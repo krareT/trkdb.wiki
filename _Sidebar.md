@@ -8,7 +8,7 @@ Table of Contents
   - [[Tuning Guide]]
   - [[Try with Docker|Engine test using Dockerfile]]
 - Implementation Details
-  - [[Compaction Optimization|解决 Universal Compaction 空间放大问题]]
+  - [[Compaction Improve|解决 Universal Compaction 空间放大问题]]
   - [[TerarkDB SST building]]
   - [[UintIndex]]
   - [[CompositeUintIndex]]
