@@ -1,3 +1,4 @@
+[[English | rocksdb bugfix by terark english]]
 # 我们修改的 RocksDB bug
 
 对外，TerarkDB 使用 rocksdb 作为 API，去兼容各种基于 rocksdb 的系统和应用。
