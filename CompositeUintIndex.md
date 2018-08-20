@@ -1,3 +1,5 @@
+[[English|CompositeUintIndex English]]
+
 在**特殊的** CO-Index 中，除了 [[UintIndex]]，还有 `CompositeUintIndex`：
 
 ## 仍以 MySQL 为例
