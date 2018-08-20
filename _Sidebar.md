@@ -8,7 +8,7 @@ Table of Contents
   - [[Tuning Guide]]
   - [[Partial Read on value data]]
 - Implementation Details
-  [[Universal Compaction|]]
+  [[解决 Universal Compaction 空间放大问题]]
   [[TerarkDB SST 的创建过程]]
 - Migration
 - [[Benchmark List | Benchmark]]
