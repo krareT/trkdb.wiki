@@ -10,8 +10,10 @@ Table of Contents
 - Implementation Details
   - [[Compaction 优化|解决 Universal Compaction 空间放大问题]]
   - [[TerarkDB SST 的创建过程]]
+  - [[UintIndex]]
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
+  - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
 - Migration
 - [[Benchmark List | Benchmark]]
   - Data: TPCH lineitem
@@ -24,5 +26,4 @@ Table of Contents
   - [[rocksdb bugfix by terark]]
   - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
   - [[mmap & cgroup|Notes-about-mmap-and-cgroup]]
-  - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
 - [[FAQ]]
