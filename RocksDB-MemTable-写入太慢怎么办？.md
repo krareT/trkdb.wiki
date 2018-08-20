@@ -54,7 +54,21 @@ CREATE TABLE Counting(
 3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
 4. 最坏情况下的内存占用不能超过 rbtree
 
-经过一个多月紧张的开发，我们达到了远超预期的结果：
+
+#### 设计思想
+1. 使用 MemPool，用 uint32 偏移代替 64 bit 指针
+   * 偏移对齐到 4，寻址空间扩大 4 倍，从 4G 扩大到 16G
+3. 使用 Copy On Write 解决并发问题
+4. 多个并发级别: 
+
+|并发级别|限制条件|
+|-------|--------|
+|NoWriteReadOnly|只读，不可修改|
+|SingleThreadStrict|插入导致 Iterator 失效|
+|SingleThreadShared|插入保持 Iterator 有效|
+|OneWriteMultiRead|插入保持 Iterator 有效|
+
+根据这些设计思想，经过一个多月紧张的开发，我们达到了远超预期的结果：
 
 表中 **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度。
 
