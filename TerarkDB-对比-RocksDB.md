@@ -30,8 +30,8 @@ MemTable 的这些改进，需要同时修改 RocksDB 自身，相关 Pull Reque
 ## 参数调整及优化
 1. 使用 universal compaction，减小写放大
 1. 扩大 memtable，减小 L0 to L0 compact
-1. 如果写入量很高，可以仅对底层 Level(level 数字更大) 的 SST 使用 Terark，高层 Level 使用 RocksDB 原生 SST<br/>
-   默认所有 Level 都使用 Terark ，主要是为了平衡读写性能，因为高层 Level 一般访问更频繁，使用 Terark SST 内存消耗更小，从而改善总体性能
+1. 如果写入量很高，可以仅对底层 Level(level 数字更大) 的 SST 使用 Terark，高层 Level 使用 RocksDB 原生 SST
+   * 默认所有 Level 都使用 Terark ，主要是为了平衡读写性能，因为高层 Level 一般访问更频繁，使用 Terark SST 内存消耗更小，从而改善总体性能
 
 ## TerarkDB 不需要 Bloom Filter
 Bloom Filter 用来做否定测试，也就是说，如果 Bloom Filter 搜索 Key 失败，则该 Key 一定不存在，如果 Bloom Filter 搜索成功，该 Key 可能存在，也可能不存在。
