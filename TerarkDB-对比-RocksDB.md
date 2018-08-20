@@ -9,6 +9,7 @@
 ## 技术实现
 1. 对 RocksDB 本身做了少量修改
 1. 替换了 RocksDB 的 SST(Static Sorted Table) 实现，即 TerarkZipTable，或者叫 Terark SST
+1. 替换了 RocksDB 的 MemTable 实现，使用 Patricia Trie
 
 ## TerarkZipTable
 `TerarkZipTable` 是将 Terark 特有的压缩技术 CO-Index 和 PA-Zip，适配到 RocksDB 的 SST 接口。从而将技术落地到工程：兼容整个 RocksDB 生态。
@@ -18,6 +19,13 @@
 
 2. PA-Zip 全称 Point Accessible Zip
 是一种全局压缩技术，用来压缩 Value 集合，可以直接在压缩的数据上根据整数 ID 定点提取单条 Value
+
+## Patricia Trie MemTable
+基于 Copy On Write 的 Patricia Trie，典型场景下，算法级裸性能提高 5 倍，内存用量降低 3 倍(相同 MemTable 尺寸可装入 3 倍数据)。集成进 RocksDB后（性能倍被 RocksDB 框架拉低），性能提高约 40%。
+
+Patricia Trie MemTable 可以直接 Dump 文件，从而 MemTable Flush 的性能获得大幅提升。
+
+MemTable 的这些改进，需要同时修改 RocksDB 自身，相关 Pull Request: [PR ####]()。
 
 ## 参数调整及优化
 1. 使用 universal compaction，减小写放大
