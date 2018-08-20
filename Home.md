@@ -74,7 +74,7 @@ The downloaded package contains all dependencies you need as below:
   - If you want to try TerarkDB's full features (e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
 ## 3. Restrictions
-- User comparator is not supported, you should encode your keys byte lexical order
+- User comparator is not supported, you should encode your keys in byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 
 ## 4. Tuning Guide
