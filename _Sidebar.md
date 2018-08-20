@@ -4,9 +4,8 @@ Table of Contents
 - Try TerarkDB
   - [[Quick Start|Try TerarkDB With Minimal Effort]]
   - [[Using Full Features|Try TerarkDB With Full Features]]
-- Developer's Guide
+  - [[TerarkDB 对比 RocksDB]]
   - [[Tuning Guide]]
-  - [[Partial Read on value data]]
 - Implementation Details
   - [[Compaction 优化|解决 Universal Compaction 空间放大问题]]
   - [[TerarkDB SST 的创建过程]]
@@ -14,7 +13,6 @@ Table of Contents
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
   - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
-- Migration
 - [[Benchmark List | Benchmark]]
   - Data: TPCH lineitem
     - [[Overview | Benchmark TPCH Overview]]
