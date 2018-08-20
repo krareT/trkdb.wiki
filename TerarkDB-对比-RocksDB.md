@@ -1,3 +1,4 @@
+[[English|TerarkDB vs RocksDB]]
 ## 简单概括
 1. API 接口兼容 RocksDB
 1. 随机读更快
