@@ -1,4 +1,3 @@
-[[English | rocksdb bugfix by terark english]]
 # 我们修改的 RocksDB bug
 
 对外，TerarkDB 使用 rocksdb 作为 API，去兼容各种基于 rocksdb 的系统和应用。
@@ -33,3 +32,8 @@ rocksdb 发展至今，绝大部分使用场景都是以下组合:
 Code : [MergingIterator::AddIterator](https://github.com/facebook/rocksdb/blob/15f55e5e06feb931fe951a4a57092859d2a6d72e/table/merging_iterator.cc#L67-L71)  
 栈对象取指针存入容器，children添加元素导致所有元素指针失效。  
 两个C++低级错误！
+
+## 在 Compact 过程中推迟 SST 的加载
+在 Compact 过程中，每生成一个 SST 文件，RocksDB 会加载该 SST 并放入 SST Cache，但是，直到整个 Compact 结束，该 SST 才会真正被访问，在 Compact 期间，该 SST 除了浪费内存以外，没有任何用处。
+
+我们把 SST 的加载推迟到整个 Compact 结束时：[PR 3979](https://github.com/facebook/rocksdb/pull/3979)
