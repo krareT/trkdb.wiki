@@ -8,13 +8,12 @@ Table of Contents
   - [[Tuning Guide]]
   - [[Try with Docker|Engine test using Dockerfile]]
 - Implementation Details
-  - [[Improve Compaction|解决 Universal Compaction 空间放大问题]]
-  - [[Improve MemTable|RocksDB MemTable 写入太慢怎么办？]]
+  - [[Compaction|解决 Universal Compaction 空间放大问题]]
+  - [[MemTable|RocksDB MemTable 写入太慢怎么办？]]
   - [[Build SST|TerarkDB SST building]]
   - [[UintIndex]]
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
-  - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
 - [[Benchmark List | Benchmark]]
   - Data: TPCH lineitem
     - [[Overview | Benchmark TPCH Overview]]
@@ -23,7 +22,8 @@ Table of Contents
   - [[Data: Amazon Movies | Benchmark Amazon Movies]]
 - Blog
   - [[TerarkDB技术内幕]]
+  - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
   - [[rocksdb bugfix by terark]]
-  - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
   - [[mmap & cgroup|Notes-about-mmap-and-cgroup]]
+  - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
 - [[FAQ]]
