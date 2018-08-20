@@ -1,3 +1,4 @@
+[[English|Inside TerarkDB]]
 # TerarkDB 技术内幕
 TerarkDB 实现了存储引擎的性能巅峰，这里面，倾注着我们不懈的努力……
 
