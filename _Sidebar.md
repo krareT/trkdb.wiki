@@ -17,4 +17,7 @@ Table of Contents
     - [[On Server A | Benchmark TPCH TerarkDB vs RocksDB A]]
     - [[On Server B | Benchmark TPCH TerarkDB vs RocksDB B]]
   - [[Data: Amazon Movies | Benchmark Amazon Movies]]
+- Blog
+  - [[rocksdb bugfix by terark]]
+  - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
 - [[FAQ]]
