@@ -1,14 +1,15 @@
 Table of Contents
 
 - [[Home|Home]]
-- Try TerarkDB
+- User Guide
   - [[Quick Start|Try TerarkDB With Minimal Effort]]
   - [[Using Full Features|Try TerarkDB With Full Features]]
-  - [[TerarkDB 对比 RocksDB]]
+  - [[TerarkDB vs RocksDB|TerarkDB 对比 RocksDB]]
   - [[Tuning Guide]]
+  - [[Try with Docker|Engine test using Dockerfile]]
 - Implementation Details
-  - [[Compaction 优化|解决 Universal Compaction 空间放大问题]]
-  - [[TerarkDB SST 的创建过程]]
+  - [[Compaction Optimization|解决 Universal Compaction 空间放大问题]]
+  - [[TerarkDB SST building]]
   - [[UintIndex]]
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
