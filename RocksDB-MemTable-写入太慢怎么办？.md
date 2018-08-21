@@ -80,7 +80,7 @@ CREATE TABLE Counting(
   - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
 - sort 列的**插入**指在 `StringVector` 上逐个 Append String，然后进行排序
   - Append 开始前预分配大小刚够容纳所有 String 的内存
-- sort 列的**搜索**指在 `StringVector` 上使用 std::lower_bound 执行搜索
+- sort 列的**搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
 
 <table>
 <tr>
