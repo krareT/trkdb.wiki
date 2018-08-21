@@ -1,5 +1,10 @@
-# Basic Benchmark
-We have made a lot of benchmarks, here are some of them.
+## This benchmark is based on TPCH data
+We've changed TPC-H's dbgen a little to generate the data we need, mostly changed its field length.
+
+In the tables of TPC-H, lineitem has the largest table size, so we use lineitem for testing. Notice: TPC-H dbgen uses | as record separator.
+
+TPC-H lineitem has a comment field, which is raw text format. This field conttribute the most to the compression. The field in dbgen is hard coded as 27 bytes. To make it flexiable and fit our needs, we added a feature that let us change the field length via environemnt variable. And besides that we added a new dbgen.sh to generate compressed db tables directly. [dbgen.sh intro](https://github.com/rockeet/tpch-dbgen)
+
 
 - Test Dataset : TPCH's `lineitem.tbl`
 - CPU : Intel(R) Xeon(R) CPU E5-2682 v4 @ 2.50GHz 40 core
