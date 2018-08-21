@@ -281,6 +281,7 @@ CREATE TABLE Counting(
   <td align="right">55.06</td>
 </tr>
 </table>
+
 - shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指按照 shuf 序填充 `StringVector`：从源中随机取，往目标中顺序填
 
 
