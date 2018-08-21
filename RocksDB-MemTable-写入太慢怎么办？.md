@@ -1,5 +1,5 @@
 ## 背景
-在某互联网公司做 TerarkSQL(TerarkDB + MySQL) 的 POC 时，有一个场景，Terark-SQL 的表现远不如预期，写入速度甚至只有官方原版 MySQL 的 70%。这是我们万万不能接受的一个结果，经过仔细排查，我们发现，SkipList 相关的时间开销（主要是 Comparator 耗时）占了 60% 以上！
+在某互联网公司做 TerarkSQL(TerarkDB + MySQL) 的 POC 时，有一个场景，TerarkSQL 的表现远不如预期，写入速度甚至只有官方原版 MySQL 的 70%。这是我们万万不能接受的一个结果，经过仔细排查，我们发现，SkipList 相关的时间开销（主要是 Comparator 耗时）占了 60% 以上！
 
 在这个场景中，数据条目数量非常大（20 多亿条），但表的结构很简单，类似这样：
 ```sql
