@@ -54,7 +54,6 @@ CREATE TABLE Counting(
 3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
 4. 最坏情况下的内存占用不能超过 rbtree
 
-
 #### 设计思想
 1. 使用 MemPool，用 uint32 偏移代替 64 bit 指针
    * 偏移对齐到 4，寻址空间扩大 4 倍，从 4G 扩大到 16G
@@ -64,25 +63,23 @@ CREATE TABLE Counting(
 |并发级别|限制条件|
 |-------|--------|
 |NoWriteReadOnly|只读，不可修改|
-|SingleThreadStrict|插入导致 Iterator 失效|
-|SingleThreadShared|插入保持 Iterator 有效|
-|OneWriteMultiRead|插入保持 Iterator 有效|
+|SingleThreadStrict|插入**导致** Iterator 失效|
+|SingleThreadShared|插入**保持** Iterator 有效|
+|OneWriteMultiRead|插入**保持** Iterator 有效|
+|*MultiWriteMultiRead*|*插入**保持** Iterator 有效*|
 
-根据这些设计思想，经过一个多月紧张的开发，我们达到了远超预期的结果：
+根据这些设计思想，经过一个多月紧张的开发，我们达到了远超预期的结果（参见以下表格），表格中的缩写解释：
+- **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度
+- **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索
+- **倍率** 指 rbtree 或 sort 的性能是 Patricia Trie 的百分之多少
+- **顺序 LB** 和 **随机 LB** 中的 **LB** 指 `lower_bound`
 
-表中 **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度。
-
-表中 **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索。
-
-表中 **倍率** 指 rbtree 或 sort 的性能是 Patricia Trie 的百分之多少。
-
-作为对比，我们在表中加入出了 sort 列和 shuf 列：
-
-sort 列的插入指对 `StringVector` 进行排序，sort 列的搜索指使用 std::lower_bound 在 `StringVector` 上执行搜索。
-
-shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指按照 shuf 序填充 `StringVector`：从源中随机取，往目标中顺序填。
-
-**顺序 LB** 和 **随机 LB** 中的 **LB** 指 `lower_bound`。
+作为对比，我们在表中加入出了 sort 列，相当于对一个 `StringVector` 的操作
+- `StringVector` 进行了深度优化：
+  - 使用一块连续内存保存所有的 StringData
+  - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
+- sort 列的**插入**指在 `StringVector` 上逐个 Append String，然后进行排序，Append 开始前预分配大小刚够的内存
+- sort 列的**搜索**指在 `StringVector` 上使用 std::lower_bound 执行搜索
 
 <table>
 <tr>
@@ -283,6 +280,7 @@ shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指�
   <td align="right">55.06</td>
 </tr>
 </table>
+- shuf 列的顺序插入指生成 `vector<size_t>`，shuf 列的随机插入指按照 shuf 序填充 `StringVector`：从源中随机取，往目标中顺序填
 
 
 1. 插入性能大约是 rbtree 的 200%
