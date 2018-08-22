@@ -47,7 +47,7 @@ auto gen_combinator_cpp11(Lambda&)
 
 理论上，Lambda 可以是个用户自定义的 struct/class，其中的 `operator()` 是可以重载的，Lambda 只能提供自身的类型信息，无法提供`如何调用`的信息。
 
-`如何调用`，只要意识到这一点，问题的解决就有了方向：`Lambda` 对象的类型，为 `右值` 的类型提供了信息，我们把 `左值`的类型也用上，并且，我们把拗口的 `gen_combinator` 也改成了语义明确的 `gen_c_style_callback`：
+`如何调用`，只要意识到这一点，问题的解决就有了方向：`Lambda` 对象的类型，为 `右值` 的类型提供了信息，我们把 `左值`的类型也用上，并且，我们把拗口的 `gen_combinator` 也改成了语义明确的 `c_style_callback`：
 ```c++
 template<class Lambda>
 struct c_style_callback_fetcher {
@@ -61,7 +61,7 @@ struct c_style_callback_fetcher {
   }
 };
 template<class Lambda>
-c_style_callback_fetcher<Lambda> gen_c_style_callback(Lambda&) {
+c_style_callback_fetcher<Lambda> c_style_callback(Lambda&) {
   return c_style_callback_fetcher<Lambda>();
 }
 ```
@@ -93,14 +93,14 @@ struct c_style_callback_fetcher {
   operator callback_t<R, Args...>() const { return &callback<R, Args...>; }
 };
 template<class Lambda>
-c_style_callback_fetcher<Lambda> gen_c_style_callback(Lambda&) {
+c_style_callback_fetcher<Lambda> c_style_callback(Lambda&) {
   return c_style_callback_fetcher<Lambda>();
 }
 ```
 
 最终，那行代码可以这样写：
 ```c++
-table_reader->RangeScan(&k, &get_from_link, gen_c_style_callback(get_from_link));
+table_reader->RangeScan(&k, &get_from_link, c_style_callback(get_from_link));
 ```
 在 Visual C++ 2017 中，看生成的汇编代码，`c_style_callback_fetcher::callback` 只有一个跳转指令 `jmp XXXX`……
 
