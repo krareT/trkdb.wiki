@@ -8,7 +8,7 @@
 3. 范围搜索 (lower_bound 语义) 至少要与 rbtree 持平
 4. 最坏情况下的内存占用不能超过 rbtree
 
-### 设计思想
+## 设计思想
 1. 使用 MemPool，用 uint32 偏移代替 64 bit 指针
    * 偏移对齐到 4，寻址空间扩大 4 倍，从 4G 扩大到 16G
 3. 使用 Copy On Write 解决并发问题
@@ -23,7 +23,7 @@
 |OneWritePerSubTrie|同 OneWriteMultiRead，但是多个 SubTrie 可以同时写|
 |*MultiWriteMultiRead*|*插入**保持** Iterator 有效*|
 
-### 内存分配
+## 内存分配
 *在自动机的语境中，**结点**与**状态**是等价的，文中有些地方会两者混用，比如：**孩子结点**，**终止状态**。*
 
 - 首先，内存池是必需的：内存分配释放必须要快
@@ -42,7 +42,7 @@
 
 所以，结点的大小不能是固定的，而是**按需分配**！
 
-### Copy On Write & Access Token
+## Copy On Write & Access Token
 写线程插入一条数据，会修改一些结点，在多线程场景下……
 
 **Copy On Write** 不用解释。
@@ -59,26 +59,26 @@
 
 所以，我们采用了 Copy On Write 机制：一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，所有的新结点（和新节点上面的链接关系）完全构造好之后，再修改父结点上的指针。此时，需要结合 Copy On Write 与 Access Token。
 
-### 并发级别
-#### 1. NoWriteReadOnly
+## 并发级别
+### NoWriteReadOnly
 这个场景最简单：
 1. Patricia Trie 完全创建好，不再需要修改，只有读操作
 1. 持久化到文件的 Patricia Trie 从文件加载(mmap)进来，只读，不写
 1. 只有读操作，不需要 Token，并发(读)能力最大
 
-#### 2. SingleThreadStrict
+### SingleThreadStrict
 单线程，不需要任何并发控制，也不需要 Token，修改会导致之前的 Iterator 失效。牺牲了这么多特性，获得的收益有：
 1. 不需要 Copy On Write，可以对结点原地修改
 1. 不需要 Access Token
 1. 分配结点时，如果超出了内存池的容量，可以 realloc 一块更大内存
 
-#### 3. SingleThreadShared
+### SingleThreadShared
 单线程情况下，很多时候，我们需要保证修改操作不会破坏已有的 Iterator，此时：
 1. 需要 Copy On Write
 1. 需要 Reader Token，但不需要 Writer Token
 1. 可以 realloc
 
-#### 4. OneWriteMultiRead
+### OneWriteMultiRead
 一个写线程，多个读线程
 1. 写线程分配内存时不需要加锁，甚至连连 Lock Free 都不需要。
 1. 需要 Reader Token，但不需要 Writer Token
@@ -87,7 +87,7 @@
 
 因为写操作不需要加锁，所以写性能可以达到极致，实测和 SingleThread 几乎相同。
 
-#### 5. OneWritePerSubTrie
+### OneWritePerSubTrie
 多个 SubTrie 共用一个内存池，对没有 SubTrie，可以有一个写线程，多个读线程
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，但不需要 Writer Token
@@ -96,7 +96,7 @@
 
 虽然共用一个内存池，但多个 SubTrie 可以并发写，一开始的设计中没有这个并发级别，在 RocksDB `WriteBatchWithIndex` 的实现过程中，我们发现，如果有这样一个并发级别，对多个 ColumnFamily 的支持会更好。
 
-#### 6. MultiWriteMultiRead
+### MultiWriteMultiRead
 最彻底的并发：
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，也需要 Writer Token
@@ -104,15 +104,15 @@
 
 在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降……
 
-### 效果
+## 效果
 经过一个多月紧张的开发，我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
-- 这里的 `strVec` 是指以 `StringVector` 作为存储，进行排序、查找
-- 并且，`StringVector` 进行了深度优化：
+1. 这里的 `strVec` 是指以 `StringVector` 作为存储，进行排序、查找
+2. `StringVector` 进行了深度优化：
   - 使用一块连续内存保存所有的 StringData
   - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
-- **插入**指在 `StringVector` 上逐个 Append String，然后排序
+3. **插入**指在 `StringVector` 上逐个 Append String，然后排序
   - Append 开始前预分配大小刚够容纳所有 String 的内存
-- **搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
+4. **搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
   - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
 
 这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！
