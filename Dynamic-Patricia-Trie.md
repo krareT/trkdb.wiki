@@ -1,5 +1,5 @@
 # Dynamic Patricia Trie
-很多人可能会想到 Double Array Trie，但是，在这里，必须断了 Double Array Trie 这个念头。
+一提到 Trie，很多人可能会想到 Double Array Trie，但是，在这里，必须断了 Double Array Trie 这个念头。
 
 这个 Dynamic Patricia Trie 是要为 MemTable 服务的，所以性能需求十分苛刻，按照预期：
 
