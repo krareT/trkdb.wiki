@@ -129,7 +129,7 @@
 ![patricia-wikipedia-memory](https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-memory.svg)
 
 ### 性能对比：数据已排序
-![patricia-wikipedia-sorted]((https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-sorted.svg)
+![patricia-wikipedia-sorted](https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-sorted.svg)
 
 ### 性能对比：数据随机打乱
-![patricia-wikipedia-rand]((https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-rand.svg)
+![patricia-wikipedia-rand](https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-rand.svg)
