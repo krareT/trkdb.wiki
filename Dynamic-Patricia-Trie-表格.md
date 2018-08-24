@@ -1,3 +1,16 @@
+- **OPS** 表示每秒**插入**或**搜索**多少个 Key（1 M op/sec 表示每秒 100万 次操作）
+- **吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度
+- **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索
+- **倍率** 指 rbtree 或 sort 的性能是 Patricia Trie 的百分之多少
+- **顺序 LB** 和 **随机 LB** 中的 **LB** 指 `lower_bound`
+
+作为对比，我们加入了 sort 的对比，相当于对一个 `StringVector` 的操作
+- `StringVector` 进行了深度优化：
+  - 使用一块连续内存保存所有的 StringData
+  - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
+- sort 列的**插入**指在 `StringVector` 上逐个 Append String，然后进行排序
+  - Append 开始前预分配大小刚够容纳所有 String 的内存
+- sort 列的**搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
 
 <table>
 <tr>
