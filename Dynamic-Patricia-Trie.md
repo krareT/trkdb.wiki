@@ -108,12 +108,12 @@
 经过一个多月紧张的开发，我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
 1. 这里的 `strVec` 是指以 `StringVector` 作为存储，进行排序、查找
 2. `StringVector` 进行了深度优化：
-  - 使用一块连续内存保存所有的 StringData
-  - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
+   - 使用一块连续内存保存所有的 StringData
+   - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
 3. **插入**指在 `StringVector` 上逐个 Append String，然后排序
-  - Append 开始前预分配大小刚够容纳所有 String 的内存
+   - Append 开始前预分配大小刚够容纳所有 String 的内存
 4. **搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
-  - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
+   - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
 
 这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！
 
