@@ -47,11 +47,13 @@ CREATE TABLE Counting(
 早在多年前，我们就把自动机算法引入了常规的工程实践中，例如 [把自动机用作 Key-Value 存储](http://nark.cc/p/?p=172)，如果使用我们已有的技术，可以实现基于 DFA 的 MemTable，但是预期中的性能肯定不够高，内存占用也会比较大。
 
 ### 实现一个 Dynamic Patricia Trie
-因为这个 Dynamic Patricia Trie 是要为 MemTable 服务的，所以性能需求十分苛刻，按照预期：
+很多人可能会想到 Double Array Trie，但是，在这里，必须断了 Double Array Trie 这个念头。
+
+这个 Dynamic Patricia Trie 是要为 MemTable 服务的，所以性能需求十分苛刻，按照预期：
 
 1. 插入性能至少要达到 rbtree 的 150%
 2. 精确搜索的性能至少要达到 rbtree 的 300%
-3. 范围搜索 (lower_bound) 至少要与 rbtree 持平
+3. 范围搜索 (lower_bound 语义) 至少要与 rbtree 持平
 4. 最坏情况下的内存占用不能超过 rbtree
 
 #### 设计思想
@@ -67,6 +69,42 @@ CREATE TABLE Counting(
 |SingleThreadShared|插入**保持** Iterator 有效|
 |OneWriteMultiRead|插入**保持** Iterator 有效|
 |*MultiWriteMultiRead*|*插入**保持** Iterator 有效*|
+
+#### 内存分配
+*在自动机的语境中，**结点**与**状态**是等价的，文中有些地方会两者混用，比如：**孩子结点**，**终止状态**。*
+
+首先：
+1. 内存池是必须的：内存分配释放必须要快
+1. 使用单个大块内存：内存地址 = 基地址 + 偏移
+
+所以，从 MemPool 中分配出来的内存用一个整数偏移来表示，偏移和尺寸都对齐到 4，这样做有两个好处：
+1. 性能更高，CPU 访问对齐的数据更快
+1. 寻址能力更大，32 位的寻址能力是 4GB，对齐到 4，寻址能力就扩大到 16GB
+
+为了最小化内存用量，光是把 64 位的指针换成 32 位的偏移是远远不够的：
+1. 一个 `Patricia Trie` 结点最多有 `256` 个孩子指针
+1. 最大需要 254 字节的压缩路径（保存字符串）
+1. 如果该结点是终止状态，还需要 `ValueSize` 大小的空间保存该节点对应的 value
+1. 结点的最大尺寸超过 1KB
+1. 绝大多数情况下，一个结点都很小，平均尺寸也就 10 字节左右
+
+所以结点的大小不是固定的，而是按需分配，
+
+#### Copy On Write & Access Token
+在多线程场景下，写线程插入一条数据，会修改一些结点，这个修改会导致结点的尺寸与布局发生变化，此时，如果另外一个线程要读取这个结点，就会发生冲突。为了避免这种冲突，最简单的方案就是加锁，对整个读操作和整个写操作加锁，然而，即便使用读写锁，性能的损失也非常巨大。
+
+所以，我们采用了 Copy On Write 机制，将一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，
+
+#### 1. NoWriteReadOnly
+
+#### 2. SingleThreadStrict
+
+#### 3. SingleThreadShared
+
+#### 4. OneWriteMultiRead
+
+#### 5. MultiWriteMultiRead
+
 
 根据这些设计思想，经过一个多月紧张的开发，我们达到了远超预期的结果（参见以下表格），表格中的缩写解释：
 - **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度
