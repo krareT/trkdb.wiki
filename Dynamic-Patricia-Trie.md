@@ -105,7 +105,8 @@
 在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降……
 
 ## 效果
-经过一个多月紧张的开发，我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
+我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
+
 1. 这里的 `strVec` 是指以 `StringVector` 作为存储，进行排序、查找
 2. `StringVector` 进行了深度优化：
    - 使用一块连续内存保存所有的 StringData
@@ -115,10 +116,19 @@
 4. **搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
    - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
 
-这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！
+这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！下面是性能对比图，测试用的数据是维基百科英文版的标题，数据总量约 600M，3000万条数据，平均每条约 20 字节。
 
-另外，我们还加入了和静态 Patricia `NLT`(Nest Louds Trie) 的对比
+我们还加入了和静态 Patricia `NLT`(Nest Louds Trie) 的对比
 - NLT 的**插入**指从排序好的 `StringVector` 创建 NLT
 
 图中 **OPS** 表示每秒**插入**或**搜索**多少个 Key（1 M op/sec 表示每秒 100万 次操作）
 
+### 内存占用
+对于 Patricia Trie，在大部分情况下，随机插入比顺序插入要占用更多内存，极端情况下，内存占用会多出 20%。即便如此，内存占用仍比 RbTree 低很多：
+![patricia-wikipedia-memory](images/patricia-wikipedia-memory.svg)
+
+### 性能对比：数据已排序
+![patricia-wikipedia-sorted](images/patricia-wikipedia-sorted.svg)
+
+### 性能对比：数据随机打乱
+![patricia-wikipedia-rand](images/patricia-wikipedia-rand.svg)
