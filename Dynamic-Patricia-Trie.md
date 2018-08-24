@@ -126,10 +126,10 @@
 ### 内存占用
 对于 Patricia Trie，在大部分情况下，随机插入比顺序插入要占用更多内存，极端情况下，内存占用会多出 20%。即便如此，内存占用仍比 RbTree 低很多：
 
-![patricia-wikipedia-memory](images/patricia/wikipedia-memory.svg)
+![patricia-wikipedia-memory](https://cdn.rawgit.com/terark/terarkdb.wiki/master/images/patricia/wikipedia-memory.svg)
 
 ### 性能对比：数据已排序
-![patricia-wikipedia-sorted](images/patricia/wikipedia-sorted.svg)
+![patricia-wikipedia-sorted](https://cdn.rawgit.com/terark/terarkdb/wiki/master/images/patricia/wikipedia-sorted.svg)
 
 ### 性能对比：数据随机打乱
 ![patricia-wikipedia-rand](images/patricia/wikipedia-rand.svg)
