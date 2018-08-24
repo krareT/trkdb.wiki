@@ -90,12 +90,12 @@ CREATE TABLE Counting(
 
 所以，结点的大小不能是固定的，而是**按需分配**！
 
-#### Copy On Write & Access Token
+### Copy On Write & Access Token
 写线程插入一条数据，会修改一些结点，在多线程场景下……
 
-Copy On Write 不用解释。
+**Copy On Write** 不用解释。
 
-Access Token 包含 Reader Token 和 WriterToken，它表示，每个 Token 可以通过某种方式持有对一些结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
+**Access Token** 包含 **Reader Token** 和 **Writer Token**，它表示，每个 Token 可以通过某种方式持有对一些结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
 
 严格讲，只有 Access Token 是必须的：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
 1. 每个结点都有 256 个孩子结点的指针，NULL 指针表示该孩子不存在
@@ -107,6 +107,7 @@ Access Token 包含 Reader Token 和 WriterToken，它表示，每个 Token 可�
 
 所以，我们采用了 Copy On Write 机制：一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，所有的新结点（和新节点上面的链接关系）完全构造好之后，再修改父结点上的指针。此时，需要结合 Copy On Write 与 Access Token。
 
+### 并发级别
 #### 1. NoWriteReadOnly
 这个场景最简单：
 1. Patricia Trie 完全创建好，不再需要修改，只有读操作
@@ -151,7 +152,7 @@ Access Token 包含 Reader Token 和 WriterToken，它表示，每个 Token 可�
 
 在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降……
 
-
+### 效果
 
 经过一个多月紧张的开发，我们达到了远超预期的结果（参见以下表格），表格中的缩写解释：
 - **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度
