@@ -59,6 +59,18 @@
 
 所以，我们采用了 Copy On Write 机制：一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，所有的新结点（和新节点上面的链接关系）完全构造好之后，再修改父结点上的指针。此时，需要结合 Copy On Write 与 Access Token。
 
+### 一些实现细节
+1. Patricia Trie 保持一个版本计数器，每次写操作会使版本计数器加 1
+1. Token 持有当前版本计数器
+1. 所有 Token 通过循环双链表连接，新 Token 放入表尾，表头 Token 版本计数器最小
+1. Token 可以 update，update 时把该 Token 移动到 List 尾部
+1. 被 Copy On Write 的 Trie 结点放入 LazyFreeQueue，每个 Queue 元素 = (nodePtr, version)
+```c++
+    // 伪代码，省略加锁、延迟删除等具体细节
+    if (LazyFreeQueue.head.version < TokenList.head.version)
+        MemPool.Delete(LazyFreeQueue.pop().nodePtr); 
+```
+
 ## 并发级别
 ### NoWriteReadOnly
 这个场景最简单：
