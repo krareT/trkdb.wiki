@@ -93,7 +93,7 @@ CREATE TABLE Counting(
 #### Copy On Write & Access Token
 写线程插入一条数据，会修改一些结点，在多线程场景下……
 
-Copy On Write 不用再解释。
+Copy On Write 不用解释。
 
 Access Token 包含 Reader Token 和 WriterToken，它表示，每个 Token 可以通过某种方式持有对一些结点结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
 
