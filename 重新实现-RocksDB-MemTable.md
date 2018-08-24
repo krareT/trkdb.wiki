@@ -68,24 +68,25 @@ CREATE TABLE Counting(
 |SingleThreadStrict|插入**导致** Iterator 失效|
 |SingleThreadShared|插入**保持** Iterator 有效|
 |OneWriteMultiRead|插入**保持** Iterator 有效|
+|OneWritePerSubTrie|同 OneWriteMultiRead，但是多个 SubTrie 可以同时写|
 |*MultiWriteMultiRead*|*插入**保持** Iterator 有效*|
 
 ### 内存分配
 *在自动机的语境中，**结点**与**状态**是等价的，文中有些地方会两者混用，比如：**孩子结点**，**终止状态**。*
 
-- 首先，内存池是必须的：内存分配释放必须要快
-- 其次，使用单个大块内存：内存地址 = 基地址 + 偏移
+- 首先，内存池是必需的：内存分配释放必须要快
+- 其次，内存池仅包含单块内存：内存地址 = 内存池基地址 + 池内偏移
 
-所以，从 MemPool 中分配出来的内存用一个整数偏移来表示，偏移和尺寸都对齐到 4，这样做有两个好处：
-1. 性能更高，CPU 访问对齐的数据更快
-1. 寻址能力更大，32 位的寻址能力是 4GB，对齐到 4，寻址能力就扩大到 16GB
+从内存池中分配出来的内存块用一个整数偏移来表示，偏移和尺寸都对齐到 4，这样做有两个好处：
+1. 性能更高：CPU 访问对齐的数据更快
+1. 寻址能力更大：32 位的寻址能力是 4GB，对齐到 4，寻址能力就扩大到 16GB
 
 为了最小化内存用量，光是把 64 位的指针换成 32 位的偏移是远远不够的：
 1. 一个 `Patricia Trie` 结点最多有 `256` 个孩子指针
 1. 最大需要 254 字节的压缩路径（保存字符串）
 1. 如果该结点是终止状态，还需要 `ValueSize` 大小的空间保存该节点对应的 value
 1. 结点的最大尺寸超过 1KB
-1. 绝大多数情况下，一个结点都很小，平均尺寸也就 10 字节左右
+1. 一般情况下，结点的平均尺寸也就 10 字节左右
 
 所以，结点的大小不是固定的，而是**按需分配**！
 
@@ -94,31 +95,66 @@ CREATE TABLE Counting(
 
 Copy On Write 不用再解释。
 
-Access Token 表示，每个 Token 可以通过某种方式持有对一些结点结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
+Access Token 包含 Reader Token 和 WriterToken，它表示，每个 Token 可以通过某种方式持有对一些结点结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
 
-严格讲，Copy On Write 与 Access Token 并无关联：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
+严格讲，只有 Access Token 是必须的：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
 1. 每个结点都有 256 个孩子结点的指针，NULL 指针表示该孩子不存在
 1. 修改指针是原子操作，从而我们可以原子性地在父节点中修改一个指向孩子结点的指针
    - 这个修改需要使用 CAS 操作，如果 CAS 失败，则重试整个操作（例如整个 `Insert(Key,Value)` 操作）
 
 从而，我们只需要确保，即便孩子指针已被修改为新值，旧的仍然被 Token 引用的孩子继续保持有效，那么，其它并发的操作就是有效的：要么访问新值，要么访问旧值，绝对不会出现未定义行为。在这里，只有 Access Token，没有 Copy On Write。
 
-现在，结点的尺寸和布局不是固定的，这个修改会导致结点的尺寸与布局发生变化，此时，如果另外一个线程要读取这个结点，就会发生冲突。为了避免这种冲突，最简单的方案就是加锁，对整个读操作和整个写操作加锁，然而，即便使用读写锁，性能的损失也非常巨大。
+现在，结点的尺寸和布局不是固定的，修改无法通过原子操作完成，只能对整个读操作和整个写操作加锁，然而，即便使用读写锁，性能的损失也非常巨大。
 
-所以，我们采用了 Copy On Write 机制，将一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，所有的新结点（和新节点上面的链接关系）完全构造好之后，再修改父结点上的指针。此时，需要结合 Copy On Write 与 Access Token。
+所以，我们采用了 Copy On Write 机制：一个写操作（例如整个插入操作）所有的修改，都是在源结点的拷贝上进行修改，所有的新结点（和新节点上面的链接关系）完全构造好之后，再修改父结点上的指针。此时，需要结合 Copy On Write 与 Access Token。
 
 #### 1. NoWriteReadOnly
+这个场景最简单：
+1. Patricia Trie 完全创建好，不再需要修改，只有读操作
+1. 持久化到文件的 Patricia Trie 从文件加载(mmap)进来，只读，不写
+1. 只有读操作，不需要 Token，并发(读)能力最大
 
 #### 2. SingleThreadStrict
+单线程，不需要任何并发控制，也不需要 Token，修改会导致之前的 Iterator 失效。牺牲了这么多特性，获得的收益有：
+1. 不需要 Copy On Write，可以对结点原地修改
+1. 不需要 Access Token
+1. 分配结点时，如果超出了内存池的容量，可以 realloc 一块更大内存
 
 #### 3. SingleThreadShared
+单线程情况下，很多时候，我们需要保证修改操作不会破坏已有的 Iterator，此时：
+1. 需要 Copy On Write
+1. 需要 Reader Token，但不需要 Writer Token
+1. 可以 realloc
 
 #### 4. OneWriteMultiRead
+一个写线程，多个读线程
+1. 写线程分配内存时不需要加锁，甚至连连 Lock Free 都不需要。
+1. 需要 Reader Token，但不需要 Writer Token
+1. 不能 realloc，从而内存池的容量必须一开始就固定下来
+   * 因为整个内存池中只有一大块内存，realloc 会导致整块内存被搬移到其它位置并释放原内存块，而其他线程可能正在读取原内存块。
 
-#### 5. MultiWriteMultiRead
+因为写操作不需要加锁，所以写性能可以达到极致，实测和 SingleThread 几乎相同。
+
+#### 5. OneWritePerSubTrie
+多个 SubTrie 共用一个内存池，对没有 SubTrie，可以有一个写线程，多个读线程
+1. 使用 Lock Free 内存池，减小内存分配释放的开销
+1. 需要 Reader Token，但不需要 Writer Token
+   * 每个 SubTrie 拥有自己的 Reader Token List，从而减小 List 锁冲突
+1. 不能 realloc，这一点和 OneWriteMultiRead 相同
+
+虽然共用一个内存池，但多个 SubTrie 可以并发写，一开始的设计中没有这个并发级别，在 RocksDB `WriteBatchWithIndex` 的实现过程中，我们发现，如果有这样一个并发级别，对多个 ColumnFamily 的支持会更好。
+
+#### 6. MultiWriteMultiRead
+最彻底的并发：
+1. 使用 Lock Free 内存池，减小内存分配释放的开销
+1. 需要 Reader Token，也需要 Writer Token
+1. 不能 realloc
+
+在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降……
 
 
-根据这些设计思想，经过一个多月紧张的开发，我们达到了远超预期的结果（参见以下表格），表格中的缩写解释：
+
+经过一个多月紧张的开发，我们达到了远超预期的结果（参见以下表格），表格中的缩写解释：
 - **OPS** 表示每秒**插入**或**搜索**多少个 Key，**吞吐率**表示每秒**插入**或**搜索**的 Key 的总长度
 - **顺序插入** 或 **顺序搜索** 表示按照 Key 的 Bytewise 顺序从小到大执行插入或搜索
 - **倍率** 指 rbtree 或 sort 的性能是 Patricia Trie 的百分之多少
