@@ -9,7 +9,7 @@ Table of Contents
   - [[Try with Docker|Engine test using Dockerfile]]
 - Implementation Details
   - [[Compaction|解决 Universal Compaction 空间放大问题]]
-  - [[MemTable|RocksDB MemTable 写入太慢怎么办？]]
+  - [[MemTable|重新实现 RocksDB MemTable]]
   - [[Build SST|TerarkDB SST building]]
   - [[UintIndex]]
   - [[CompositeUintIndex]]
