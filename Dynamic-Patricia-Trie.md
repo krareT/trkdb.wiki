@@ -125,8 +125,9 @@
    - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
 3. **插入**指在 `StringVector` 上逐个 Append String，然后排序
    - Append 开始前预分配大小刚够容纳所有 String 的内存
-4. **搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
+4. **范围搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
    - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
+5. **点查**指在 `StringVector` 上使用 std::binary_search 语义执行搜索
 
 这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！下面是性能对比图，测试用的数据是维基百科英文版的标题:
 
