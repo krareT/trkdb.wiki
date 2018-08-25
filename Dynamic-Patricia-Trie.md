@@ -151,3 +151,5 @@
 
 ### 性能对比：数据随机打乱
 ![patricia-wikipedia-rand](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-rand.svg)
+
+这个性能意味着：把这个 Patricia Trie 用在 RocksDB 的 MemTable 上，性能会比 RocksDB 自身的 `vector MemTable` 更高！要知道，`vector MemTable` 为了性能而阉割了功能的，读写不能进行！
