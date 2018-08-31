@@ -119,6 +119,26 @@
 ## 效果
 我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
 这个性能是非常惊人的，Patricia 内存占用更小，并且是 **有序的**，**动态的**，**并发的**，性能还要比静态的 `sort` 更高！
+<!--
+<table>
+<tr><th align="right">RbTree</th>
+    <td>
+       使用 <br/><code>std::set&lt;string&gt;</code>，
+       无特殊优化
+    </td>
+</tr>
+<tr><th align="right">strVec<br/>sort</th>
+    <td>
+    1. 使用一块连续内存保存所有的 StringData<br/>
+    2. 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
+    </td>
+</tr>
+<tr><th align="right">NLT</th>
+</tr>
+<tr><th align="right">Patricia</th>
+</tr>
+</table>
+-->
 1. 这里的 `strVec` 是指以 `StringVector` 作为存储，进行排序、查找
 2. `StringVector` 进行了深度优化：
    - 使用一块连续内存保存所有的 StringData
@@ -127,7 +147,7 @@
    - Append 开始前预分配大小刚够容纳所有 String 的内存
    - `NLT` 的**插入**，指 build 整个 NLT
    - `RbTree` 和 `Patricia` 的**插入**就是通常意义的插入
-4. **LB**指 lower_bound 语义的搜索，使用 Iterator 定位 **LB** 以后可以前进后退
+4. **LB** 指 lower_bound 语义的搜索，使用 Iterator 定位 **LB** 以后可以前进后退
    - strVec.lower_bound 经过了深度优化，比 std::lower_bound 更快
    - `NLT`, `RbTree`, `Patricia` 的 **LB** 采用各自的优化实现
 5. **点查**指在 `StringVector` 上使用 std::binary_search 语义执行搜索
