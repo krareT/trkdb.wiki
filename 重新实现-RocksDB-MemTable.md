@@ -46,4 +46,4 @@ CREATE TABLE Counting(
 
 早在多年前，我们就把自动机算法引入了常规的工程实践中，例如 [把自动机用作 Key-Value 存储](http://nark.cc/p/?p=172)，如果使用我们已有的技术，可以实现基于 DFA 的 MemTable，但是预期中的性能肯定不够高，内存占用也会比较大。
 
-## 所以我们从头出现了一个 [[Dynamic Patricia Trie]]
+## 所以我们从头实现了一个 [[Dynamic Patricia Trie]]
