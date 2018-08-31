@@ -147,16 +147,18 @@
    - Append 开始前预分配大小刚够容纳所有 String 的内存
    - `NLT` 的**插入**，指 build 整个 NLT
    - `RbTree` 和 `Patricia` 的**插入**就是通常意义的插入
-4. **LB** 指 lower_bound 语义的搜索，使用 Iterator 定位 **LB** 以后可以前进后退
+4. **点查**指使用 std::binary_search 语义的搜索
+5. **LB** 指 lower_bound 语义的搜索，使用 Iterator 定位 **LB** 以后可以前进后退
    - strVec.lower_bound 经过了深度优化，比 std::lower_bound 更快
    - `NLT`, `RbTree`, `Patricia` 的 **LB** 采用各自的优化实现
-5. **点查**指在 `StringVector` 上使用 std::binary_search 语义执行搜索
-   - `strVec` 和 `RbTree` 的点查基于 **LB** 实现，所以比它们自己的 **LB** 要慢一点
-   - `Patricia` 和 `NLT` 的点查相当于在 DFA 上执行匹配，原则上比它们自己的 **LB** 要快
-   - `Patricia` 和 `NLT` 的 **LB** 通过一个重量级的 **Iterator** 对象来实现
-     - Iterator 需要一个内部栈，**LB** 过程中还需要重建 Key……
-     - 所以，尽管 `Patricia` 的 **LB** 经过了极高度的优化，性能仍然比**点查**慢
-     - 另外，`NLT` 搜索时需要重建压缩路径，**LB** 的时候，直接使用 Iterator 的内部 buffer，**点查**时，无内部 buffer，所以，NLT 的点查在很多时候反而比它的 **LB** 要慢一点点……
+
+### 点查 & LB(lower_bound)
+- `strVec` 和 `RbTree` 的点查基于 **LB** 实现，所以比它们自己的 **LB** 要慢一点
+- `Patricia` 和 `NLT` 的点查相当于在 DFA 上执行匹配，原则上比它们自己的 **LB** 要快
+- `Patricia` 和 `NLT` 的 **LB** 通过一个重量级的 **Iterator** 对象来实现
+  - Iterator 需要一个内部栈，**LB** 过程中还需要重建 Key……
+  - 所以，尽管 `Patricia` 的 **LB** 经过了极高度的优化，性能仍然比**点查**慢
+  - 另外，`NLT` 搜索时需要重建压缩路径，**LB** 的时候，直接使用 Iterator 的内部 buffer，**点查**时，无内部 buffer，所以，NLT 的点查在很多时候反而比它的 **LB** 要慢一点点……
 
 下面是性能对比图，测试用的数据是维基百科英文版的标题:
 
