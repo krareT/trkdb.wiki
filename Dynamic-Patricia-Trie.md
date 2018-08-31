@@ -72,25 +72,25 @@
 ```
 
 ## 并发级别
-### NoWriteReadOnly
+### 0: NoWriteReadOnly
 这个场景最简单：
 1. Patricia Trie 完全创建好，不再需要修改，只有读操作
 1. 持久化到文件的 Patricia Trie 从文件加载(mmap)进来，只读，不写
 1. 只有读操作，不需要 Token，并发(读)能力最大
 
-### SingleThreadStrict
+### 1: SingleThreadStrict
 单线程，不需要任何并发控制，也不需要 Token，修改会导致之前的 Iterator 失效。牺牲了这么多特性，获得的收益有：
 1. 不需要 Copy On Write，可以对结点原地修改
 1. 不需要 Access Token
 1. 分配结点时，如果超出了内存池的容量，可以 realloc 一块更大内存
 
-### SingleThreadShared
+### 2: SingleThreadShared
 单线程情况下，很多时候，我们需要保证修改操作不会破坏已有的 Iterator，此时：
 1. 需要 Copy On Write
 1. 需要 Reader Token，但不需要 Writer Token
 1. 可以 realloc
 
-### OneWriteMultiRead
+### 3: OneWriteMultiRead
 一个写线程，多个读线程
 1. 写线程分配内存时不需要加锁，甚至连连 Lock Free 都不需要。
 1. 需要 Reader Token，但不需要 Writer Token
@@ -99,7 +99,7 @@
 
 因为写操作不需要加锁，所以写性能可以达到极致，实测和 SingleThread 几乎相同。
 
-### OneWritePerSubTrie
+### 4: OneWritePerSubTrie
 多个 SubTrie 共用一个内存池，对没有 SubTrie，可以有一个写线程，多个读线程
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，但不需要 Writer Token
@@ -108,7 +108,7 @@
 
 虽然共用一个内存池，但多个 SubTrie 可以并发写，一开始的设计中没有这个并发级别，在 RocksDB `WriteBatchWithIndex` 的实现过程中，我们发现，如果有这样一个并发级别，对多个 ColumnFamily 的支持会更好。
 
-### MultiWriteMultiRead
+### 5: MultiWriteMultiRead
 最彻底的并发：
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，也需要 Writer Token
@@ -125,16 +125,24 @@
    - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
 3. **插入**指在 `StringVector` 上逐个 Append String，然后排序
    - Append 开始前预分配大小刚够容纳所有 String 的内存
-4. **范围搜索**指在 `StringVector` 上使用 std::lower_bound 语义执行搜索
-   - 这个 lower_bound 也经过了深度优化，比 std::lower_bound 更快
+   - `NLT` 的**插入**，指 build 整个 NLT
+   - `RbTree` 和 `Patricia` 的**插入**就是通常意义的插入
+4. **LB**指 lower_bound 语义的搜索，使用 Iterator 定位 **LB** 以后可以前进后退
+   - strVec.lower_bound 经过了深度优化，比 std::lower_bound 更快
+   - `NLT`, `RbTree`, `Patricia` 的 **LB** 采用各自的优化实现
 5. **点查**指在 `StringVector` 上使用 std::binary_search 语义执行搜索
+   - `strVec` 和 `RbTree` 的点查基于 **LB** 实现，所以比它们自己的 **LB** 要慢一点
+   - `Patricia` 和 `NLT` 的点查相当于在 DFA 上执行匹配，原则上比它们自己的 **LB** 要快
+   - `Patricia` 和 `NLT` 的 **LB** 通过一个重量级的 **Iterator** 对象来实现
+     - 需要一个内部栈，**LB** 过程中需要重建 Key……
+     - 另外，`NLT` 搜索时需要重建压缩路径，**LB** 的时候，直接使用 Iterator 的内部 buffer，**点查**时，无内部 buffer，所以 NLT 的点查在很多时候反而比它的 **LB** 更慢……
 
 下面是性能对比图，测试用的数据是维基百科英文版的标题:
 
 平均长度|20.624	
 ------:|-------:
 数据总条数|29,381,585	
-数据总尺寸|635,342,915	
+数据总尺寸|635,342,915
 
 我们还加入了和静态 Patricia `NLT`(Nest Louds Trie) 的对比
 - NLT 的**插入**指从排序好的 `StringVector` 创建 NLT
