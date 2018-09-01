@@ -21,6 +21,7 @@ Table of Contents
   - [[Data: Amazon Movies | Benchmark Amazon Movies]]
 - Blog
   - [[TerarkDB 技术内幕 | TerarkDB技术内幕]]
+  - [[Dynamic Patricia Trie]]
   - [[TerarkDB & PCIe SSD|操作系统对高性能 SSD 支持不力，TerarkDB 怎么办]]
   - [[rocksdb bugfix by terark]]
   - [[mmap & cgroup|Notes-about-mmap-and-cgroup]]
