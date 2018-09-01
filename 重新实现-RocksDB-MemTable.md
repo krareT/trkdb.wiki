@@ -62,3 +62,4 @@ RocksDB(来源于LevelDB)的一个很好的 Feature 是：Comparator 不光定�
 
 当然，如果 Comparator 名字是个未知的名字，PatriciaMemTable 就不可用了，此时就 fallback 到默认的 MemTable(SkipList)。
 
+这个 Comparator 问题同样存在于 Terark SST 中。
