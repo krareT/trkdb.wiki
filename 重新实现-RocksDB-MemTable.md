@@ -1,3 +1,5 @@
+TerarkDB 最初的，也是最最重要的模块，是 [[Terark SST | TerarkDB SST 的创建过程]]，但是，MemTable 是数据进入 DB 的第一个入口……
+
 ## 背景
 在某互联网公司做 TerarkSQL(TerarkDB + MySQL) 的 POC 时，有一个场景，TerarkSQL 的表现远不如预期，写入速度甚至只有官方原版 MySQL 的 70%。这是我们万万不能接受的一个结果，经过仔细排查，我们发现，SkipList 相关的时间开销（主要是 Comparator 耗时）占了 60% 以上！
 
