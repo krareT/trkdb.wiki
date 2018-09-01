@@ -47,5 +47,18 @@ CREATE TABLE Counting(
 早在多年前，我们就把自动机算法引入了常规的工程实践中，例如 [把自动机用作 Key-Value 存储](http://nark.cc/p/?p=172)，如果使用我们已有的技术，可以实现基于 DFA 的 MemTable，但是预期中的性能肯定不够高，内存占用也会比较大。
 
 ## 所以我们从头实现了一个 [[Dynamic Patricia Trie]]
-基于这个 Patrcia，我们实现了 PatriciaMemTable。
+基于这个 Patrcia，我们实现了 PatriciaMemTable，设计上，我们的 Patricia 位于 Terark DFA 体系，和 RocksDB 完全独立，也就是说，PatriciaMemTable 把 [[Dynamic Patricia Trie]] 作为一个基本构造块，PatriciaMemTable 是 [[Dynamic Patricia Trie]] 到 RocksDB MemTable 的适配层。
+
+## Comparator 问题
+PatriciaMemTable 的使用也有限制：RocksDB 允许用户自定义 Key Comparator，而 PatriciaMemTable 实现的“**序**”只有“**按字节的字典序**”。只能用于 Bytewise Comparator，也就是 RocksDB 自身默认的 Comparator。
+
+RocksDB(来源于LevelDB)的一个很好的 Feature 是：Comparator 不光定义了 Compare 函数的实现，还为它定义了一个**名字**，名字最大的意义是：名字**约定了 Compare 的行为**。如果仅有一个 Compare 函数指针，我们就无法知道这个函数的实现对应的是什么行为。
+
+还好，RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名字是 `leveldb.BytewiseComparator`，只要我们看到这个名字，我们就知道 PatriciaMemTable 在这种情况下是可用的。
+
+还存在其它一些情况，虽然 Comparator 的名字不是 `leveldb.BytewiseComparator`，但它的行为是 `leveldb.BytewiseComparator`，我们知道，MyRocks 的默认 Comparator 就是这样的。
+
+更复杂的情况：MyRocks 为了优化 BlockBasedTable 上的逆向扫描，让用户可以选择 **反向字节字典序**，此时，对于 Comparator 来说，只需要简单地对返回值取负值即可（当然，Comparator 的名字也要换）。从而，我们要支持 MyRocks，就必须支持**反向字节字典序**。
+
+当然，如果 Comparator 名字是个未知的名字，PatriciaMemTable 就不可用了，此时就 fallback 到默认的 MemTable(SkipList)。
 
