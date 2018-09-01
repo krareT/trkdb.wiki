@@ -6,7 +6,7 @@ Now you have compiled `terark rocksdb` and downloaded `terark-zip-rocksdb`, if n
 ## 1. Introduction
 Now you can start trying `TerarkDB` by just setting a few environment variables, this is the simplest way is to use `TerarkDB`.
 
-Since `Terark RocksDB` is binary compatible with `Official RocksDB`, you don't even need to recompile existing rocksdb applications. -- **Note:** `Official RocksDB` is not binary compatible among different revisions, now we are binary compatible to [rocksdb 5.3.fb](https://github.com/facebook/rocksdb/tree/5.3.fb)
+Since `Terark RocksDB` is binary compatible with `Official RocksDB`, you don't even need to recompile existing rocksdb applications. -- **Note:** `Official RocksDB` is not binary compatible among different revisions, now we are binary compatible to [rocksdb 5.9.2](https://github.com/facebook/rocksdb/releases/tag/v5.9.2)
 
 ## 2. Who Need This
 - If you want to experience TerarkDB in the quick way
