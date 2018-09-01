@@ -9,7 +9,7 @@ Now you have compiled terark rocksdb and downloaded terark-zip-rocksdb, if not, 
 - People who need more granular control on `SSTable` (Requires code changes in your application).
 - People who want to know more details about `TerarkZipTable` (Our implementation of `SSTable`).
 
-**NOTE:** If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Try TerarkDB With Minimal Effort]]
+**NOTE:** If you just want to experience `TerarkDB` without code changes of your application, please refer to [[Quick Start | Try TerarkDB With Minimal Effort]]
 
 ## 3. RocksDB utility tools for TerarkDB
 
