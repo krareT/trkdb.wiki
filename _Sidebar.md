@@ -8,9 +8,9 @@ Table of Contents
   - [[Tuning Guide]]
   - [[Try with Docker|Engine test using Dockerfile]]
 - Implementation Details
-  - [[Compaction|解决 Universal Compaction 空间放大问题]]
   - [[MemTable|重新实现 RocksDB MemTable]]
   - [[Build SST|TerarkDB SST building]]
+  - [[Compaction|解决 Universal Compaction 空间放大问题]]
   - [[UintIndex]]
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
