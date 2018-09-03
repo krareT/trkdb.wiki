@@ -23,6 +23,10 @@ RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名�
 我们(Terark)的 MemTable 和 SST 的自然顺序都是“**正向字节字典序**”，并且都没有反向扫描 (Iterator.Prev) 性能低下的问题，但是，
 如果要 100% 兼容 MyRocks，我们就必须支持“**反向字节字典序**”，虽然和“**正向字节字典序**”的道理是类似的，但是“**反向字节字典序**”的实现很繁琐，代码的实现更是难以优雅。
 
+实际上，就算是要把顺序反过来，使用“**正向字节字典序**”也是很容易做到的：
+- 对于定长字段（各种整数、浮点数……），编码时只需要额外再对每个字节取反(`enc=255-byteVal`)即可
+- 对于变长字段（主要是变长 String），`ORDER BY ... DESC` 只是一种非常罕见的需求，根本无需优化
+
 ## Internal Comparator
 RocksDB 是基于 MVCC 的，它在用户提供的 Key 上，追加了一个 (SeqNum, OpType)，SeqNum 总是增加的，OpType 则表有{PUT,DELETE,MERGE,...}。
 
