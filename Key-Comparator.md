@@ -1,7 +1,7 @@
 ## 背景
 我们知道，不管是标准库的 `std::map`, `std::sort`，还是 C lib 的 `qsort`, `bsearch` ...，都有一个必不可少的 Comparator，这个 Comparator 定义了 Key 的顺序。一般情况下，默认的 Comparator 是“**按字节的字典序**”，比如 `std::string` 的默认比较操作，还有 C lib 的 `memcmp`。
 
-RocksDB(来源于LevelDB) 的 Comparator，和其它的 Comparator 并没有什么本质的不同，只不过它给 Comparator 额外定义了一个 `Name`，是这个 `Name`，它最大的价值是：**约定了 Compare 的行为**。如果仅有一个 Compare 函数指针，我们就无法知道这个函数的实现对应的是什么行为。`Name`的另一个价值是可以**持久化**。
+RocksDB(来源于LevelDB) 的 Comparator，和其它的 Comparator 并没有什么本质的不同，只不过它给 Comparator 额外定义了一个 `Name`，是这个 `Name`，它最大的价值是：**约定了 Comparator 的行为**。如果仅有一个 Comparator 函数指针，我们就无法知道这个函数的实现对应的是什么行为。`Name`的另一个价值是可以**持久化**。
 
 RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名字是 `leveldb.BytewiseComparator`，只要我们看到这个名字，我们就知道，不管它是怎么实现的，它的行为一定是“**按字节的字典序**”。
 
