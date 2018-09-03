@@ -14,6 +14,7 @@ Table of Contents
   - [[UintIndex]]
   - [[CompositeUintIndex]]
   - [[MinimumTrieIndex]]
+  - [[Key Comparator]]
 - [[Benchmark]]
   - [[Data: TPCH lineitem | Benchmark TPCH Overview]]
     - [[On Server A | Benchmark TPCH TerarkDB vs RocksDB A]]
