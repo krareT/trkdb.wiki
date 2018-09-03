@@ -10,7 +10,7 @@ RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名�
 
 表面上看，这限制了**灵活性**，但实际上，依赖于 Comparator 的这种灵活性，在绝大多数时候都是不必要的，因为我们总是可以使用其它手段来实现这种灵活性，比如通过对 Key 进行编码，让编码后的顺序是字节序，且这个顺序等价于编码前按 Comparator 的顺序：
 
-- MongoDB 有个编码器，实现这种编码，从而在 MongoRocks 中，只需要 RocksDB 默认的 `leveldb.BytewiseComparator`
+- MongoDB 有个编码器，实现了这种编码，从而在 MongoRocks 中，只需要 RocksDB 默认的 `leveldb.BytewiseComparator`
 - MyRocks 中(MySQL + RocksDB)，也实现了[这样的编码器](https://github.com/facebook/mysql-5.6/wiki/MyRocks-record-format)，把各种 Index Key，编码成“**按字节的字典序**”
   - 对于忽略大小写的 Collation/Comparator，把 Key 统一编码(归一化)到全大写，并且，把解码每条 Key (恢复到原始 Key) 需要的信息，保存到 Value (KeyValue 的 Value) 中。
   - 虽然 MyRocks (默认)的 Comparator 是“**按字节的字典序**”，但是，却使用了另一个 `Name`，而不是 `leveldb.BytewiseComparator`
