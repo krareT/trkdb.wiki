@@ -15,7 +15,9 @@ RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名�
   - 对于忽略大小写的 Collation/Comparator，把 Key 统一编码(归一化)到全大写，并且，把解码每条 Key (恢复到原始 Key) 需要的信息，保存到 Value (KeyValue 的 Value) 中。
   - 虽然 MyRocks (默认)的 Comparator 是“**按字节的字典序**”，但是，却使用了另一个 `Name`，而不是 `leveldb.BytewiseComparator`
 
-最最令人烦恼的是，MyRocks 为了优化反向扫描的性能(比如 `SELECT ... ORDER BY ... DESC`)，提供一个 “**反向字节字典序**” 的 Comparator，其原因是：RocksDB 默认的 BlockBasedTable 的反向扫描 (Iterator.Prev) 性能太差，通过使用 “**反向字节字典序**” 的 Comparator，就把反向扫描变成了正向扫描(Iterator.Next)……
+最最令人烦恼的是，MyRocks 为了优化反向扫描的性能(比如 `SELECT ... ORDER BY ... DESC`)，提供一个 “**反向字节字典序**” 的 Comparator，其原因有点可笑却又无可奈何：
+- RocksDB 默认的 BlockBasedTable 的反向扫描 (Iterator.Prev) 性能太差
+- 通过使用 “**反向字节字典序**” 的 Comparator，就把反向扫描变成了正向扫描(Iterator.Next)……
 
 我们(Terark)的 MemTable 和 SST 的自然顺序都是“**正向字节字典序**”，并且都没有反向扫描 (Iterator.Prev) 性能低下的问题，但是，
 如果要 100% 兼容 MyRocks，我们就必须支持“**反向字节字典序**”，虽然和“**正向字节字典序**”的道理是类似的，但是代码的实现很繁琐，并且一不小心就会出点微妙的 bug。
