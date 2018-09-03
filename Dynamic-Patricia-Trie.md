@@ -145,7 +145,7 @@
    - 另外一块连续内存是索引，指向 StringData 中的偏移和相应 String 的长度
 3. **插入**指在 `StringVector` 上逐个 Append String，然后排序
    - Append 开始前预分配大小刚够容纳所有 String 的内存
-   - Patricia 的**插入**，并发级别是 `OneWriteMultiRead`
+   - Patricia 的**插入**，使用的并发级别是 `OneWriteMultiRead`
    - `NLT` 的**插入**，指 build 整个 NLT
    - `RbTree` 和 `Patricia` 的**插入**就是通常意义的插入
 4. **点查**指使用 std::binary_search 语义的搜索
