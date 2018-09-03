@@ -163,7 +163,7 @@
   - 重建压缩路径是一个昂贵的操作，占用了大部分 CPU 时间
   - 所以，`NLT` 的点查，并没有比 LB 快多少（两者几乎一样）
 
-按照最开始的预期，不管是 `Patricia` 还是 `NLT`，他们的点查要比 LB 快得多，但实测结果是各自的点查和 LB 性能相差无几！使用 Profiling 工具，我们最终发现，性能瓶颈卡在了[内存墙](https://en.wikipedia.org/wiki/Random-access_memory#Memory_wall)上，在 Patricia 的点查里面，对 DFA 状态的访存（随机访问），占了 90% 的时间，所以，可以看到，顺序和随机搜索，性能差了那么多，其实就是随机访存的缘故！
+按照最开始的预期，不管是 `Patricia` 还是 `NLT`，他们的点查要比 LB 快得多，但实测结果是各自的点查和 LB 性能相差无几！使用 Profiling 工具，我们最终发现，性能瓶颈是[内存墙](https://en.wikipedia.org/wiki/Random-access_memory#Memory_wall)，在 Patricia 的点查里面，对 DFA 状态的访存（随机访问），占了 90% 的时间，所以，可以看到，顺序和随机搜索，性能差了那么多，其实就是随机访存的缘故！
 
 下面是性能对比图，测试用的数据是维基百科英文版的标题:
 
