@@ -28,8 +28,8 @@ RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名�
 - 对于变长字段（主要是变长 String），`ORDER BY ... DESC` 是一种很奇怪的需求，无需优化
 
 ## Internal Comparator
-RocksDB 是基于 MVCC 的，它在用户提供的 Key 上，追加了一个 (SeqNum, OpType)，SeqNum 总是增加的，OpType 则表有{PUT,DELETE,MERGE,...}。
+RocksDB 是基于 MVCC 的，它在用户提供的 Key 上，追加了一个 (SeqNum, OpType)，SeqNum 总是增加的，OpType 是枚举 {PUT,DELETE,MERGE,...}。
 
-从而，它的 Comparator，还分为 User Comparator 和 Internal Comparator，Internal Comparator，只是在 User Comparator 的基础上，增加了对 SeqNum 和 OpType 的比较，User Comparator 就是用户提供的 Comparator。
+从而，它的 Comparator，还分为 User Comparator 和 Internal Comparator，User Comparator 就是用户提供的 Comparator，Internal Comparator 只是在 User Comparator 的基础上，增加了对 SeqNum 和 OpType 的比较。
 
 实际上，对于“**正向字节字典序**”，只需要把 SeqNum+OpType 编码为 BigEndian，Internal Comparator 和 User Comparator 的实现就是完全一样的！
