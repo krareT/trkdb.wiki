@@ -25,7 +25,7 @@ RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名�
 
 实际上，就算是要把顺序反过来，使用“**正向字节字典序**”也是很容易做到的：
 - 对于定长字段（各种整数、浮点数……），编码时只需要额外再对每个字节取反即可
-- 对于变长字段（主要是变长 String），`ORDER BY ... DESC` 只是一种非常罕见的需求，根本无需优化
+- 对于变长字段（主要是变长 String），`ORDER BY ... DESC` 是一种很奇怪的需求，无需优化
 
 ## Internal Comparator
 RocksDB 是基于 MVCC 的，它在用户提供的 Key 上，追加了一个 (SeqNum, OpType)，SeqNum 总是增加的，OpType 则表有{PUT,DELETE,MERGE,...}。
