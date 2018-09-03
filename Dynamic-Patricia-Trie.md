@@ -180,9 +180,9 @@
 ![patricia-wikipedia-memory](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-memory.svg)
 
 ### 性能对比：数据已排序
-![patricia-wikipedia-sorted](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-sorted-fuck.svg)
+![patricia-wikipedia-sorted](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-sorted-2.svg)
 
 ### 性能对比：数据随机打乱
-![patricia-wikipedia-rand](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-rand.svg)
+![patricia-wikipedia-rand](https://cdn.rawgit.com/wiki/Terark/terarkdb/images/patricia/wikipedia-rand-2.svg)
 
 这个性能意味着：把这个 Patricia Trie 用在 RocksDB 的 MemTable 上，性能会比 RocksDB 自身的 `vector MemTable` 更高！要知道，`vector MemTable` 为了写性能而牺牲了读性能，读(搜索)是 O(n) 的，这相当于放弃了读(搜索)功能！
