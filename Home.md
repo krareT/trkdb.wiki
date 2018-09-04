@@ -88,7 +88,7 @@ This software is open source.
 [License of submodule rocksdb](https://github.com/Terark/rocksdb/blob/master/LICENSE) is same as offical rocksdb(BSD clause 3).
 
 ### 5.2 submodule terark-zip-rocksdb
-[submodule terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) implements an MemTable and an SSTable for [submodule rocksdb](https://github.com/Terark/rocksdb), [terark-zip-rocksdb license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
+[submodule terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) implements an [[MemTable | 重新实现 RocksDB MemTable]] and an [[SSTable | TerarkDB SST building]] for [submodule rocksdb](https://github.com/Terark/rocksdb), [terark-zip-rocksdb license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
   * You can read or redistribute or use the source code under Apache 2.0 license
   * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
   * You can [download](http://www.terark.com/download/terarkdb/latest) the precompiled binary library of this software
