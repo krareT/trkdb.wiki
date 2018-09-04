@@ -77,9 +77,7 @@ The downloaded package contains all dependencies you need as below:
 - User [[Key Comparator]] is not supported, you should encode your keys in byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 
-## 4. Tuning Guide
-
-[[Tuning Guide]]
+## 4. [[Tuning Guide]]
 
 ## 5. License
 This software is open source.
