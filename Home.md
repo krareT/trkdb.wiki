@@ -19,7 +19,7 @@ Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than 
 
 ## Notes
 - Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
-- With `terark-zip-rocksdb`, you need [[a little config | Try TerarkDB With Minimal Effort]] to enable terark technology.
+- With `terark-zip-rocksdb`, you need [[a little config | Try TerarkDB With Minimal Effort]] to enable terark technology
 
 ## 1. Compile and Download
 ### 1.1 Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself
