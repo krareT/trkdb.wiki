@@ -21,7 +21,7 @@
 但是，在日常的数据库操作中，相比随机搜索，更多的操作是`扫描`，比如：
 ```mysql
 SELECT * FROM SomeTable WHERE timestamp >= "2018-09-14 12:00"
- ORDER BY timestamp DESC LIMIT 10;
+ORDER BY timestamp DESC LIMIT 10;
 ```
 在这里，只有一次 `随机搜索定位`，但是有 10 次 `扫描`：
 * `扫描光标` 前进/后退了 10 次，对`逆向索引`是前进 10 次，对`正向索引`是后退 10 次
