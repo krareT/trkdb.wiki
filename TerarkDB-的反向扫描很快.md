@@ -22,6 +22,7 @@
 ```mysql
 SELECT * FROM SomeTable WHERE timestamp >= "2018-09-14 12:00"
 ORDER BY timestamp DESC LIMIT 10;
+## 降序排列 -------^^^^^
 ```
 在这里，只有一次 `随机搜索定位`，但是有 10 次 `扫描`：
 * `扫描光标` 前进/后退了 10 次，对`逆向索引`是前进 10 次，对`正向索引`是后退 10 次
