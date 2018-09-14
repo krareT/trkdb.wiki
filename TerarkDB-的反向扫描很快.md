@@ -4,4 +4,6 @@
 |--------|--------------------|
 |MySQL 8.0| [Descending Index](https://www.percona.com/blog/2016/10/20/mysql-8-0-descending-indexes-can-speedup-your-queries/)|
 | MyRocks (MySQL + RocksDB) | [Reverse Column Family](https://github.com/facebook/mysql-5.6/wiki/Schema-Design) |
+| PostgreSQL | [Descending Index](https://www.enterprisedb.com/blog/creating-descending-indexes) |
 | MongoDB | [direction-of-index](https://stackoverflow.com/questions/10329104/why-does-direction-of-index-matter-in-mongodb) |
+| hbase | [Reverse Scan](https://issues.apache.org/jira/browse/HBASE-4811)|
