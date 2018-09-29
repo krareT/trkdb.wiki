@@ -15,11 +15,11 @@
 
 We forked [official rocksdb](https://github.com/facebook/rocksdb) as [terark rocksdb](https://github.com/Terark/rocksdb) and changed for better support `TerarkZipTable`(in [terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb)).
 
-Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy), and load more data into memory(10x+ more), and improve read performance greatly! All data is accessed at memory speed!
+Now by using `TerarkDB`, you are able to store more data on disk (3x+ more than snappy, 2x+ more than zstd), and load more data into memory(10x+ more), and improve read performance greatly! All data are accessed at memory speed!
 
 ## Notes
 - Without `terark-zip-rocksdb`, [terark rocksdb](https://github.com/Terark/rocksdb) works same as [official rocksdb](https://github.com/facebook/rocksdb)
-- Without a license, `terark-zip-rocksdb` is running on trial mode, it will expire after one month, **DO NOT** use it in production. For production use, please [contact us](mailto:contact@terark.com) to get a commercial license
+- With `terark-zip-rocksdb`, you need [[a little config | Try TerarkDB With Minimal Effort]] to enable terark technology
 
 ## 1. Compile and Download
 ### 1.1 Compile <a href="https://github.com/terark/rocksdb">terark rocksdb</a> by yourself
@@ -74,12 +74,10 @@ The downloaded package contains all dependencies you need as below:
   - If you want to try TerarkDB's full features (e.g. more granular control on TerarkDB), with a little change of your existing application code.
 
 ## 3. Restrictions
-- User comparator is not supported, you should encode your keys in byte lexical order
+- User [[Key Comparator]] is not supported, you should encode your keys in byte lexical order
 - `EnvOptions::use_mmap_reads` must be `true`, can be set by `DBOptions::allow_mmap_reads`
 
-## 4. Tuning Guide
-
-[[Tuning Guide]]
+## 4. [[Tuning Guide]]
 
 ## 5. License
 This software is open source.
@@ -90,7 +88,7 @@ This software is open source.
 [License of submodule rocksdb](https://github.com/Terark/rocksdb/blob/master/LICENSE) is same as offical rocksdb(BSD clause 3).
 
 ### 5.2 submodule terark-zip-rocksdb
-[submodule terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) implements an SSTable for [submodule rocksdb](https://github.com/Terark/rocksdb), [terark-zip-rocksdb license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
+[submodule terark-zip-rocksdb](https://github.com/Terark/terark-zip-rocksdb) implements an [[MemTable | 重新实现 RocksDB MemTable]] and an [[SSTable | TerarkDB SST building]] for [submodule rocksdb](https://github.com/Terark/rocksdb), [terark-zip-rocksdb license](https://github.com/Terark/terark-zip-rocksdb/blob/master/LICENSE) is Apache 2.0, with NOTES:
   * You can read or redistribute or use the source code under Apache 2.0 license
   * You can not compile this software by yourself, since this software depends on our proprietary core algorithms, which requires a commercial license
   * You can [download](http://www.terark.com/download/terarkdb/latest) the precompiled binary library of this software

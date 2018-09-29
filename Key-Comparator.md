@@ -1,14 +1,14 @@
 ## 背景
 我们知道，不管是标准库的 `std::map`, `std::sort`，还是 C lib 的 `qsort`, `bsearch` ...，都有一个必不可少的 Comparator，这个 Comparator 定义了 Key 的顺序。一般情况下，默认的 Comparator 是“**按字节的字典序**”，比如 `std::string` 的默认比较操作，还有 C lib 的 `memcmp`。
 
-RocksDB(来源于LevelDB) 的 Comparator，和其它的 Comparator 并没有什么本质的不同，只不过它给 Comparator 额外定义了一个 `Name`，是这个 `Name`，它最大的价值是：**约定了 Comparator 的行为**。如果仅有一个 Comparator 函数指针，我们就无法知道这个函数的实现对应的是什么行为。`Name`的另一个价值是可以**持久化**。
+RocksDB(来源于LevelDB) 的 Comparator，和其它的 Comparator 并没有什么本质的不同，只不过它给 Comparator 额外定义了一个 `Name`，这个 `Name` 最大的价值是：它**约定了 Comparator 的行为**。如果仅有一个 Comparator 函数指针，我们就无法知道这个函数的实现对应的是什么行为。`Name`的另一个价值是可以**持久化**。
 
 RocksDB 自身默认的 Comparator 就是“**按字节的字典序**”，名字是 `leveldb.BytewiseComparator`，只要我们看到这个名字，我们就知道，不管它是怎么实现的，它的行为一定是“**按字节的字典序**”。
 
 ## Terark
-不管是 [[Terark MemTable | 重新实现 RocksDB MemTable]]，还是 [[Terark SST | TerarkDB SST 的创建过程]]，Key 的排列顺序都是且必须是“**按字节的字典序**”。我们只需要判断 Comparator 的 `Name`，就知道接下来该使用 Terark，还是 fallback 到 RocksDB 自身。
+不管是 [[Terark MemTable | 重新实现 RocksDB MemTable]]，还是 [[Terark SST | TerarkDB SST 的创建过程]]，Key 的排列顺序都是且必须是“**按字节的字典序**”。我们只需要判断 Comparator 的 `Name`，就知道接下来应该使用 Terark 的 MemTable/SST，还是应该 fallback 到 RocksDB 自身的 MemTable/SST。
 
-表面上看，这限制了**灵活性**，但实际上，依赖于 Comparator 的这种灵活性，在绝大多数时候都是不必要的，因为我们总是可以使用其它手段来实现这种灵活性，比如通过对 Key 进行编码，让编码后的顺序是字节序，且这个顺序等价于编码前按 Comparator 的顺序：
+表面上看，这限制了**灵活性**，但实际上，这种依赖于 Comparator 的灵活性，在绝大多数时候都是不必要的，因为我们总是可以使用其它手段来实现这种灵活性，比如通过对 Key 进行编码，让编码后的顺序是字节序，且这个顺序等价于编码前按 Comparator 的顺序：
 
 - MongoDB 有个编码器，实现了这种编码，从而在 MongoRocks 中，只需要 RocksDB 默认的 `leveldb.BytewiseComparator`
 - MyRocks 中(MySQL + RocksDB)，也实现了[这样的编码器](https://github.com/facebook/mysql-5.6/wiki/MyRocks-record-format)，把各种 Index Key，编码成“**按字节的字典序**”
