@@ -28,5 +28,5 @@ Table of Contents
   - [[rocksdb bugfix by terark]]
   - [[mmap & cgroup|Notes-about-mmap-and-cgroup]]
   - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
-  - [[Pika on TerarkDB vs Pika on RocksDB]]
+  - [[Pika on TerarkDB]]
 - [[FAQ]]
