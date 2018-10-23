@@ -51,7 +51,7 @@
 
 #### 测试方法
 
-&emsp;&emsp;由于 TerarkDB 可以在二进制层面兼容 RocksDB，所以无需任何做修改，只需要动态链接 TerarkDB 即可使用。但由于我们要测试的数据量非常大，而 pika 默认使用的 config 并不能支持 2GB 以上的 write-buffer，为了公平起见，我们为 pika 修改了代码，使其能够支持 2GB 以上的 write-buffer。
+&emsp;&emsp;由于 TerarkDB 可以在二进制层面兼容 RocksDB，所以无需任何做修改，只需要动态链接 TerarkDB 即可使用。但由于我们要测试的数据量非常大，而 pika 默认使用的 config 的数据类型为 int, 并不能支持 2GB 以上的 block-cache-size。为了公平起见，我们为 pika 修改了代码，使其能够支持 2GB 以上的 block-cache-size。
 
 &emsp;&emsp;同样由于数据过大的原因，pika 在 redis 的 pipeline 模式下会出现 buffer 过小的问题，所以我们使用 redis 官方的 hiredis 编写了专门的测试程序，可以准确地计算出真实的性能。
 
