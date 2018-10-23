@@ -36,7 +36,7 @@
 
 <table border="0">
 <tr><th align="right">CPU</th><td align="left">Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 (共 16 核 32 线程)</td></tr>
-<tr><th align="right">内存</th><td align="left">Samsumg 16G @ 1866 MHz x4 (共 64 GB)</td></tr>
+<tr><th align="right">内存</th><td align="left">Samsumg 16G @ 1866 MHz x12 (共 192 GB)</td></tr>
 <tr><th align="right">硬盘</th><td align="left">INTEL SSDSC2BP480G4 IOPS 89000 (480 GB SSD)</td></tr>
 <tr><th align="right">操作系统</th><td align="left">CentOS Linux release 7.3.1611 (Core)</td></tr>
 </table>
