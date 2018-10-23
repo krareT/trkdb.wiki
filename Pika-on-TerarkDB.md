@@ -53,7 +53,7 @@
 
 &emsp;&emsp;由于 TerarkDB 可以在二进制层面兼容 RocksDB，所以无需任何做修改，只需要动态链接 TerarkDB 即可使用。但由于我们要测试的数据量非常大，而 pika 默认使用的 config 并不能支持 2GB 以上的 write-buffer，为了公平起见，我们为 pika 修改了代码，使其能够支持 2GB 以上的 write-buffer。
 
-&emsp;&emsp;同样由于数据过大的原因 pika 在 redis 的 pipeline 模式下会出现 buffer 过小的问题，所以我们使用 redis 官方的 hiredis 编写了专门的测试程序，可以准确地计算出真实的性能。
+&emsp;&emsp;同样由于数据过大的原因，pika 在 redis 的 pipeline 模式下会出现 buffer 过小的问题，所以我们使用 redis 官方的 hiredis 编写了专门的测试程序，可以准确地计算出真实的性能。
 
 &emsp;&emsp;借由此，我们测得了以下的数据。
 
@@ -71,6 +71,6 @@
 
 &emsp;&emsp;在内存有限，数据量大于内存的情况下，即平常的实际工况中，Pika on TerarkDB 的性能远高于原版；而在内存远大于数据量的情况，Pika on TerarkDB 的性能则稍低于原版。
 
-&emsp;&emsp;出现这样情况的原因很简单，在平常的实际工况中，TerarkDB  的独有技术可以有效提高内存与 IO 效能，自然好于原版；而在内存可以肆意使用时，原版可以将数据全部缓冲至内存，自然会快一些。
+&emsp;&emsp;出现这样情况的原因很简单，在平常的实际工况中，TerarkDB 的独有技术可以有效提高内存与 IO 效能，自然好于原版；而在内存可以肆意使用时，原版可以将数据全部缓冲至内存，自然会快一些。
 
-&emsp;&emsp;原理纵然简单，但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力。包括了 Searchable Compression, CO-Index, Terark-sdsl, Nest Succinct Trie 等等这些核心的自研技术。结果便是 TerarkDB 在实际工作场景中能够在节省资源与成本的同时，又表现出了卓越的性能。
+&emsp;&emsp;原理纵然简单，但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力。包括了 Searchable Compression, CO-Index, Terark-sdsl, Nest Succinct Trie 等等这些核心的自研技术。结果便是 TerarkDB 在实际工作场景中能够在节省资源与成本的同时，又能表现出卓越的性能。
