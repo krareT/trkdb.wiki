@@ -84,4 +84,4 @@
 
 &emsp;&emsp;出现这样情况的原因很简单, 在平常的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版；而在内存可以肆意使用时, 原版可以将数据全部缓冲至内存, 自然会快一些。
 
-&emsp;&emsp;原理纵然简单, 但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力。包括了 Searchable Compression, CO-Index, Terark-sdsl, Nest Succinct Trie 等等这些核心的自研技术。结果正如测试结果表现出来的, TerarkDB 能够在实际工作场景中能够在节省资源与成本的同时, 表现出卓越的性能。
+&emsp;&emsp;原理纵然简单, 但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力。包括了 Searchable Compression, CO-Index, Terark-sdsl, Nest Succinct Trie 等等这些核心的自研技术。结果正如测试结果表现出来的, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 表现出卓越的性能。
