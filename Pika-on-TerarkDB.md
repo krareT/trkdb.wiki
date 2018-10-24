@@ -26,15 +26,13 @@
 
 &emsp;&emsp;TerarkDB 是我们修改版的 RocksDB, 与原版不同的是,  TerarkDB 使用了自研的Searchable Compression, 借由 Succinct Data Structures 强大的信息压缩能力, TerarkDB 可以在接近信息论下界的空间内来表达具体的 Objects, 用以承载复杂的 indexing 需求。在使用这一系列特有技术实现了 RocksDB 的 MemTable 和 SSTable 的同时，再对 key-value 进行特殊的压缩，使得每条数据在可索引的情况下能够在不损失性能的同时到极高的压缩率。这样便可以在 传统磁盘与固态硬盘上存储更多的数据（比 snappy 算法多三倍以上），在加载数据进入内存时显著地提高数据密度（10倍以上），大幅度地提升随机读性能。
 
-&emsp;&emsp;这种可以单点索引的方式，使得随机索引的能力大大增强，且不会出现 block compression 在解压某块中的单条或少数数据时被迫要解压整个块，从而浪费了计算力和内存的情况。与之相反，这种方式反而提高了内存的利用率，使得实际运行时需求的内存大大减少。
+&emsp;&emsp;这种可以单点索引的方式，使得随机索引的能力大大增强，且不会出现 block compression 在解压某块中的单条或少数数据时被迫要解压整个块，从而浪费了计算力和内存的情况。与之相反，这种方式反而提高了内存的利用率，使得实际运行时需求的内存大大减少。基于上述的原因, 使用 TerarkDB 可以的达到如下的效果:
 
-&emsp;&emsp;基于上述的原因, 使用 TerarkDB 可以的达到如下的效果:
+&emsp;&emsp; **更高的随机读性能**
 
-&emsp;&emsp;&emsp;&emsp; **更高的随机读性能**
+&emsp;&emsp; **更高的压缩率 (磁盘文件更小)**
 
-&emsp;&emsp;&emsp;&emsp; **更高的压缩率 (磁盘文件更小)**
-
-&emsp;&emsp;&emsp;&emsp; **更低的内存使用 (对压缩文件使用 mmap, 没有双缓存问题)**
+&emsp;&emsp; **更低的内存使用 (对压缩文件使用 mmap, 没有双缓存问题)**
 
 &emsp;&emsp;不妨让我们看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行状况。
 
