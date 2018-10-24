@@ -30,9 +30,11 @@
 
 &emsp;&emsp;基于上述的原因, 使用 TerarkDB 可以的达到如下的效果:
 
-&emsp;&emsp; * 更高的随机读性能
-&emsp;&emsp; * 更高的压缩率 (磁盘文件更小)
-&emsp;&emsp; * 更低的内存使用 (对压缩文件使用 mmap, 没有双缓存问题)
+&emsp;&emsp;&emsp;&emsp; **更高的随机读性能**
+
+&emsp;&emsp;&emsp;&emsp; **更高的压缩率 (磁盘文件更小)**
+
+&emsp;&emsp;&emsp;&emsp; **更低的内存使用 (对压缩文件使用 mmap, 没有双缓存问题)**
 
 &emsp;&emsp;不妨让我们看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行状况。
 
