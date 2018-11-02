@@ -12,7 +12,7 @@
 
 &emsp;&emsp;显然, 作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
-### RocksDB
+### RocksDB 简介
 
 &emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库, 使用了和 LevelDB 一样的 Log-Structured 结构用以储存数据, 同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
@@ -22,21 +22,31 @@
 
 &emsp;&emsp;本质上, 所有的 ColumnFamily 是 VersionStorage 的中间件, 是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法, 虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能, 但它也有瑕疵。
 
-### TerarkDB
+### TerarkDB 简介
 
-&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB, 包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在与原版 API 一致的同时, TerarkDB 使用了自研的 Searchable Compression 技术, 这项技术借由 Succinct Data Structures 强大的信息压缩能力, 使得 TerarkDB 可以在接近信息论下界的空间内来表达具体的对象, 用以承载复杂的索引需求。
+&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB, 包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在与 RocksDB API 一致的同时, TerarkDB 使用了自研的 Searchable Compression, 替代了 RocksDB 原有的数据压缩与索引技术。
 
-&emsp;&emsp;在使用这一系列特有技术实现了 RocksDB 的 MemTable 和 SSTable 的同时, TerarkDB 再对 key-value 进行特殊的压缩, 使得数据本身在达到极高压缩率的同时, 又可以为单条数据进行索引。并且这样还能带来一个好处, 保持数据以单条级别可索引的情况下, TerarkDB 能够在传统磁盘与固态硬盘上存储更多的数据 ( 比 snappy 算法多三倍以上 ), 在加载数据进入内存时显著地提高数据密度 ( 10倍以上 ), 从而大幅度地提升随机读性能。
+&emsp;&emsp;Searchable Compression 是 Terark 独立研发的高性能数据引擎技术簇统称, 其核心意义在于直接在压缩的数据上执行搜索和访问, 具体而言 :
 
-&emsp;&emsp;这种单条索引的方式, 使得随机读写的性能大大增强, 且不会出现传统 block compression 在解压某个 block 中的单条或少数几条数据时被迫要解压整个 block, 而白白浪费了计算力和内存的情况。与之相反, 这种方式反而提高了内存的利用率, 在实际运行时, 内存中的数据密度提高, 导致需求的内存大大减少。基于上述的原因, 使用 TerarkDB 可以的达到如下的效果 :
+- 摒弃了传统块压缩方法, 使用全局压缩
+    
+        全局压缩的优势在于压缩率要远高于块压缩, 但与此同时带来的问题便是索引和解压的复杂性直线上升, 所幸的是接下来的两个核心技术解决了这个难题。
+- 对 Key 使用具有快速搜索能力的 Compressed Ordered Index
+- 对 Value 使用具有定点访问能力的 Point Accessible Zip
 
-&emsp;&emsp;**更高的随机读性能**
+        Compressed Ordered Index 和 Point Accessible Zip 是由多种不同的压缩技术和索引技术组成的综合性高压缩率全局索引。从常见的压缩算法, 基本索引结构, 到复杂的指令级 Succinct Data Structures, Recursive Patricia Tire 及其衍生结构等等, 这些精心设计算法与数据结构聚合成一种强大的数据引擎支撑组件, 可以承载不同情况下的复杂的高性能数据压缩与索引需求。
 
-&emsp;&emsp;**更高的压缩率 (磁盘文件更小)**
+&emsp;&emsp; 这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时, 还能以单条数据为级别对压缩数据进行索引。正是这种单条索引的方式, 使得随机读取的性能大大增强, 且不会出现传统块压缩方法在解压某个数据块中的单条或少数几条数据时被迫要解压整个数据块, 而白白浪费了计算力和内存的情况。与之相反, 在实际运行时, TerarkDB 内存中的数据密度显著提高, 致使需求的内存减少, 同时也得益于此, 变相减少了 IO 压力, 进一步提高了系统性能。
 
-&emsp;&emsp;**更低的内存使用 (对压缩文件使用 mmap, 没有双缓存问题)**
+- 总结下来, TerarkDB 达到的效果 :
 
-&emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行状况。
+  - 更高的随机读性能 ( QPS 更高 )
+
+  - 更高的数据压缩率 ( 磁盘文件更小 )
+
+  - 更低的内存占用率 ( 对压缩文件使用 mmap, 没有双缓存问题 )
+
+&emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行测试。
 
 ### 性能测试
 
@@ -58,30 +68,43 @@
   - 共有约 3850 万条数据
   - 平均每条数据约 2.8 KB
 
+#### Pika 配置
+
+- thread-num : 24
+- write-buffer-size : 1024 MB
+- block-cache-size : 可用内存的大小
+- target-file-size-base : 64 MB
+- 开启 mmap
+- 其余配置皆为官方默认配置
+
 #### 测试方法
 
 &emsp;&emsp;由于 TerarkDB 可以在二进制层面兼容 RocksDB, 所以无需任何做修改, 只需要动态链接 TerarkDB 即可使用。但由于我们要测试的数据量非常大, 而 pika 默认使用的 config 的数据类型为 int, 并不能支持 2GB 以上的 block-cache-size。为了公平起见, 我们为 pika 修改了代码, 使其能够支持 2GB 以上的 block-cache-size。
 
 &emsp;&emsp;同样由于数据过大的原因, pika 在 redis 的 pipeline 模式下会出现 buffer 过小的问题, 所以我们使用 redis 官方的 hiredis 编写了专门的测试程序, 可以准确地计算出真实的性能。
 
-&emsp;&emsp;借由此, 我们测得了以下的数据。
+&emsp;&emsp;借由上述方法, 我们测得了以下的数据。
 
 #### 测试结果
 
-当内存小于数据量, 即普通工况下：
+将约109GB数据灌入Compact后 :
 
-![](images/pika_on_terarkdb/fig1.png)
+<img src=images/pika_on_terarkdb/fig0.png width="83%" height="83%" />
 
-当内存大于数据量的情况下：
+当数据量大于内存容量, 即普通工况下 :
 
-<img src=images/pika_on_terarkdb/fig2.png width="50%" height="50%" />
+<img src=images/pika_on_terarkdb/fig1.png width="83%" height="83%" />
+
+当内存容量大于数据量的情况下 :
+
+<img src=images/pika_on_terarkdb/fig2.png width="83%" height="83%" />
 
 ### 结果解读
 
 &emsp;&emsp;如上文的 Pika 简介中所述, Pika 上层的设计仅仅是轻薄的壳层, 极大限度上减少了内核与壳层交互过程中的中间开销, 使数据引擎更能发挥出本身的实力与素质, 在系统层面上发挥出更好的性能。
 
-&emsp;&emsp;在内存有限, 数据量大于内存的情况下, 即平常的实际工况中, Pika on TerarkDB 的性能远高于原版；而在内存远大于数据量的情况, Pika on TerarkDB 的性能则稍低于原版。
+&emsp;&emsp;在内存有限, 数据量大于内存容量的情况下, 即大部分的实际工况中, Pika on TerarkDB 的性能远高于原版；而在内存容量远大于数据量的情况, Pika on TerarkDB 的性能则稍逊于原版。
 
-&emsp;&emsp;出现这样情况的原因很简单, 在平常的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版；而在内存可以肆意使用时, 原版可以将数据全部缓冲至内存, 自然会快一些。
+&emsp;&emsp;出现这样情况的原因很简单, 在大部分的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版；而在内存可以肆意使用时, 原版可以将数据全部缓冲至内存, 自然会快一些。
 
-&emsp;&emsp;原理纵然简单, 但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力。包括了 Searchable Compression, CO-Index, Terark-sdsl, Nest Succinct Trie 等等这些核心的自研技术。结果正如测试结果表现出来的, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 表现出卓越的性能。
+&emsp;&emsp;原理纵然简单, 但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力, 是 TerarkDB 对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰恰如同测试结果表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 发挥出卓越的性能。
