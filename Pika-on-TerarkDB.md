@@ -90,15 +90,15 @@
 
 不同可用内存下的平均 QPS 一览 :
 
-<img src=images/pika_on_terarkdb/memory_qps.png width=83% height="" />
+<img src=images/pika_on_terarkdb/memory_qps.png width=100% height="" />
 
 数据落盘后与不限内存运行时的储存资源占用状况 :
 
-<img src=images/pika_on_terarkdb/disk_memory.png width=60% height="" />
+<img src=images/pika_on_terarkdb/disk_memory.png width=83% height="" />
 
 不限内存运行时，每 GB 内存对 QPS 的贡献量：
 
-<img src=images/pika_on_terarkdb/qps_per_gb.png width=40% height="" />
+<img src=images/pika_on_terarkdb/qps_per_gb.png width=70% height="" />
 
 ### 结果解读
 
@@ -108,6 +108,6 @@
 
 &emsp;&emsp;造成这种性能差距的原因其实很简单, 在大部分的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版 Pika ；而在内存可以肆意使用时, 原版 Pika 可以将数据全部缓冲至内存, 平均 QPS 有了显著的提高。 但与 TerarkDB 相比， 仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
 
-&emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了${NumPer}的内存, 却能提供${NumPer}的 QPS, 每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
+&emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存, 却能提供比原版 Pika 更高的 QPS, 而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 全体为了追求极致性能而付出的深沉努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰恰如同测试结果表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
