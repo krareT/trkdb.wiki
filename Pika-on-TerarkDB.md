@@ -88,17 +88,17 @@
 
 #### 测试结果
 
-将约109GB数据灌入Compact后 :
-
-<img src=images/pika_on_terarkdb/fig0.png width="83%" height="83%" />
-
 不同可用内存下的平均 QPS 一览 :
 
-<img src=images/pika_on_terarkdb/fig1-1.png width="83%" height="83%" />
+<img src=images/pika_on_terarkdb/memory_qps.png width=83% height="" />
 
-可用内存不限的情况下，运行时资源占用与平均 QPS 的比例关系：
+数据落盘后与不限内存运行时的储存资源占用状况 :
 
-<img src=images/pika_on_terarkdb/fig2.png width="83%" height="83%" />
+<img src=images/pika_on_terarkdb/disk_memory.png width=60% height="" />
+
+不限内存运行时，每 GB 内存对 QPS 的贡献量：
+
+<img src=images/pika_on_terarkdb/qps_per_gb.png width=40% height="" />
 
 ### 结果解读
 
