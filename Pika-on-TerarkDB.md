@@ -92,29 +92,22 @@
 
 <img src=images/pika_on_terarkdb/fig0.png width="83%" height="83%" />
 
-当数据量大于内存容量, 即普通工况下 :
+不同可用内存下的平均 QPS 一览 :
 
 <img src=images/pika_on_terarkdb/fig1-1.png width="83%" height="83%" />
 
-当Block-Size的大小增长为16KB的情况下 : 
-
-<img src=images/pika_on_terarkdb/fig1-2.png width="83%" height="83%" />
-
-当Block-Size = 16KB时, QPS随内存增长而变化的折线图 : 
-
-<img src=images/pika_on_terarkdb/fig3.png width="83%" height="83%" />
-
-当内存容量大于数据量的情况下 :
+可用内存不限的情况下，运行时资源占用与平均 QPS 的比例关系：
 
 <img src=images/pika_on_terarkdb/fig2.png width="83%" height="83%" />
-
 
 ### 结果解读
 
 &emsp;&emsp;如上文的 Pika 简介中所述, Pika 上层的设计仅仅是轻薄的壳层, 极大限度上减少了内核与壳层交互过程中的中间开销, 使数据引擎更能发挥出本身的实力与素质, 在系统层面上发挥出更好的性能。
 
-&emsp;&emsp;在内存有限, 数据量大于内存容量的情况下, 即大部分的实际工况中, Pika on TerarkDB 的性能远高于原版，而当我们将 Block-Size 调为 16KB 后 (默认为 4KB), 这一差距体现的更加明显。
+&emsp;&emsp;在内存有限, 数据量大于内存容量的情况下, 即大部分的实际工况中, Pika on TerarkDB 的性能远高于原版，而当我们将 Block-Size 调为 16KB 后 (默认为 4KB), 这一差距体现的更加明显。同时我们注意到在 Block-Size 扩大为 16KB 之后，原版 Pika 在可用内存为 40GB 时存在一个诡异的 QPS 下降，我们推断这是由于 RocksDB 内部调度的原因，而非 Pika 本身的问题。
 
-&emsp;&emsp;出现这样情况的原因很简单, 在大部分的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版；而在内存可以肆意使用时, 原版可以将数据全部缓冲至内存, 自然会快一些。同时我们注意到在 Block-Size 扩大为 16KB 之后，原版 Pika 在可用内存为 40GB 时存在一个诡异的 QPS 下降，我们推断这是由于 RocksDB 内部调度的原因，而非 Pika 本身的问题。
+&emsp;&emsp;造成这种性能差距的原因其实很简单, 在大部分的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版 Pika ；而在内存可以肆意使用时, 原版 Pika 可以将数据全部缓冲至内存, 平均 QPS 有了显著的提高。 但与 TerarkDB 相比， 仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
 
-&emsp;&emsp;原理纵然简单, 但这背后是 TerarkDB 为了追求极致性能而付出的深沉努力, 是 TerarkDB 对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰恰如同测试结果表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 发挥出卓越的性能。
+&emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了${NumPer}的内存, 却能提供${NumPer}的 QPS, 每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
+
+&emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 全体为了追求极致性能而付出的深沉努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰恰如同测试结果表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
