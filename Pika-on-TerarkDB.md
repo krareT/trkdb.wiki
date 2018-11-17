@@ -110,4 +110,4 @@
 
 &emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存, 却能提供比原版 Pika 更高的 QPS, 而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
 
-&emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 全体为了追求极致性能而付出的深沉努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰恰如同测试结果表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
+&emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
