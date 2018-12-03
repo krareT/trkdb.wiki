@@ -86,7 +86,7 @@
 
 &emsp;&emsp;借由上述方法, 我们测得了以下的数据。
 
-#### 测试结果
+#### SATA SSD 上的测试结果
 
 <hr/>
 
@@ -120,6 +120,10 @@
 
 <hr/>
 
+#### NVME SSD 上的测试结果
+
+<hr/>
+
 在 NVME SSD 上, 不同可用内存下的 CPU 占用情况 : 
 
 <img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg width=83% height="" />
@@ -142,6 +146,6 @@
 
 &emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存, 却能提供比原版 Pika 更高的 QPS, 而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
 
-&emsp;&emsp;需要特别说明的是：在 SATA SSD 上, 内存较小时 QPS / CPU 出现峰值的现象, 经我们研究认为是在 CPU 仅有少数核心重载的情况下，由 CPU 将这几个核心睿频到一个较高的频率造成的, 而大于 24GB 之后的 QPS / CPU 是更符合普遍情况的测试结果。
+&emsp;&emsp;需要特别说明的是：在 SATA SSD 上, 内存较小时 QPS / CPU 出现峰值的现象, 经我们研究认为是在 CPU 仅有少数核心重载的情况下，由 CPU 将这几个核心睿频到一个较高的频率造成的, 而大于 24GB 之后的 QPS / CPU 是更符合普遍情况的测试结果。而在 NVME SSD 上, 测试结果保持了高度的一致性, 无需特殊说明。
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
