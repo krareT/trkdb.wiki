@@ -88,6 +88,8 @@
 
 #### 测试结果
 
+<hr/>
+
 不同可用内存下的平均 QPS 一览 :
 
 <img src=images/pika_on_terarkdb/memory_qps.png width=100% height="" />
@@ -127,6 +129,8 @@
 在 NVME SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg width=83% height="" />
+
+<hr/>
 
 ### 结果解读
 
