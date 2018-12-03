@@ -92,25 +92,37 @@
 
 <img src=images/pika_on_terarkdb/memory_qps.png width=100% height="" />
 
+<hr/>
+
 数据落盘后与不限内存运行时的储存资源占用状况 :
 
 <img src=images/pika_on_terarkdb/disk_memory.png width=83% height="" />
+
+<hr/>
 
 不限内存运行时，每 GB 内存对 QPS 的贡献量：
 
 <img src=images/pika_on_terarkdb/qps_per_gb.png width=70% height="" />
 
+<hr/>
+
 在 SATA SSD 上, 不同可用内存下的 CPU 占用情况 : 
 
 <img src=images/pika_on_terarkdb/cpu_usage_on_sata.svg width=83% height="" />
+
+<hr/>
 
 在 SATA SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg width=83% height="" />
 
+<hr/>
+
 在 NVME SSD 上, 不同可用内存下的 CPU 占用情况 : 
 
 <img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg width=83% height="" />
+
+<hr/>
 
 在 NVME SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
 
