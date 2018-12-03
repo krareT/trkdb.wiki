@@ -7,8 +7,7 @@
 &emsp;&emsp;Pika 的架构图如下：
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
-
-摘自Pika官方
+_摘自Pika官方_
 
 &emsp;&emsp;正如图中所示, Pika 使用 Blackwidow 桥接了一个轻薄的壳层Pika Process Layer 和 RocksDB 这一核心数据库, 通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet), 而壳层则是通过 Redis 协议与外界进行交互。
 
