@@ -8,6 +8,8 @@
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
+摘自Pika官方
+
 &emsp;&emsp;正如图中所示, Pika 使用 Blackwidow 桥接了一个轻薄的壳层Pika Process Layer 和 RocksDB 这一核心数据库, 通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet), 而壳层则是通过 Redis 协议与外界进行交互。
 
 &emsp;&emsp;显然, 作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
@@ -80,9 +82,7 @@
 
 #### 测试方法
 
-&emsp;&emsp;由于 TerarkDB 可以在二进制层面兼容 RocksDB, 所以无需进行任何修改, 只需动态链接 TerarkDB 即可使用。但由于我们要测试的数据量较大, 而 pika 默认使用的 config 的数据类型为 int, 并不能支持 2GB 以上的 block-cache-size。为了公平起见, 我们为 pika 修改了代码, 使其能够支持 2GB 以上的 block-cache-size。
-
-&emsp;&emsp;同样由于测试数据较大的原因, pika 在 redis 的 pipeline 模式下会出现 buffer 过小的问题, 所以我们使用 redis 官方的 hiredis 编写了专门的测试程序, 可以准确地计算出真实的性能。
+&emsp;&emsp;由于测试数据量较大的原因, 我们使用 redis 官方的 hiredis 编写了专门的测试程序, 可以准确地计算出真实的性能。
 
 &emsp;&emsp;借由上述方法, 我们测得了以下的数据。
 
@@ -100,6 +100,22 @@
 
 <img src=images/pika_on_terarkdb/qps_per_gb.png width=70% height="" />
 
+在 SATA SSD 上, 不同可用内存下的 CPU 占用情况 : 
+
+<img src=images/pika_on_terarkdb/cpu_usage_on_sata.svg width=83% height="" />
+
+在 SATA SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
+
+<img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg width=83% height="" />
+
+在 NVME SSD 上, 不同可用内存下的 CPU 占用情况 : 
+
+<img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg width=83% height="" />
+
+在 NVME SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
+
+<img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg width=83% height="" />
+
 ### 结果解读
 
 &emsp;&emsp;如上文的 Pika 简介中所述, Pika 上层的设计仅仅是轻薄的壳层, 极大限度上减少了内核与壳层交互过程中的中间开销, 使数据引擎更能发挥出本身的实力与素质, 在系统层面上发挥出更好的性能。
@@ -109,5 +125,7 @@
 &emsp;&emsp;造成这种性能差距的原因其实很简单, 在大部分的实际工况中, TerarkDB 的独有技术可以有效提高内存与 IO 效能, 自然好于原版 Pika ；而在内存可以肆意使用时, 原版 Pika 可以将数据全部缓冲至内存, 平均 QPS 有了显著的提高。 但与 TerarkDB 相比， 仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
 
 &emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存, 却能提供比原版 Pika 更高的 QPS, 而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
+
+&emsp;&emsp;需要特别说明的是：在 SATA SSD 上, 内存较小时 QPS / CPU 出现峰值的现象, 经我们研究认为是在 CPU 仅有少数核心重载的情况下，由 CPU 将这几个核心睿频到一个较高的频率造成的, 而大于 24GB 之后的 QPS / CPU 是更符合普遍情况的测试结果。
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
