@@ -10,13 +10,13 @@
 
 
 
-&emsp;&emsp;正如图中所示, Pika 使用 Blackwidow 桥接了一个轻薄的壳层Pika Process Layer 和 RocksDB 这一核心数据库, 通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet), 而壳层则是通过 Redis 协议与外界进行交互。
+&emsp;&emsp;正如图中所示, Pika 使用 Blackwidow 桥接了一个轻薄的壳层Pika Process Layer 和 RocksDB 这一核心数据库, 通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet), 而壳层则是通过 Redis 协议来与外界进行交互。
 
 &emsp;&emsp;显然, 作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
 ### RocksDB 简介
 
-&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库, 使用了和 LevelDB 一样的 Log-Structured 结构用以储存数据, 同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
+&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库, 使用了和 LevelDB 一样的 Log-Structured 结构来储存数据, 同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
 ![](images/pika_on_terarkdb/rocksdb_constructure.png)
 
@@ -73,9 +73,16 @@
 
 #### Pika 配置
 
+Pika 参数 : 
 - thread-num : 24
 - write-buffer-size : 1024 MB
 - block-cache-size : 可用内存的一半
+- target-file-size-base : 64 MB
+- 其余配置皆为官方默认配置
+
+Terark 参数 :
+- thread-num : 24
+- write-buffer-size : 1024 MB
 - target-file-size-base : 64 MB
 - 开启 mmap
 - 其余配置皆为官方默认配置
