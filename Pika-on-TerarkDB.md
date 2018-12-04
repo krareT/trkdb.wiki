@@ -18,7 +18,7 @@
 
 &emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库, 使用了和 LevelDB 一样的 Log-Structured 结构来储存数据, 同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
-![](images/pika_on_terarkdb/rocksdb_constructure.png)
+![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
 &emsp;&emsp;简要的解释一下图中表示的架构 : 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest, 供所有 ColumnFamily 共享。从内存的组织形式上来看, ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式, 在调控逻辑的管控下与外界物理储存进行IO交互；从逻辑的组织形式上来看, VersionStorage 将物理储存中的 SST File 组织成 LSM Tree（Log Structured Merge Trees）的结构, 用以提升系统的读写性能。这两种组织形式通过 RocksDB 的内部组件进行整合, 使得其逻辑得以自洽, 从而将其组成一个逻辑完整可用的储存系统。
 
@@ -93,9 +93,9 @@ Terark 参数 :
 
 #### 测试方法
 
-&emsp;&emsp;由于测试数据量较大的原因, 我们使用 redis 官方的 hiredis 编写了专门的测试程序, 可以准确地计算出真实的性能。
+&emsp;&emsp;考虑到 redis-benchmark 并非是真实数据的随机访问, 所以我们选择了数据量较大的英文维基百科, 并使用 redis 官方的 hiredis 库编写了专门的测试程序来模拟出真实的随机访问, 通过上述的方法可以准确地计算出真实的性能。
 
-&emsp;&emsp;借由上述方法, 我们测得了以下的数据。
+&emsp;&emsp;由此, 我们测得了以下的数据。
 
 <hr/>
 
@@ -165,6 +165,8 @@ Terark 参数 :
 
 &emsp;&emsp;而在资源占用上, TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存, 却能提供比原版 Pika 更高的 QPS, 而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中, 这种节省资源的同时还能提高效能的作用不言自明。
 
-&emsp;&emsp;需要特别说明的是：在 SATA SSD 上, 内存较小时 <sup>QPS</sup>/<sub>CPU</sub> 出现峰值的现象, 经我们研究认为是在 CPU 仅有少数核心重载的情况下，由 CPU 将这几个核心睿频到一个较高的频率造成的, 而大于 24GB 之后的 <sup>QPS</sup>/<sub>CPU</sub> 是更符合普遍情况的测试结果。而在 NVME SSD 上, 测试结果保持了高度的一致性, 无需特殊说明。
+&emsp;&emsp;需要特别说明的是：在 SATA SSD 上, 内存小于 24 GB时,  <sup>QPS</sup>/<sub>CPU</sub> 出现峰值的现象, 是由于磁盘 IO 被占满的情况下, CPU 仅有少数核心重载，而 CPU 将这几个核心睿频到一个较高的频率造成的; 大于 24GB 之后的 <sup>QPS</sup>/<sub>CPU</sub> 是更符合普遍情况的测试结果。而在 NVME SSD 上, 测试结果保持了高度的一致性。
+
+&emsp;&emsp;但即使是 Pika 这样轻薄的壳层, 也会有一些性能损失, 这使得 Terark 引擎并未发挥出完全的性能, 通过我们之前所做的测试得到的结果, 可以得知 Terark 引擎拥有着高达 1300000 QPS 的随机访问性能。 
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力, 是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样, TerarkDB 能够在实际工作场景中节省资源与成本的同时, 展现出卓越的性能。
