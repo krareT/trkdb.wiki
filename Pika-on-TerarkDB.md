@@ -8,11 +8,11 @@
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
-
-
 &emsp;&emsp;正如图中所示, Pika 使用 Blackwidow 桥接了一个轻薄的壳层Pika Process Layer 和 RocksDB 这一核心数据库, 通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet), 而壳层则是通过 Redis 协议来与外界进行交互。
 
 &emsp;&emsp;显然, 作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
+
+<hr/>
 
 ### RocksDB 简介
 
@@ -23,6 +23,8 @@
 &emsp;&emsp;简要的解释一下图中表示的架构 : 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest, 供所有 ColumnFamily 共享。从内存的组织形式上来看, ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式, 在调控逻辑的管控下与外界物理储存进行IO交互；从逻辑的组织形式上来看, VersionStorage 将物理储存中的 SST File 组织成 LSM Tree（Log Structured Merge Trees）的结构, 用以提升系统的读写性能。这两种组织形式通过 RocksDB 的内部组件进行整合, 使得其逻辑得以自洽, 从而将其组成一个逻辑完整可用的储存系统。
 
 &emsp;&emsp;本质上, 所有的 ColumnFamily 是 VersionStorage 的中间件, 是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法, 虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能, 但它也有瑕疵。
+
+<hr/>
 
 ### TerarkDB 简介
 
@@ -50,6 +52,8 @@
   - 更低的内存占用率 ( 对压缩文件使用 mmap, 没有双缓存问题 )
 
 &emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行测试。
+
+<hr/>
 
 ### 性能测试
 
@@ -93,15 +97,9 @@ Terark 参数 :
 
 &emsp;&emsp;借由上述方法, 我们测得了以下的数据。
 
-#### SATA SSD 上的测试结果
-
 <hr/>
 
-不同可用内存下的平均 QPS 一览 :
-
-<img src=images/pika_on_terarkdb/memory_qps.png width=100% height="" />
-
-<hr/>
+#### 总体情况
 
 数据落盘后与不限内存运行时的储存资源占用状况 :
 
@@ -115,31 +113,45 @@ Terark 参数 :
 
 <hr/>
 
+#### SATA SSD 上的具体测试结果
+
+<hr/>
+
+在 SATA SSD 上, 不同可用内存下的平均 QPS :
+
+<img src=images/pika_on_terarkdb/qps_on_sata.svg />
+
+<hr/>
+
 在 SATA SSD 上, 不同可用内存下的 CPU 占用情况 : 
 
-<img src=images/pika_on_terarkdb/cpu_usage_on_sata.svg width=83% height="" />
+<img src=images/pika_on_terarkdb/cpu_usage_on_sata.svg />
 
 <hr/>
 
-在 SATA SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
+在 SATA SSD 上, 不同可用内存下的 CPU 对 QPS 的贡献 : 
 
-<img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg width=83% height="" />
+<img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg />
 
 <hr/>
 
-#### NVME SSD 上的测试结果
+#### NVME SSD 上的具体测试结果
+
+在 NVME SSD 上, 不同可用内存下的平均 QPS :
+
+<img src=images/pika_on_terarkdb/qps_on_nvme.svg />
 
 <hr/>
 
 在 NVME SSD 上, 不同可用内存下的 CPU 占用情况 : 
 
-<img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg width=83% height="" />
+<img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg />
 
 <hr/>
 
-在 NVME SSD 上, 不同可用内存下的 CPU 对 QPS 贡献情况 : 
+在 NVME SSD 上, 不同可用内存下的 CPU 对 QPS 的贡献 : 
 
-<img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg width=83% height="" />
+<img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg />
 
 <hr/>
 
