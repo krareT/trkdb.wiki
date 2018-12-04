@@ -2,25 +2,25 @@
 
 ### Pika 简介
 
-&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。它解决了 Redis 数据尺寸无法超过内存容量的问题，另外， Pika 还支持全同步和部分同步的主从机制，从而提供更好的性能。
+&emsp;&emsp;Pika 是一种支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对大容量数据的问题，另外，Pika 还支持全同步和部分同步的主从机制，从而提供了更好的性能。
 
 &emsp;&emsp;Pika 的架构图如下 _（摘自 Pika 官方）_：
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
-&emsp;&emsp;正如图中所示，Pika 使用 BlackWidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 BlackWidow 将储存于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议来与外界进行交互。
+&emsp;&emsp;正如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将储存于 RocksDB 中的 key-value 对形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议来与外界进行交互。
 
-&emsp;&emsp;显然，作为数据库核心的 RocksDB 存储引擎是影响整个系统性能的最大因子。
+&emsp;&emsp;显然，作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
 <hr/>
 
 ### RocksDB 简介
 
-&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库，使用了和 LevelDB 一样的 Log-Structured 结构来储存数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
+&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库，使用了和 LevelDB 一样的 LSM Tree 结构（Log Structured Merge Trees）来储存数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
-&emsp;&emsp;简要的解释一下图中表示的架构 : 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。从内存的组织形式上来看，ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行IO交互；从逻辑的组织形式上来看，VersionStorage 将物理储存中的 SST File 组织成 LSM Tree（Log Structured Merge Trees）的结构，用以提升系统的读写性能。这两种组织形式通过 RocksDB 的内部组件进行整合，使得其逻辑得以自洽，从而将其组成一个逻辑完整可用的储存系统。
+&emsp;&emsp;简要的解释一下图中表示的架构 : 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。从内存的组织形式上来看，ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行 IO 交互；从逻辑的组织形式上来看，VersionStorage 将物理储存中的 SST File 组织成 LSM Tree 结构，用以提升系统的读写性能。这两种组织形式通过 RocksDB 的内部组件进行整合，使其逻辑得以自洽，从而将其组成一个逻辑完整可用的储存系统。
 
 &emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法，虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能，但它也有瑕疵。
 
@@ -28,7 +28,7 @@
 
 ### TerarkDB 简介
 
-&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在与 RocksDB API 一致的同时，TerarkDB 使用了自研的 Searchable Compression，替代了 RocksDB 原有的数据压缩与索引技术。
+&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了自研的 Searchable Compression，替代了 RocksDB 原有的数据压缩与索引技术。
 
 &emsp;&emsp;Searchable Compression 是 Terark 独立研发的高性能数据引擎技术簇统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
 
@@ -51,7 +51,7 @@
 
   - 更低的内存占用率 ( 对压缩文件使用 mmap, 没有双缓存问题 )
 
-&emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的真实运行测试。
+&emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的实际测试。
 
 <hr/>
 
@@ -122,7 +122,7 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 SATA SSD 上，不同可用内存下的 CPU 对 QPS 的贡献 : 
+在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg />
 
@@ -142,7 +142,7 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 NVME SSD 上，不同可用内存下的 CPU 对 QPS 的贡献 : 
+在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg />
 
@@ -150,14 +150,14 @@ allow-mmap|Yes|No
 
 ### 结果解读
 
-&emsp;&emsp;如上文的 Pika 简介中所述，Pika 上层的设计仅仅是轻薄的壳层，极大限度上减少了内核与壳层交互过程中的中间开销，使数据引擎更能发挥出本身的实力与素质，在系统层面上发挥出更好的性能。
+&emsp;&emsp;从上面的测试结果中我们不难看出，在资源占用上，TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存，却能提供比原版 Pika 更高的 QPS，而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中，这种节省资源的同时还能提高效能的作用不言自明。
 
-&emsp;&emsp;在内存有限，数据量大于内存容量的情况下，即大部分的实际工况中，Pika on TerarkDB 的性能远高于原版，而当我们将 Block-Size 调为 16KB 后 (默认为 4KB)，这一差距体现的更加明显。同时我们注意到在 Block-Size 扩大为 16KB 之后，原版 Pika 在可用内存为 40GB 时存在一个诡异的 QPS 下降，我们推断这是由于 RocksDB 内部调度的原因，而非 Pika 本身的问题。
+&emsp;&emsp;具体而言，在内存有限，数据量大于内存容量的情况下，即大部分的实际工况中，Pika on TerarkDB 的性能远高于原版，而当我们将 Block-Size 调为 16KB 后 (默认为 4KB)，这一差距体现的更加明显。需要特别说明的是，在 SATA SSD 的 IO 占据很高时，CPU 会有大量的废操作，导致 CPU 占用率不能精确的测出。
 
-&emsp;&emsp;造成这种性能差距的原因其实很简单，在大部分的实际工况中，TerarkDB 的独有技术可以有效提高内存与 IO 效能，自然好于原版 Pika ；而在内存可以肆意使用时，原版 Pika 可以将数据全部缓冲至内存，平均 QPS 有了显著的提高。 但与 TerarkDB 相比， 仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
+&emsp;&emsp;造成这种性能差距的原因其实很简单，在大部分的实际工况中，TerarkDB 的独有技术可以有效提高内存与 IO 效能，自然好于原版 Pika；而在内存可以肆意使用时，原版 Pika 可以将数据全部缓冲至内存，平均 QPS 有了显著的提高。但与 TerarkDB 相比，仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
 
-&emsp;&emsp;而在资源占用上，TerarkDB 的优势十分明显。仅仅占用了原版 Pika 约五分之一的内存，却能提供比原版 Pika 更高的 QPS，而每 GB 内存所贡献的 QPS 更是原版的数倍。在实际工况中，这种节省资源的同时还能提高效能的作用不言自明。
+&emsp;&emsp;另一方面，正如前文 Pika 简介中所述，Pika 上层的设计仅仅是轻薄的壳层，极大限度上减少了内核与壳层交互过程中的中间开销，使数据引擎更能发挥出本身的实力与素质，在系统层面上发挥出更好的性能。
 
-&emsp;&emsp;但即使是 Pika 这样轻薄的壳层，也会有一些性能损失，这使得 Terark 引擎并未发挥出完全的性能，通过我们之前所做的测试得到的结果，可以得知 Terark 引擎拥有着高达 1300000 QPS 的随机访问性能。 
+&emsp;&emsp;但即使是 Pika 这样轻薄的壳层，也会有一些性能损失，这使得 Terark 引擎并未发挥出完全的性能，通过我们之前测试所得到的结果，可以得知 Terark 引擎拥有着高达 1300000 QPS 的随机访问性能。 
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力，是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样，TerarkDB 能够在实际工作场景中节省资源与成本的同时，展现出卓越的性能。
