@@ -99,13 +99,13 @@ allow-mmap|Yes|No
 
 数据落盘后与不限内存运行时的储存资源占用状况 :
 
-<img src=images/pika_on_terarkdb/storage_and_ram.png width=83% height="" />
+<img src=images/pika_on_terarkdb/storage_and_ram.png />
 
 <hr/>
 
 不限内存运行时，每 GB 内存对 QPS 的贡献量：
 
-<img src=images/pika_on_terarkdb/ram_contribute.png width=70% height="" />
+<img src=images/pika_on_terarkdb/ram_contribute.png />
 
 <hr/>
 
