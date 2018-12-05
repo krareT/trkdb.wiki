@@ -125,7 +125,8 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
+在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
+* 监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU *
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.png />
 
@@ -145,7 +146,8 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
+在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
+* 监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU *
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.png />
 
