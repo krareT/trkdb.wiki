@@ -2,7 +2,7 @@
 
 ### Pika 简介
 
-&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对大容量数据的问题，另外，Pika 还支持全同步和部分同步的主从机制，从而提供了更好的性能。
+&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对数据尺寸超过内存容量的问题，此外，Pika 还支持全同步和部分同步的主从机制，从而提供了更好的性能。
 
 &emsp;&emsp;Pika 的架构图如下 _（摘自 Pika 官方）_：
 
@@ -99,13 +99,13 @@ allow-mmap|Yes|No
 
 数据落盘后与不限内存运行时的储存资源占用状况 :
 
-<img src=images/pika_on_terarkdb/disk_memory.png width=83% height="" />
+<img src=images/pika_on_terarkdb/storage_and_ram.png width=83% height="" />
 
 <hr/>
 
 不限内存运行时，每 GB 内存对 QPS 的贡献量：
 
-<img src=images/pika_on_terarkdb/qps_per_gb.png width=70% height="" />
+<img src=images/pika_on_terarkdb/ram_contribute.png width=70% height="" />
 
 <hr/>
 
@@ -115,19 +115,19 @@ allow-mmap|Yes|No
 
 在 SATA SSD 上，不同可用内存下的平均 QPS :
 
-<img src=images/pika_on_terarkdb/qps_on_sata.svg />
+<img src=images/pika_on_terarkdb/qps_on_sata.png />
 
 <hr/>
 
 在 SATA SSD 上，不同可用内存下的 CPU 占用情况 : 
 
-<img src=images/pika_on_terarkdb/cpu_usage_on_sata.svg />
+<img src=images/pika_on_terarkdb/cpu_usage_on_sata.png />
 
 <hr/>
 
 在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
 
-<img src=images/pika_on_terarkdb/cpu_contribute_on_sata.svg />
+<img src=images/pika_on_terarkdb/cpu_contribute_on_sata.png />
 
 <hr/>
 
@@ -135,19 +135,19 @@ allow-mmap|Yes|No
 
 在 NVME SSD 上，不同可用内存下的平均 QPS :
 
-<img src=images/pika_on_terarkdb/qps_on_nvme.svg />
+<img src=images/pika_on_terarkdb/qps_on_nvme.png />
 
 <hr/>
 
 在 NVME SSD 上，不同可用内存下的 CPU 占用情况 : 
 
-<img src=images/pika_on_terarkdb/cpu_usage_on_nvme.svg />
+<img src=images/pika_on_terarkdb/cpu_usage_on_nvme.png />
 
 <hr/>
 
 在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : 
 
-<img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.svg />
+<img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.png />
 
 <hr/>
 
