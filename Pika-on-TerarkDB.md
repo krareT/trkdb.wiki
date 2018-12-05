@@ -116,7 +116,7 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 SATA SSD 上，不同可用内存下的 CPU 占用情况 : 
+在 SATA SSD 上，不同可用内存下的 CPU 占用百分比（top 命令）: 
 
 <img src=images/pika_on_terarkdb/cpu_usage_on_sata.png />
 
@@ -137,7 +137,7 @@ allow-mmap|Yes|No
 
 <hr/>
 
-在 NVME SSD 上，不同可用内存下的 CPU 占用情况 : 
+在 NVME SSD 上，不同可用内存下的 CPU 占用百分比（top 命令）: 
 
 <img src=images/pika_on_terarkdb/cpu_usage_on_nvme.png />
 
