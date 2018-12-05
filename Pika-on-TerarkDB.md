@@ -46,12 +46,9 @@
 
 &emsp;&emsp; 这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时，还能以单条数据为级别对压缩数据进行索引。正是这种单条索引的方式，使得随机读取的性能大大增强，且不会出现传统块压缩方法在解压某个数据块中的单条或少数几条数据时被迫要解压整个数据块，而白白浪费了计算力和内存的情况。与之相反，在实际运行时，TerarkDB 内存中的数据密度显著提高，致使需求的内存减少，同时也得益于此，变相减少了 IO 压力，进一步提高了系统性能。
 
-- 总结下来，TerarkDB 达到的效果 :
-
+总结下来，TerarkDB 达到的效果 :
   - 更高的随机读性能 ( QPS 更高 )
-
   - 更高的数据压缩率 ( 磁盘文件更小 )
-
   - 更低的内存占用率 ( 对压缩文件使用 mmap, 没有双缓存问题 )
 
 &emsp;&emsp;接下来我们不妨来看看 Pika 在 RocksDB 和 TerarkDB 上的实际测试。
@@ -126,7 +123,7 @@ allow-mmap|Yes|No
 <hr/>
 
 在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
-* 监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU *
+ - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.png />
 
@@ -147,7 +144,7 @@ allow-mmap|Yes|No
 <hr/>
 
 在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
-* 监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU *
+  - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.png />
 
