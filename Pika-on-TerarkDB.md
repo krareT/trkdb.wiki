@@ -31,9 +31,9 @@
 
 ### TerarkDB 简介
 
-&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了自研的 Searchable Compression，替代了 RocksDB 原有的数据压缩与索引技术。
+&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了自研的可检索压缩算法，替代了 RocksDB 原有的数据压缩与索引技术。
 
-&emsp;&emsp;Searchable Compression 是 Terark 独立研发的高性能数据引擎技术簇统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
+&emsp;&emsp;可检索压缩算法是 Terark 独立研发的高性能数据引擎技术簇统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
 
 - 摒弃了传统块压缩方法，使用全局压缩
 
@@ -161,4 +161,4 @@ allow-mmap|Yes|No
 
 &emsp;&emsp;另一方面，正如前文所述，Pika 上层的设计仅仅是轻薄的壳层，极大限度上减少了内核与壳层交互过程中的开销，使数据引擎更能发挥出本身的实力与素质，在系统层面上发挥出更好的性能。但即使是 Pika 这样轻薄的壳层，也会有不少性能损失，这使得 TerarkDB 引擎并未发挥出完全的性能，实际上，使用维基百科这个数据集，在针对 TerarkDB 引擎的性能测试中，只需要 24G 内存，随机读 QPS 就达到了 **137万**！ 
 
-&emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力，是 Terark 研发团队对 Searchable Compression 这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样，TerarkDB 能够在实际工作场景中节省资源与成本的同时，展现出卓越的性能。
+&emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力，是 Terark 研发团队对可检索压缩算法这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样，TerarkDB 能够在实际工作场景中节省资源与成本的同时，展现出卓越的性能。
