@@ -33,7 +33,7 @@
 
 &emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了自研的可检索压缩算法，替代了 RocksDB 原有的数据压缩与索引技术。
 
-&emsp;&emsp;可检索压缩算法是 Terark 独立研发的高性能数据引擎技术簇统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
+&emsp;&emsp;可检索压缩算法是 Terark 独立研发的高性能数据引擎技术簇的统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
 
 - 摒弃了传统块压缩方法，使用全局压缩
 
