@@ -1,8 +1,8 @@
-## Pika on TerarkDB
+## TerarkDB 能把 Pika 顶到多高
 
 ### Pika 简介
 
-&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对数据尺寸超过内存容量的问题，此外，Pika 还支持全同步和部分同步的主从机制，以提供了更好的性能。
+&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对数据尺寸超过内存容量的问题，此外，Pika 还支持全同步和部分同步的主从机制，以提供更好的性能。
 
 &emsp;&emsp;Pika 的架构图如下 _（摘自 Pika 官方）_：
 
