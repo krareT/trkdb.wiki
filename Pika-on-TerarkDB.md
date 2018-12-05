@@ -20,9 +20,12 @@
 
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
-&emsp;&emsp;简要的解释一下图中表示的架构 : 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。从内存的组织形式上来看，ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行 IO 交互；从逻辑的组织形式上来看，VersionStorage 将物理储存中的 SST File 组织成 LSM Tree，用以提升系统的读写性能。这两种组织形式通过 RocksDB 的内部组件进行整合，使其逻辑得以自洽，从而将其组成一个逻辑完整可用的储存系统。
+&emsp;&emsp;简要的解释一下图中表示的架构 : 
+1. 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。
+2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行 IO 交互；
+3. 磁盘文件的组织形式：VersionStorage 将物理储存中的 SST File 组织成 LSM Tree。
 
-&emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法，虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能，但它也有瑕疵。
+&emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法，虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能，但它也有一些不足。
 
 <hr/>
 
