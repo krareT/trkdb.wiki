@@ -21,7 +21,7 @@
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
 &emsp;&emsp;简要的解释一下图中表示的架构 : 
-1. 对于 RocksDB 的每个 DBImpl 实例中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。
+1. 对于 RocksDB 的每个 DBImpl 实例，其中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。
 2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行 IO 交互；
 3. 磁盘文件的组织形式：VersionStorage 将物理储存中的 SST File 组织成 LSM Tree。
 
