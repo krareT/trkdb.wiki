@@ -137,6 +137,7 @@ use-mmap|Yes|No
 
 在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
  - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
+ - _SATA SSD 的性能较差，当 IO 压力较高时，QPS 急剧下降，CPU 用量很低，此时 CPU 用量存在“测量结果偏低”的问题_
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.png />
 
@@ -157,7 +158,8 @@ use-mmap|Yes|No
 <hr/>
 
 在 NVME SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
-  - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
+ - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
+ - _NVMe SSD 的性能很高，当 IO 压力较高时，QPS 仍然比较高，未观察到 CPU 用量的“测不准”问题_
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_nvme.png />
 
