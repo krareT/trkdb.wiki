@@ -45,7 +45,7 @@
 
 &emsp;&emsp;_CO-Index 和 PA-Zip 包含多种不同的算法：从常见的压缩算法，基本的索引结构，到使用了复杂的指令级优化的 Succinct 技术，Nested Succinct Trie 及其衍生结构等等，这些精心设计算法与数据结构聚合成一种强大的数据引擎支撑组件，可以承载不同工况下的复杂的高性能数据压缩与索引需求。_
 
-&emsp;&emsp;这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时，CO-Index 和 PA-Zip 访问数据的粒度还能精确到单条数据。正是这种独创的思路，使得随机读取的性能大大增强，彻底消除了传统块压缩方法的缺陷_（只需要一条数据，却被迫要解压整个压缩的数据块，白白浪费了 CPU 和内存）_。与之相反，在实际运行时，TerarkDB 内存中的数据密度显著提高，大大减小了内存需求，从而间接减小了 IO 压力，进一步提高了系统性能。
+&emsp;&emsp;这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时，CO-Index 和 PA-Zip 访问数据的粒度还能精确到单条数据。正是这种独创的思路，使得随机读取的性能大大增强，彻底消除了传统块压缩方法的缺陷（只需要一条数据，却被迫要解压整个压缩的数据块，白白浪费了 CPU 和内存）。与之相反，在实际运行时，TerarkDB 内存中的数据密度显著提高，大大减小了内存需求，从而间接减小了 IO 压力，进一步提高了系统性能。
 
 总结下来，TerarkDB 达到的效果 :
   - 更高的随机读性能 ( QPS 更高 )
@@ -63,7 +63,8 @@
 <table border="0">
 <tr><th align="right">CPU</th><td align="left">Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz x2 (共 16 核 32 线程)</td></tr>
 <tr><th align="right">内存</th><td align="left">Samsumg 16G @ 1866 MHz x12 (共 192 GB)</td></tr>
-<tr><th align="right">硬盘</th><td align="left">INTEL SSDSC2BP480G4 IOPS 89000 (480 GB SSD)</td></tr>
+<tr><th align="right">SATA SSD</th><td align="left">INTEL SSDSC2BP480G4 IOPS 89000 (480 GB)</td></tr>
+<tr><th align="right">NVMe SSD</th><td align="left">Samsung 970 pro IOPS 550000 (1 TB)</td></tr>
 <tr><th align="right">操作系统</th><td align="left">CentOS Linux release 7.3.1611 (Core)</td></tr>
 </table>
 
@@ -90,10 +91,10 @@ use-mmap|Yes|No
 
 &emsp;&emsp;redis-benchmark 是 redis 的标准性能测试工具，但它是通过生成随机数据的方法进行测试，无法反映现实世界的真实场景。所以，为了更好地贴近现实世界的真实场景，我们使用 redis 官方的 hiredis 库编写了专门的测试程序：
 1. 加载用户提供的数据(KeyValue)文件，写入 pika
-  - 这个数据我们选择了数据量较大的英文维基百科（109G）
+   - 这个数据我们选择了数据量较大的英文维基百科（109G）
 2. 持续读取用户提供的 Key 文件，用 batch=100 个 get 的方式去访问 pika
-  - 把维基百科中的 Key 提取出来，并进行 shuffle （Linux shuff 命令），达到均匀分布的随机效果
-  - 均匀分布的随机测试相当于工作集是整个数据库，而现实场景中往往会有热数据，所以这是一个比现实场景**更加严苛**的测试
+   - 把维基百科中的 Key 提取出来，并进行 shuffle （Linux shuff 命令），达到均匀分布的随机效果
+   - 均匀分布的随机测试相当于工作集是整个数据库，而现实场景中往往会有热数据，所以这是一个比现实场景**更加严苛**的测试
 
 &emsp;&emsp;由此，我们得到了以下测试结果：
 
