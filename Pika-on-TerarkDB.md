@@ -108,7 +108,7 @@ use-mmap|Yes|No
 
 <hr/>
 
-不限内存运行时，每 GB 内存对 QPS 的贡献量：
+不限内存运行，并且完成数据库预热再观察性能，Terark Pika 和 Official Pika 的 QPS 都达到了相近的上限（约 40万），然而，如果衡量每 GB 内存对 QPS 的贡献量，就得到了下面这个结果：
 
 <img src=images/pika_on_terarkdb/ram_contribute.png />
 
