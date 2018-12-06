@@ -18,7 +18,7 @@
 
 ### RocksDB 简介
 
-&emsp;&emsp;RocksDB 作为一个继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来存储数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
+&emsp;&emsp;RocksDB 作为一个继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来存储数据，同时允许高度灵活的配置，从而可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
