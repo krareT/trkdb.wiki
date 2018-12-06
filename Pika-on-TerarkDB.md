@@ -83,7 +83,7 @@ thread-num|24|24
 write-buffer-size|2 GB|64 MB
 block-cache-size|不需要|可用内存的一半
 target-file-size-base|10 GB|64 MB|
-allow-mmap|Yes|No
+use-mmap|Yes|No
 其余配置|默认|默认
 
 #### 测试方法
