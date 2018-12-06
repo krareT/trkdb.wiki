@@ -10,7 +10,7 @@
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
-&emsp;&emsp;如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将存储于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议与 Client 进行交互。
+&emsp;&emsp;如图所示，Pika 使用 **Blackwidow** 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，该壳层则是通过 Redis 协议与 Client 进行交互。（_**Blackwidow** 是一个独立的 git repo，可以被看做一个“存储引擎”，将存储在 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)_）
 
 &emsp;&emsp;显然，作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
