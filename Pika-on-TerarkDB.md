@@ -40,8 +40,8 @@
 
 - 全局压缩的压缩率远高于块压缩
 - 在 KeyValue 数据库模型中，我们把可检索压缩算法分为两类：
-  1. 对 Key 使用具有快速搜索能力的 **CO-Index** (**C**ompressed **O**rdered **Index**)
-  2. 对 Value 使用具有定点访问能力的 **PA-Zip** (**P**oint **A**ccessible **Zip**)
+  - 对 Key 使用具有快速搜索能力的 **CO-Index** (**C**ompressed **O**rdered **Index**)
+  - 对 Value 使用具有定点访问能力的 **PA-Zip** (**P**oint **A**ccessible **Zip**)
 
 &emsp;&emsp;_CO-Index 和 PA-Zip 包含多种不同的算法：从常见的压缩算法，基本的索引结构，到使用了复杂的指令级优化的 Succinct 技术，Nested Succinct Trie 及其衍生结构等等，这些精心设计算法与数据结构聚合成一种强大的数据引擎支撑组件，可以承载不同工况下的复杂的高性能数据压缩与索引需求。_
 
