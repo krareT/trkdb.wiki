@@ -113,7 +113,7 @@ use-mmap|Yes|No
 
 <hr/>
 
-不限内存运行，并且完成数据库预热后（所有数据都加载进内存）再观察性能，Terark Pika 和 Official Pika 的 QPS 都达到了相近的上限（约 40万），然而，如果衡量每 GB 内存对 QPS 的贡献量，就得到了下面这个结果：
+不限内存运行，并且完成数据库预热后（所有数据都加载进内存）再观察性能，Terark Pika 和 Official Pika 的 QPS 都达到了相近的上限（约 40万），然而，如果衡量每 GB 内存对 QPS 的贡献量，就得到了下面这个结果（根据上图计算，Official Pika 不计 OSCache）：
 
 <img src=images/pika_on_terarkdb/ram_contribute.png />
 
