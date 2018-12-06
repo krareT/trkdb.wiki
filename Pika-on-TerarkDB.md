@@ -137,7 +137,7 @@ use-mmap|Yes|No
 
 在 SATA SSD 上，不同可用内存下的，平均每个 CPU 提供的 QPS : <br/>
  - _监控(例如 top 命令)中每 100% 的 CPU 视为一个 CPU_
- - _SATA SSD 的性能较差，当 IO 压力较高时，QPS 急剧下降，CPU 用量很低，此时 CPU 用量存在“测量结果偏低”的问题_
+ - _SATA SSD 的性能较差，当 IO 压力较高时，系统产生剧烈的抖动，QPS 急剧下降，CPU 用量很低，此时 CPU 用量存在“测量结果偏低”的问题，表现出来的就是平均每个 CPU 提供的 QPS 明显高于预期_
 
 <img src=images/pika_on_terarkdb/cpu_contribute_on_sata.png />
 
