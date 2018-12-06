@@ -102,7 +102,7 @@ use-mmap|Yes|No
 
 #### 总体情况
 
-数据落盘后与不限内存运行时的存储资源占用状况 :
+数据**落盘尺寸**与**不限内存**运行时的存储资源占用:
 
 <img src=images/pika_on_terarkdb/storage_and_ram.png />
 
