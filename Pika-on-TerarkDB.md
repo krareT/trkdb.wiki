@@ -103,14 +103,13 @@ use-mmap|Yes|No
 #### 总体情况
 
 数据**落盘尺寸**与**不限内存**运行时的存储资源占用:
+<img src=images/pika_on_terarkdb/storage_and_ram.png />
 * 在这里，Official Pika（使用原版 RocksDB）的内存占用已经去除了操作系统缓存占用，因为数据全部加载进内存之后就不需要再访问操作系统 Cache
 * 在真实世界中，数据不可能全部放进内存，操作系统缓存(OSCache)占用必不可少，除非使用 DirectIO
   * 这就是我们常说的**双缓存**问题：DBCache 与 OSCache
   * 如果计算**双缓存**的总量，不限内存时 Official Pika 的内存用量就是 180GB
 * 一般情况下数据库对 DBCache 和 OSCache 的推荐配置是 50:50
 * 随后在限制内存用量的测试中，我们均使用 50:50 的推荐配置
-
-<img src=images/pika_on_terarkdb/storage_and_ram.png />
 
 <hr/>
 
