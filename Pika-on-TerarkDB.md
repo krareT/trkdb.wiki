@@ -18,7 +18,7 @@
 
 ### RocksDB 简介
 
-&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来存储数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
+&emsp;&emsp;RocksDB 作为一个继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来存储数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
@@ -27,7 +27,7 @@
 2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable MemTables 组成了数据的内存形式；
 3. 磁盘文件的组织形式：VersionStorage 将物理存储中的 SST File 组织成 LSM Tree。
 
-&emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法，虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能，但它也有一些不足。
+&emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 对 LSM Tree 结构的实现，相比 B-Tree，大大提高了随机写的性能。
 
 <hr/>
 
