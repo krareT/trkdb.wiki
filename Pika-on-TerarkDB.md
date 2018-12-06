@@ -2,13 +2,13 @@
 
 ### Pika 简介
 
-&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 储存系统。解决了 Redis 无法应对数据尺寸超过内存容量的问题，此外，Pika 还支持全同步和部分同步的主从机制，以提供更好的性能。
+&emsp;&emsp;Pika 是一个支持持久化大容量存储的类 Redis 存储系统。解决了 Redis 无法应对数据尺寸超过内存容量的问题，此外，Pika 还支持全同步和部分同步的主从机制，以提供更好的性能。
 
 &emsp;&emsp;Pika 的架构图如下 _（摘自 Pika 官方）_：
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
-&emsp;&emsp;正如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将储存于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议来与外界进行交互。
+&emsp;&emsp;正如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将存储于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议来与外界进行交互。
 
 &emsp;&emsp;显然，作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
@@ -16,14 +16,14 @@
 
 ### RocksDB 简介
 
-&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来储存数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
+&emsp;&emsp;RocksDB 作为一种继承了 LevelDB 衣钵的 key-value 数据库，使用和 LevelDB 一样的 LSM Tree（Log Structured Merge Trees）来存储数据，同时允许高度灵活的配置使得其可以应对各种不同的应用场景与需求。我们不妨也看看 RocksDB 的架构设计 :
 
 ![](images/pika_on_terarkdb/rocksdb_constructure_color.png)
 
 &emsp;&emsp;简要的解释一下图中表示的架构 : 
 1. 对于 RocksDB 的每个 DBImpl 实例，其中都存在唯一的 Wal Log 和 Manifest，供所有 ColumnFamily 共享。
-2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的实质储存形式，在调控逻辑的管控下与外界物理储存进行 IO 交互；
-3. 磁盘文件的组织形式：VersionStorage 将物理储存中的 SST File 组织成 LSM Tree。
+2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable Memtables 组成了数据的内存形式，在调控逻辑的管控下与外界物理存储设备进行 IO 交互；
+3. 磁盘文件的组织形式：VersionStorage 将物理存储中的 SST File 组织成 LSM Tree。
 
 &emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 为了实现 LSM Tree 结构本身的一种具体实现方法，虽然 LSM Tree 配合 block compression 较传统的 B-Tree 结构提高了不少的性能，但它也有一些不足。
 
