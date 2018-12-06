@@ -27,8 +27,6 @@
 2. 内存数据的组织形式：ColumnFamily 及其御下的所有 MemTable 和 Immutable MemTables 组成了数据的内存形式；
 3. 磁盘文件的组织形式：VersionStorage 将物理存储中的 SST File 组织成 LSM Tree。
 
-&emsp;&emsp;本质上，所有的 ColumnFamily 是 VersionStorage 的中间件，是 RocksDB 对 LSM Tree 结构的实现，相比 B-Tree，大大提高了随机写的性能。
-
 <hr/>
 
 ### TerarkDB 简介
