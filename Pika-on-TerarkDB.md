@@ -1,4 +1,4 @@
-## TerarkDB 能把 Pika 顶到多高
+## TerarkDB 能把 Pika 顶到多高的性能
 
 ### Pika 简介
 
@@ -8,7 +8,7 @@
 
 <img src=images/pika_on_terarkdb/pika_constructrue.png width="70%" height="70%" />
 
-&emsp;&emsp;正如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将存储于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议来与外界进行交互。
+&emsp;&emsp;如图中所示，Pika 使用 Blackwidow 桥接了一个轻薄的壳层 Pika Process Layer 和 RocksDB 这一核心数据库，通过 Blackwidow 将存储于 RocksDB 中的 key-value 形式的数据封装成 Redis 格式的数据结构(Strings, Hash, List, Set, ZSet)，而壳层则是通过 Redis 协议与 Client 进行交互。
 
 &emsp;&emsp;显然，作为数据库核心的 RocksDB 是影响整个系统性能的最大因子。
 
@@ -31,7 +31,7 @@
 
 ### TerarkDB 简介
 
-&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了自研的可检索压缩算法，替代了 RocksDB 原有的数据压缩与索引技术。
+&emsp;&emsp;TerarkDB 是我们修改版的 RocksDB，包括了完全开源的 Terark RocksDB 和 部分依赖私有库的 Terark-Zip-RocksDB。 在兼容 RocksDB API 的同时，TerarkDB 使用了独创的可检索压缩算法，替代了 RocksDB 原有的数据压缩与索引算法。
 
 &emsp;&emsp;可检索压缩算法是 Terark 独创的高性能数据引擎技术簇的统称，其核心意义在于直接在压缩的数据上执行搜索和访问，具体而言 :
 
@@ -45,7 +45,7 @@
 
 &emsp;&emsp;_CO-Index 和 PA-Zip 包含多种不同的算法：从常见的压缩算法，基本的索引结构，到使用了复杂的指令级优化的 Succinct 技术，Nested Succinct Trie 及其衍生结构等等，这些精心设计算法与数据结构聚合成一种强大的数据引擎支撑组件，可以承载不同工况下的复杂的高性能数据压缩与索引需求。_
 
-&emsp;&emsp;这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时，CO-Index 和 PA-Zip 访问数据的粒度还能精确到单条数据。正是这种独创的思路，使得随机读取的性能大大增强，彻底消除了传统块压缩方法的缺陷（只需要一条数据，却被迫要解压整个压缩的数据块，白白浪费了 CPU 和内存）。与之相反，在实际运行时，TerarkDB 内存中的数据密度显著提高，大大减小了内存需求，从而间接减小了 IO 压力，进一步提高了系统性能。
+&emsp;&emsp;这些技术使得 TerarkDB 能够在拥有极高数据压缩率的同时，访问数据的粒度还能精确到单条数据。正是这种独创的思路，大大提升了随机读取的性能，彻底消除了传统块块压缩的缺陷（只需要一条数据，却被迫要解压整个压缩的数据块，白白浪费了 CPU 和内存）。与块压缩相反，在实际运行时，TerarkDB 内存中的数据密度显著提高，大大减小了内存需求，从而间接减小了 IO 压力，进一步提高了系统性能。
 
 总结下来，TerarkDB 达到的效果 :
   - 更高的随机读性能 ( QPS 更高 )
@@ -113,7 +113,7 @@ use-mmap|Yes|No
 
 <hr/>
 
-不限内存运行，并且完成数据库预热（所有数据都加载进内存）再观察性能，Terark Pika 和 Official Pika 的 QPS 都达到了相近的上限（约 40万），然而，如果衡量每 GB 内存对 QPS 的贡献量，就得到了下面这个结果：
+不限内存运行，并且完成数据库预热后（所有数据都加载进内存）再观察性能，Terark Pika 和 Official Pika 的 QPS 都达到了相近的上限（约 40万），然而，如果衡量每 GB 内存对 QPS 的贡献量，就得到了下面这个结果：
 
 <img src=images/pika_on_terarkdb/ram_contribute.png />
 
@@ -173,6 +173,6 @@ use-mmap|Yes|No
 
 &emsp;&emsp;造成这种性能差距的原因其实很简单，在大部分的实际工况中，TerarkDB 的独有技术可以有效提高内存与 IO 效能，自然好于原版 Pika；而在内存可以肆意使用时，原版 Pika 可以将数据全部缓冲至内存，平均 QPS 有了显著的提高。但与 TerarkDB 相比，仍旧是 TerarkDB 凭借独有的算法与技术得以略胜一筹。
 
-&emsp;&emsp;另一方面，正如前文所述，Pika 上层的设计仅仅是轻薄的壳层，极大限度上减少了内核与壳层交互过程中的开销，使数据引擎更能发挥出本身的实力与素质，在系统层面上发挥出更好的性能。但即使是 Pika 这样轻薄的壳层，也会有不少性能损失，这使得 TerarkDB 引擎并未发挥出完全的性能，实际上，使用维基百科这个数据集，在针对 TerarkDB 引擎的性能测试中，只需要 24G 内存，随机读 QPS 就达到了 **137万**！ 
+&emsp;&emsp;另一方面，正如前文所述，Pika 上层的设计仅仅是轻薄的壳层，极大限度上减少了内核与壳层交互过程中的开销，使数据引擎更能发挥出本身的实力与素质，从而表现出更好的综合性能。但即使是 Pika 这样轻薄的壳层，也会有相当的性能损失，这使得 TerarkDB 引擎并未发挥出完全的性能，实际上，使用维基百科这个数据集，在针对 TerarkDB 引擎的性能测试中，只需要 24G 内存，随机读 QPS 就达到了 **137万**！ 
 
 &emsp;&emsp;重剑无锋，大巧不工。 TerarkDB 卓越的性能背后是 Terark 团队为了追求极致性能而付出的不懈努力，是 Terark 研发团队对可检索压缩算法这一核心技术簇的不断精研与打磨。而结果也恰如测试所表现出来的一样，TerarkDB 能够在实际工作场景中节省资源与成本的同时，展现出卓越的性能。
