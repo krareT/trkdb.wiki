@@ -114,7 +114,14 @@
 1. 需要 Reader Token，也需要 Writer Token
 1. 不能 realloc
 
-在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降，这应该是因为我们的 MemPool 没有 Thread Cache，从而多个线程同时写造成 CPU Cache 广播风暴……
+在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降，这应该是因为我们的 MemPool 没有 Thread Cache，从而多个线程同时写造成假共享，引发 CPU Cache 广播风暴……
+
+## 额外红利 & 将来的进一步提升
+1. 对 NVM（例如 Intel Optane DIMM）非常友好，每次插入最多修改三个 NVM 内存块！
+   * 元数据（结点数、条目数等计数器、空闲表）可以放入 DRAM
+1. 实现带有 Thread Cache 的 MemPool，以便更好地支持 MultiWriteMultiRead
+   * 多线程插入时发生冲突是极小概率事件
+   * 但是如果 MemPool 没有 Thread Cache，并发插入时，多个 CPU 申请的内存地址会紧挨在一起，造成假共享（False Sharing），引发 CPU Cache 广播风暴……
 
 ## 实测性能
 我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
