@@ -49,7 +49,7 @@
 
 **Access Token** 包含 **Reader Token** 和 **Writer Token**，它表示，每个 Token 可以通过某种方式持有对一些结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
 
-严格讲，只有 Access Token 是必须的：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
+严格讲，只有 Reader Token 是必须的：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
 1. 每个结点都有 256 个孩子结点的指针，NULL 指针表示该孩子不存在
 1. 修改指针是原子操作，所以我们可以原子性地在父节点中修改一个指向孩子结点的指针
 
