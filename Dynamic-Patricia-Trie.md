@@ -63,7 +63,7 @@
 1. Patricia Trie 保持一个版本计数器，每次写操作会使版本计数器加 1
 1. Token 构造时拷贝 Trie 版本计数器的当前值
 1. 所有 Token 通过循环双链表连接，新 Token 放入表尾，表头 Token 版本计数器最小
-1. Token 可以 update，update 时把该 Token 移动到 List 尾部
+1. Token 可以 update，update 时把该 Token 移动到 List 尾部并更新版本计数器
 1. 被 Copy On Write 的 Trie 结点放入 LazyFreeQueue，每个 Queue 元素 = (nodePtr, version)
 ```c++
     // 伪代码，省略加锁、延迟删除等具体细节
