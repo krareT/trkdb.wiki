@@ -100,7 +100,7 @@
 因为写操作不需要加锁，所以写性能可以达到极致，实测和 SingleThread 几乎相同。
 
 ### 4: OneWritePerSubTrie
-多个 SubTrie 共用一个内存池，对没有 SubTrie，可以有一个写线程，多个读线程
+多个 SubTrie 共用一个内存池，对每个 SubTrie，可以有一个写线程，多个读线程
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，但不需要 Writer Token
    * 每个 SubTrie 拥有自己的 Reader Token List，从而减小 List 锁冲突
