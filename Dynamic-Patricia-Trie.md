@@ -92,7 +92,7 @@
 
 ### 3: OneWriteMultiRead
 一个写线程，多个读线程
-1. 写线程分配内存时不需要加锁，甚至连连 Lock Free 都不需要。
+1. 写线程分配内存时不需要加锁，甚至连连 Lock Free Atomic 都不需要。
 1. 需要 Reader Token，但不需要 Writer Token
 1. 不能 realloc，从而内存池的容量必须一开始就固定下来
    * 因为整个内存池中只有一大块内存，realloc 会导致整块内存被搬移到其它位置并释放原内存块，而其他线程可能正在读取原内存块。
