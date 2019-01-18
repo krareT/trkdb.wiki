@@ -1,0 +1,95 @@
+Patricia Trie
+Size @ 20000000
+Put Time Cost : 17.4684 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 220.485 sec.
+Get Throughput rate : 5.22707e+07 bytes/sec.
+Seek Time Cost : 285.217 sec.
+Seek Throughput rate : 4.04075e+07 bytes/sec.
+
+Patricia Trie 
+Size @ 30000000
+Put Time Cost : 26.6896 sec.Put Size : 960408082 bytes.Get Time Cost : 259.426 sec.Get Throughput rate : 4.44246e+07 bytes/sec.Seek Time Cost : 300.972 sec.Seek Throughput rate : 3.82923e+07 bytes/sec.
+
+Size @ 20000000
+Put Time Cost : 16.869 sec.Put Size : 640242279 bytes.Get Time Cost : 142.722 sec.Get Throughput rate : 5.38313e+07 bytes/sec.Seek Time Cost : 183.699 sec.Seek Throughput rate : 4.18232e+07 bytes/sec.
+
+Size @ 10000000
+Put Time Cost : 7.34033 sec. (6T) / 10.9048 sec. (4T)Put Size : 320129736 bytes.
+Get Time Cost : 62.9101 sec.Get Throughput rate : 6.10643e+07 bytes/sec.Seek Time Cost : 66.4327 sec.Seek Throughput rate : 5.78263e+07 bytes/sec.
+
+Size @ 20000000 ratio = 0.1
+Put Time Cost : 20.6468 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 241.817 sec.
+Get Throughput rate : 4.76597e+07 bytes/sec.
+Seek Time Cost : 269.245 sec.
+Seek Throughput rate : 4.28044e+07 bytes/sec.
+
+Size @ 20000000 ratio = 0.3
+Put Time Cost : 27.6849 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 216.198 sec.
+Get Throughput rate : 5.3307e+07 bytes/sec.
+Seek Time Cost : 253.629 sec.
+Seek Throughput rate : 4.544e+07 bytes/sec.
+
+Size @ 20000000 ratio = 0.5
+Put Time Cost : 30.6406 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 221.233 sec.
+Get Throughput rate : 5.20939e+07 bytes/sec.
+Seek Time Cost : 235.294 sec.
+Seek Throughput rate : 4.89808e+07 bytes/sec.
+
+Size @ 20000000 ratio = 0.7
+Put Time Cost : 41.9623 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 242.702 sec.
+Get Throughput rate : 4.74858e+07 bytes/sec.
+Seek Time Cost : 276.22 sec.
+Seek Throughput rate : 4.17236e+07 bytes/sec.
+
+Size @ 20000000 ratio = 1
+Put Time Cost : 51.6563 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 221.991 sec.
+Get Throughput rate : 5.19161e+07 bytes/sec.
+Seek Time Cost : 256.821 sec.
+Seek Throughput rate : 4.48753e+07 bytes/sec.
+
+Size @ 20000000 ratio = 2
+Put Time Cost : 177.7 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 226.471 sec.
+Get Throughput rate : 5.0889e+07 bytes/sec.
+Seek Time Cost : 263.504 sec.
+Seek Throughput rate : 4.37371e+07 bytes/sec.
+
+Size @ 20000000 1w5r
+
+Put Time Cost : 90.4074 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 65.5022 sec.
+Get Size : 480204041 bytes.
+
+SkipList
+Put Time Cost : 72.5806 sec.---------------------------415.5% of Patricia Trie
+Put Size : 960408082 bytes.
+Get Time Cost : 241.741 sec.---------------------------109.6% of Patricia Trie
+Get Throughput rate : 4.76746e+07 bytes/sec.
+Seek Time Cost : 245.627 sec.--------------------------86.1% of Patricia Trie
+Seek Throughput rate : 4.69203e+07 bytes/sec.
+
+ratio = 0.3
+Put Time Cost : 78.8466 sec.
+Put Size : 960408082 bytes.
+Get Time Cost : 236.899 sec.
+Get Throughput rate : 4.86491e+07 bytes/sec.
+Seek Time Cost : 252.509 sec.
+Seek Throughput rate : 4.56416e+07 bytes/sec.
+
+**Hence Patricia Trie's seek operation contains sub-operation with quantity of active tries, the seek throughput rate were being counted as average and documented, per se. 
+
+
+
