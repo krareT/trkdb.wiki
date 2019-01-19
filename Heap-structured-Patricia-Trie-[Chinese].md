@@ -11,6 +11,7 @@ Rocksdb 在执行写入时, 直接以 append 方式写到 log 文件以及 memta
 在这整个过程中 memtable 是承载数据的核心容器, 而 rocksdb 提供的多种原生 memtable 中最常用的就是 skiplist memtable. 顾名思义, 其底层实现就是有序的 skiplist. 所以本质上, 对于 rocksbd 来说写过程其实是写 WAL 日志和数据插入 skiplist 的过程. 纵然 skiplist 结构本身对于多线程较为友好, 但由于具体实现的限制, skiplist 对于高压写的支持并非想象中的那么友好. 
 
 我们不妨来看看多线程下, Skiplist 写入不同大小数据时的情况 :
+
 |Data Size|Threads|Writing Time Cost|Writing Throughput|
 |-|-|-|-|
 |320 MB| 6 | 30.12 Sec. | 10.63 MB/Sec. |
