@@ -6,7 +6,7 @@ Rocksdb 的写入流程继承自 Leveldb，由多个写线程组成一个 group�
 3. 增加了列簇的概念，使得相关的 key 可以储存在一起。
 4. 将 flush 与 compaction 分开由不同的线程池调度, 并使 flush 的优先级高于 compaction, 防止 stall.
 
-Rocksdb 在执行写入时, 直接以 append 方式写到 log 文件以及 memtable, 且不允许 memtable 插入失败, 因而十分快速。传统的 Rocksdb 每一个 column family 分别有一个 memtable 与 sst. 当某一coloumn family 内存中的 memory table 超过阈值时，就转换成 immute memtable 并创建新的memtable，而这些 immute memtable 由一系列的 memtable 组成，它们是只读的，可供查询，但不能更新数据。当 immute memtable 的数目超过设置的数值时，会触发flush，Rocksdb 会调度后台线程将多个memtable 合并后再 dump 到磁盘, 生成一个新的 sst 文件。
+Rocksdb 在执行写入时, 直接以 append 方式写到 log 文件以及 memtable, 且不允许 memtable 插入失败, 因而十分快速。传统的 Rocksdb 每一个 column family 分别有一组 memtable 与 sst. 当某一coloumn family 内存中的 memory table 超过阈值时，就转换成 immute memtable 并创建新的memtable，而这些 immute memtable 由一系列的 memtable 组成，它们是只读的，可供查询，但不能更新数据。当 immute memtable 的数目超过设置的数值时，会触发flush，Rocksdb 会调度后台线程将多个memtable 合并后再 dump 到磁盘, 生成一个新的 sst 文件。
 
 在这整个过程中 memtable 是承载数据的核心容器, 而 rocksdb 提供的多种原生 memtable 中最常用的就是 skiplist memtable. 顾名思义, 其底层实现就是有序的 skiplist. 所以本质上, 对于 rocksbd 来说写过程其实是写 WAL 日志和数据插入 skiplist 的过程. 纵然 skiplist 结构本身对于多线程较为友好, 但由于具体实现的限制, skiplist 对于高压写的支持并非想象中的那么友好. 
 
