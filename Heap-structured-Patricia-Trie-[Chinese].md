@@ -13,7 +13,7 @@ Rocksdb 在执行写入时, 直接以 append 方式写到 log 文件以及 memta
 我们不妨来看看多线程下, Skiplist 写入不同大小数据时的情况 :
 
 |Data Size|Threads|Writing Time Cost|Writing Throughput|
-|-|-|-|-|
+|-|-|-:|-:|
 |320 MB| 6 | 30.12 Sec. | 10.63 MB/Sec. |
 |640 MB| 6 | 72.88 Sec. | 8.78 MB/Sec. |
 |960 MB| 6 | 120.19 Sec. | 7.99 MB/Sec. |
