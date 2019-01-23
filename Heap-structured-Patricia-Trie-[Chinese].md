@@ -14,8 +14,8 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
 |-|-|-:|-:|
-|960 MB| 6 | 120.19 |  7.99 |
 |960 MB| 4 | 173.23 |  5.54 |
+|960 MB| 6 | 120.19 |  7.99 |
 
 究其原因，是 Insert 过程中，Skiplist 需要调用 O(lg(n)) 次比较器，其比较器本身的开销就已经不小，更不要提在每次插入操作时都要调用 O(lg(n)) 次的比较器所带来的总消耗。 
 
@@ -23,8 +23,8 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
 |-|-|-:|-:|
-|960 MB| 6 | 26.69 | 35.98 |
 |960 MB| 4 | 41.42 | 23.18 |
+|960 MB| 6 | 26.69 | 35.98 |
 
 从上面的数据不难看出，TerarkDB 以 RocksDB 原版 4 倍以上的速度完成了同样的高压并发写入任务。
 
