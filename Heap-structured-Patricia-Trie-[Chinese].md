@@ -51,7 +51,7 @@ Get 操作吞吐量的直观对比：
 
 需要特别指出的是，在这里 Patricia Trie Memtable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请阅读文章末尾的注释。
 
-而在多线程优化的部分，则主要使用 Thread Local Storage 的方法，有效降低了多线程协调的损耗。使得 Patricia Trie Memtable 能够有效地发挥出内部算法本身能力，从而达到在保证读操作的效率与原生 Skiplist Memtable 相近的情况下，写操作效率高出原生 Skiplist Memtable 四倍以上的优秀表现：
+而在多线程优化的部分，则主要使用 Thread Local Storage 的方法，有效降低了多线程协调的损耗。使得 Patricia Trie Memtable 能够有效地发挥出内部算法本身能力，从而达到在保证读操作的效率与原生 Skiplist Memtable 相近的情况下，写操作效率高出原生 Skiplist Memtable 四倍以上的优秀表现。在大量的测试后，我们得到了如下的数据：
 
 各操作效率的直观对比（以 Skiplist 效率为 1 计算）：
 
