@@ -85,7 +85,7 @@ Get 操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/eq_1.png)
 
-其中 vp，vs 分别是 Patricia Trie 与 Skiplist 的处理速度，tp，ts 分别是 Patricia Trie 与 Skiplist的运行时间。
+其中 vp，vs 分别是 Patricia Trie 与 Skiplist 的处理速度，tp，ts 分别是 Patricia Trie 与 Skiplist 的运行时间。
 
 显然，
 
