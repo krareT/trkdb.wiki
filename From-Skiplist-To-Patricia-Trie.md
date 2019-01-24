@@ -1,4 +1,4 @@
-# 如何优化高压写下的 Memtable
+# RocksDB MemTable: 从 SkipList 到 Patricia Trie
 
 众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 Memtable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。除此之外，RocksDB 在写入时也做了若干优化，主要包括 : 
 
@@ -8,9 +8,9 @@
 
 RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memtable，且不允许 Memtable 插入失败，故而十分快速。传统的 RocksDB 每一个 Column Family 分别有一组 Memtable 与 SST. 当某一个 Column Family 内存中的 memory table 超过阈值时，就转换成 Immute Memtable 并创建新的 Memtable，而这些 Immute Memtable 由一系列的 Memtable 组成，它们是只读的，可供查询，但不能更新数据。当 Immute Memtable 的数目超过设置的数值时，会触发 Flush，RocksDB 会调度后台线程将多个 Memtable 合并后再 Dump 到磁盘，生成一个新的 SST 文件。
 
-在这整个过程中，Memtable 是承载数据的核心容器，而 RocksDB 提供的多种原生 Memtable 中最常用的就是 Skiplist Memtable. 顾名思义，其底层实现就是有序的 Skiplist. 所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist 的过程. 纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist 对于高压写的实际结果并非想象中的那么友好。
+在这整个过程中，Memtable 是承载数据的核心容器，而 RocksDB 提供的多种原生 Memtable 中最常用的就是 Skiplist Memtable. 顾名思义，其底层实现就是有序的 Skiplist. 所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist 的过程. 纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist Memtable 对于高压写的实际结果并非想象中的那么友好。
 
-我们测得多线程下，Skiplist 写入不同大小数据时的情况：
+我们测得多线程下，Skiplist Memtable 写入不同大小数据时的情况：
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
 |:-:|:-:|:-:|:-:|
@@ -26,7 +26,7 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 |960 MB| 4 | 41.42 | 23.18 |
 |960 MB| 6 | 26.69 | 35.98 |
 
-从上面的数据不难看出，TerarkDB 以 RocksDB 原版 4 倍以上的速度完成了同样的高压并发写入任务。
+从上面的数据不难看出，Patricia Trie Memtable 以原版 Skiplist Memtable 四倍以上的速度完成了同样的高压并发写入任务。
 
 Put 操作吞吐量的直观对比：
 
@@ -48,7 +48,7 @@ Put 操作吞吐量的直观对比：
 
 对于写入操作，Patricia Trie Memtable 会将写线程的写入点映射到对应的 Patricia Trie Set，再将数据写入。
 
-而对于读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
+而对于读请求，考虑到其占比较小，使用一个实时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
 
 这样的设计使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist Memtable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。
 
