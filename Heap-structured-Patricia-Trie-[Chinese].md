@@ -42,12 +42,15 @@ Put 操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/fig_struct.png)
 
-Patricia Trie Memtable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
-> 对于写入操作，Patricia Trie Memtable 会将写线程的写入点映射到对应的 Patricia Trie Set，将数据转发写入。
+为了应对高并发的场景，Patricia Trie Memtable 使用了 Thread Local Storage 方法，有效降低了多线程协调的损耗。使得 Patricia Trie Memtable 能够有效地发挥出内部算法本身能力。
 
-> 而对于读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
+至于内部结构，Patricia Trie Memtable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
 
-这样的设计使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist ：
+对于写入操作，Patricia Trie Memtable 会将写线程的写入点映射到对应的 Patricia Trie Set，再将数据写入。
+
+而对于读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
+
+这样的设计使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist Memtable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。而更重要的是，Patricia Trie Memtable 的写入效率是原生 Skiplist Memtable 的四倍以上，吞吐量远超 Skiplist Memtable。在大量的测试后，我们得到了如下的数据：
 
 |Memtable Type|Operation|Time per Query (µs)|Throughput (MB/s)|
 |-|:-|:-:|:-:|
@@ -56,9 +59,7 @@ Put 操作吞吐量的直观对比：
 |Patricia Trie|Seek|9.184|41.82|
 |Skiplist|Seek|8.547|44.94|
 
-需要特别指出的是，在这里 Patricia Trie Memtable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请阅读文章末尾的注释。
-
-而在多线程优化的部分，则主要使用 Thread Local Storage 的方法，有效降低了多线程协调的损耗。使得 Patricia Trie Memtable 能够有效地发挥出内部算法本身能力，从而达到在保证读操作的效率与原生 Skiplist Memtable 相近的情况下，写操作效率高出原生 Skiplist Memtable 四倍以上的优秀表现。在大量的测试后，我们得到了如下的数据：
+需要特别指出的是，在这里 Patricia Trie Memtable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请参阅文末的注解。
 
 各操作效率的直观对比（以 Skiplist 效率为 1 计算）：
 
