@@ -1,6 +1,6 @@
 # 如何更好应对高并发写入？
 
-众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 Memtable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。但之后， RocksDB 也不是仅仅止步于此，而是在写入时做了若干优化，主要包括 : 
+众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 Memtable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。除此之外，RocksDB 在写入时也做了若干优化，主要包括 : 
 
 1. 支持多线程同时写入，在多线程优化良好时比 Leader-Follower 结构要快很多。
 2. 增加了 Merge Operator，优化了更新操作的效率。
@@ -10,7 +10,7 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 
 在这整个过程中，Memtable 是承载数据的核心容器，而 RocksDB 提供的多种原生 Memtable 中最常用的就是 Skiplist Memtable. 顾名思义，其底层实现就是有序的 Skiplist. 所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist 的过程. 纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist 对于高压写的实际结果并非想象中的那么友好。
 
-我们不妨来看看多线程下，Skiplist 写入不同大小数据时的情况：
+我们测得多线程下，Skiplist 写入不同大小数据时的情况：
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
 |:-:|:-:|:-:|:-:|
