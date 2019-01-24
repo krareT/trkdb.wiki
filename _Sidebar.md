@@ -29,4 +29,5 @@ Table of Contents
   - [[mmap & cgroup|Notes-about-mmap-and-cgroup]]
   - [[lambda 转化为函数指针|C＋＋ 中把 lambda 优雅地转化为函数指针]]
   - [[Pika on TerarkDB]]
+  - [[From Skiplist To Patricia Trie|从 SkipList 到 Patricia Trie]]
 - [[FAQ]]
