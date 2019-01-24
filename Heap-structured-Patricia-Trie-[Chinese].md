@@ -1,6 +1,6 @@
-# Terark 怎样处理高压并发写入
+# 如何更好应对高并发写入？
 
-众所周知，RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 Memtable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。但之后， RocksDB 也不是仅仅止步于此，而是在写入时做了若干优化，主要包括 : 
+众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 Memtable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。但之后， RocksDB 也不是仅仅止步于此，而是在写入时做了若干优化，主要包括 : 
 
 1. 支持多线程同时写入，在多线程优化良好时比 Leader-Follower 结构要快很多。
 2. 增加了 Merge Operator，优化了更新操作的效率。
@@ -13,7 +13,7 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 我们不妨来看看多线程下，Skiplist 写入不同大小数据时的情况：
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
-|-|-|-:|-:|
+|-|:-:|:-:|:-:|
 |960 MB| 4 | 173.23 |  5.54 |
 |960 MB| 6 | 120.19 |  7.99 |
 
@@ -22,7 +22,7 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 对于 TerarkDB 这样的高性能数据引擎来说，这种巨大的插入开销简直是如鲠在喉，不可接受。那么，对于同样的高压并发写任务，我们不妨看看 TerarkDB 是以什么样的速度完成的：
 
 |Data Size|Threads|Time (s)|Throughput (MB/s)|
-|-|-|-:|-:|
+|-|:-:|:-:|:-:|
 |960 MB| 4 | 41.42 | 23.18 |
 |960 MB| 6 | 26.69 | 35.98 |
 
@@ -42,8 +42,8 @@ Get 操作吞吐量的直观对比：
 
 Patricia Trie Memtable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。而对于写入时的读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist ：
 
-|Memtable Type|Operation|Time (µs)|Throughput (MB/s)|
-|-|-|-:|-:|
+|Memtable Type|Operation|Time per Query (µs)|Throughput (MB/s)|
+|-|:-|:-:|:-:|
 |Patricia Trie|Get|7.136|53.83|
 |Skiplist|Get|7.847|48.95|
 |Patricia Trie|Seek|9.184|41.82|
