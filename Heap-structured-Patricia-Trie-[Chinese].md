@@ -28,19 +28,26 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 Memt
 
 从上面的数据不难看出，TerarkDB 以 RocksDB 原版 4 倍以上的速度完成了同样的高压并发写入任务。
 
-Get 操作吞吐量的直观对比：
+Put 操作吞吐量的直观对比：
 
-![](images/ptrie_memtable/get_throughput.png)
+![](images/ptrie_memtable/throughput.png)
 
 ---
 
-相信了解 TerarkDB 的朋友已经知晓，TerarkDB 的主要承载数据结构是 [Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie)。而为了应对这样密集的高压写任务，只需要将 Patricia Trie 的组织方式进行一些调整，构建一种适合高并发写入的 Memtable 即可。
+## 结构解析
+
+相信了解 TerarkDB 的朋友已经知晓，TerarkDB 的主要承载数据结构是 [Dynamic Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie)，这是 Terark 为了 Memtable 精心打造的高性能数据结构。而为了应对这样密集的高压写任务，只需要将 Patricia Trie 的组织方式进行一些调整，构建一种适合高并发写入的 Memtable 即可。
 
 这种针对高压写特别优化的 Patricia Trie Memtable 的思路其实并不复杂。坦白讲，这是一种常见的朴实的优化方法，即是将任务拆分成多个小尺度的子任务，使它们可以并行执行，同时在执行过程中精巧地处理冲突，尽可能减少锁的数量，缩小锁的粒度。这种优化思想促使我们将 Patricia Trie Memtable 设计成了如下图所示结构：
 
 ![](images/ptrie_memtable/fig_struct.png)
 
-Patricia Trie Memtable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。而对于写入时的读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist ：
+Patricia Trie Memtable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
+> 对于写入操作，Patricia Trie Memtable 会将写线程的写入点映射到对应的 Patricia Trie Set，将数据转发写入。
+
+> 而对于读请求，考虑到其占比较小，使用一个即时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
+
+这样的设计使得 Patricia Trie Memtable 的各类读操作和原生 Skiplist 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist ：
 
 |Memtable Type|Operation|Time per Query (µs)|Throughput (MB/s)|
 |-|:-|:-:|:-:|
@@ -63,7 +70,7 @@ Get 操作吞吐量的直观对比：
 
 ---
 
-关于算法运行速度的简单分析：
+### 关于算法运行速度的简单分析：
 
 由于 RocksDB 本身需要消耗一定的时间，所以为了计算算法本身的运行速度，需要刨除 RocksDB 消耗的时间。
 
