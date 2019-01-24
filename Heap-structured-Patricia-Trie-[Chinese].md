@@ -71,8 +71,7 @@ Put 操作吞吐量的直观对比：
 
 ---
 
-至此，我们简要的介绍了为高压写场景优化的 Patricia Trie Memtable，更多关于TerarkDB 的信息与资料，欢迎访问我们的 [官网](http://www.terark.com/zh/index) 和 [Wiki 页面](https://github.com/Terark/terarkdb/wiki/%E9%A6%96%E9%A1%B5)。
-
+至此，我们简要的介绍了为高压写场景优化的 Patricia Trie Memtable，更多关于TerarkDB 的信息与资料，欢迎访问我们的 [官网](http://www.terark.com/zh/index)
 ---
 
 ### 关于算法运行速度的简单分析：
