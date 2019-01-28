@@ -8,7 +8,9 @@
 
 RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 MemTable，且不允许 MemTable 插入失败，故而十分快速。传统的 RocksDB 每一个 Column Family 分别有一组 MemTable 与 SST。 当某一个 Column Family 内存中的 memory table 超过阈值时，就转换成 Immutable MemTable 并创建新的 MemTable，而这些 Immutable MemTable 由一系列的 MemTable 组成，它们是只读的，可供查询，但不能更新数据。当 Immutable MemTable 的数目超过设置的数值时，会触发 Flush，RocksDB 会调度后台线程将多个 MemTable 合并后再 Dump 到磁盘，生成一个新的 SST 文件。
 
-在整个写入过程中我们特意将 WAL 关闭，此时 RocksDB 将数据直接写入 Memtable，更能够体现出不同 Memtable 之间的性能区别。RocksDB 提供了多种 MemTable 作为承载数据的核心容器，而其中最常用的就是 Skiplist MemTable。顾名思义，Skiplist MemTable 的底层实现就是有序 Skiplist。所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist Memtable 的过程。现在我们已经将 WAL 的干扰去掉，方便我们比较 Memtable 本身的性能。纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist MemTable 对于高压写的实际结果并非想象中的那么友好。
+在整个写入过程中我们特意将 WAL 关闭，此时 RocksDB 将数据直接写入 Memtable，更能够体现出不同 Memtable 之间的性能区别。RocksDB 提供了多种 MemTable 作为承载数据的核心容器，而其中最常用的就是 Skiplist MemTable。顾名思义，Skiplist MemTable 的底层实现就是有序 Skiplist。所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist Memtable 的过程。现在我们已经将 WAL 的干扰去掉，更方便我们比较 Memtable 本身的性能。
+
+纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist MemTable 对于高压写的实际结果并没有想象中的那么好。
 
 我们测得多线程下，Skiplist MemTable 写入不同大小数据时的情况：
 
