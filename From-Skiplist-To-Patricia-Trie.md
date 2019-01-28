@@ -54,16 +54,7 @@ Put 操作吞吐量的直观对比：
 
 这样的设计使得 Patricia Trie MemTable 的各类读操作和原生 Skiplist MemTable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。
 
-我们测得的读操作数据：
-
-|MemTable Type|Operation|Time per Query (μs)|Throughput (MB/s)|
-|-|:-|:-:|:-:|
-|Patricia Trie|Get|7.136|53.83|
-|Skiplist|Get|7.847|48.95|
-|Patricia Trie|Seek|9.184|41.82|
-|Skiplist|Seek|8.547|44.94|
-
-读操作吞吐量的直观对比：
+我们测得的读操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/reading.png)
 
