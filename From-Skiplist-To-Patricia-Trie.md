@@ -10,6 +10,8 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 MemT
 
 在整个写入过程中我们特意将 WAL 关闭，此时 RocksDB 将数据直接写入 Memtable，更能够体现出不同 Memtable 之间的性能区别。RocksDB 提供了多种 MemTable 作为承载数据的核心容器，而其中最常用的就是 Skiplist MemTable。顾名思义，Skiplist MemTable 的底层实现就是有序 Skiplist。所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist Memtable 的过程。现在我们已经将 WAL 的干扰去掉，更方便我们比较 Memtable 本身的性能。
 
+## 写入性能
+
 纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist MemTable 对于高压写的实际结果并没有想象中的那么好。
 
 我们测得多线程下，Skiplist MemTable 写入不同大小数据时的情况：
@@ -52,7 +54,9 @@ Put 操作吞吐量的直观对比：
 
 而对于读请求，考虑到其占比较小，使用一个实时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
 
-这样的设计使得 Patricia Trie MemTable 的各类读操作和原生 Skiplist MemTable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。
+## 读取性能
+
+Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist MemTable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。
 
 我们测得的读操作吞吐量的直观对比：
 
@@ -60,15 +64,17 @@ Put 操作吞吐量的直观对比：
 
 需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请参阅文末的注解。
 
-而更重要的是，Patricia Trie MemTable 的写入效率是原生 Skiplist MemTable 的四倍以上，吞吐量远超 Skiplist MemTable。
+## 综合效率
 
 各操作效率的直观对比（以 Skiplist 效率为 1 计算）：
 
 ![](images/ptrie_memtable/avg_eff.png)
 
+不难看出，Patricia Trie MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 Skiplist MemTable，是其效率的四倍以上。
+
 ---
 
-至此，我们简要的介绍了为高压写场景优化的 Patricia Trie MemTable，更多关于TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
+至此，我们简要的介绍了为高压写场景优化的 Patricia Trie MemTable，更多关于 TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
 
 ---
 
