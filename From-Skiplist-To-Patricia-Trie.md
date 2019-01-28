@@ -54,6 +54,8 @@ Put 操作吞吐量的直观对比：
 
 而对于读请求，考虑到其占比较小，使用一个实时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
 
+---
+
 ## 读取性能
 
 Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist MemTable 的效率相差无几，甚至在点查询上（Get 操作），还要快于 Skiplist。
@@ -63,6 +65,8 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 ![](images/ptrie_memtable/reading.png)
 
 需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请参阅文末的注解。
+
+---
 
 ## 综合效率
 
