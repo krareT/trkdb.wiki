@@ -83,17 +83,17 @@ Put 操作吞吐量的直观对比：
 
 那么有，
 
-![](images/ptrie_memtable/eq_0.png)
+![](images/ptrie_memtable/eq0.svg)
 
 对于本文中的情况，具体有，
 
-![](images/ptrie_memtable/eq_1.png)
+![](images/ptrie_memtable/eq1.svg)
 
 其中 vp，vs 分别是 Patricia Trie 与 Skiplist 的处理速度，tp，ts 分别是 Patricia Trie 与 Skiplist 的运行时间。
 
 显然，
 
-![](images/ptrie_memtable/eq_2.png)
+![](images/ptrie_memtable/eq2.svg)
 
 结合上文的数据，可以得出 Patricia Trie 的算法效率约是 Skiplist 的 7.3 倍。
 
