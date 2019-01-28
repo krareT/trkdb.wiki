@@ -49,7 +49,7 @@
 
 **Access Token** 包含 **Reader Token** 和 **Writer Token**，它表示，每个 Token 可以通过某种方式持有对一些结点的引用，在该 Token Invalidate 这些引用之前，这些引用必须保持有效。
 
-严格讲，只有 Access Token 是必须的：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
+严格讲，只有 Access Token 是必须的（Copy On Write 非必须）：如果结点大小是固定的，并且不是带有路径压缩的 Patricia Trie，那么：
 1. 每个结点都有 256 个孩子结点的指针，NULL 指针表示该孩子不存在
 1. 修改指针是原子操作，所以我们可以原子性地在父节点中修改一个指向孩子结点的指针
 
@@ -63,7 +63,7 @@
 1. Patricia Trie 保持一个版本计数器，每次写操作会使版本计数器加 1
 1. Token 构造时拷贝 Trie 版本计数器的当前值
 1. 所有 Token 通过循环双链表连接，新 Token 放入表尾，表头 Token 版本计数器最小
-1. Token 可以 update，update 时把该 Token 移动到 List 尾部
+1. Token 可以 update，update 时把该 Token 移动到 List 尾部并更新版本计数器
 1. 被 Copy On Write 的 Trie 结点放入 LazyFreeQueue，每个 Queue 元素 = (nodePtr, version)
 ```c++
     // 伪代码，省略加锁、延迟删除等具体细节
@@ -92,7 +92,7 @@
 
 ### 3: OneWriteMultiRead
 一个写线程，多个读线程
-1. 写线程分配内存时不需要加锁，甚至连连 Lock Free 都不需要。
+1. 写线程分配内存时不需要加锁，甚至连连 Lock Free Atomic 都不需要。
 1. 需要 Reader Token，但不需要 Writer Token
 1. 不能 realloc，从而内存池的容量必须一开始就固定下来
    * 因为整个内存池中只有一大块内存，realloc 会导致整块内存被搬移到其它位置并释放原内存块，而其他线程可能正在读取原内存块。
@@ -100,7 +100,7 @@
 因为写操作不需要加锁，所以写性能可以达到极致，实测和 SingleThread 几乎相同。
 
 ### 4: OneWritePerSubTrie
-多个 SubTrie 共用一个内存池，对没有 SubTrie，可以有一个写线程，多个读线程
+多个 SubTrie 共用一个内存池，对每个 SubTrie，可以有一个写线程，多个读线程
 1. 使用 Lock Free 内存池，减小内存分配释放的开销
 1. 需要 Reader Token，但不需要 Writer Token
    * 每个 SubTrie 拥有自己的 Reader Token List，从而减小 List 锁冲突
@@ -114,7 +114,14 @@
 1. 需要 Reader Token，也需要 Writer Token
 1. 不能 realloc
 
-在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降……
+在实测中，多核 CPU 上使用多线程并发插入，性能反而比单线程插入大幅下降，这应该是因为我们的 MemPool 没有 Thread Cache，从而多个线程同时写造成假共享，引发 CPU Cache 广播风暴……
+
+## 额外红利 & 将来的进一步提升
+1. 对 NVM（例如 Intel Optane DIMM）非常友好，每次插入最多修改三个 NVM 内存块！
+   * 元数据（结点数、条目数等计数器、空闲表）可以放入 DRAM
+1. 实现带有 Thread Cache 的 MemPool，以便更好地支持 MultiWriteMultiRead
+   * 多线程插入时发生冲突是极小概率事件
+   * 但是如果 MemPool 没有 Thread Cache，并发插入时，多个 CPU 申请的内存地址会紧挨在一起，造成假共享（False Sharing），引发 CPU Cache 广播风暴……
 
 ## 实测性能
 我们达到的性能远超预期，特别是，动态随机插入的性能，比 `strVec` 还快！
