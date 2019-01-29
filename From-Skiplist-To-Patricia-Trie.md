@@ -60,7 +60,7 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 
 在 Seek 操作上，Patricia Trie MemTable 在增长性上不及 Skiplist Memtable，这是由于每次 Seek 都需要在每个 Thread Local Patricia Trie Set 上执行，而这些 Set 的数量与写线程数相同。
 
-需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上图中的数据其实是每一个线程的吞吐量，但其在效率上等价于总体的吞吐量，当然这只是大略的比例，若要得出一个相对精确的结果，请参阅文末的注解。
+需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上图中的数据其实是每一个线程的吞吐量，但其在效率上等价于总体的吞吐量。若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
 
 在读写混合时，由于 Patricia Trie MemTable 算法的优越性，一样有很大的优势。在单一写线程时的混合吞吐量（Put，Get，Seek操作）。
 
