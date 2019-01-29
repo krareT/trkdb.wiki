@@ -24,7 +24,7 @@ Put 操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/put.png)
 
-从上面的数据不难看出，Patricia Trie MemTable 以原版 Skiplist MemTable 四倍以上的速度完成了同样的高压并发写入任务。
+从上面的数据不难看出，Patricia Trie MemTable 以原版 Skiplist MemTable 四倍左右的速度完成了同样的高压并发写入任务，且性能的优势随着线程的变多而增大。
 
 ---
 
