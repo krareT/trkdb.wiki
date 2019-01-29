@@ -60,6 +60,7 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 
 在读写混合时，由于 Patricia Trie MemTable 算法的优越性，一样有很大的优势。在单一写线程时的混合吞吐量（Put，Get，Seek操作）。
 
+<img src="images/ptrie_memtable/mixed.png" width="50%" height="50%">
 ![](images/ptrie_memtable/mixed.png){:height="66%" width="66%"}
 
 ---
