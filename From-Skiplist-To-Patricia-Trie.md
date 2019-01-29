@@ -1,6 +1,6 @@
 # RocksDB MemTable: 从 SkipList 到 Patricia Trie
 
-众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，其将多个写线程组成一个 Group，再决策出一个 Leader 负责 Group 的 WAL 及 MemTable 的提交，提交完后唤醒所有的 Follower，向上层返回结果。除此之外，RocksDB 在写入时也做了若干优化，主要包括 : 
+众所周知，业界驰名的 RocksDB 的写入流程继承自 LevelDB，之后 RocksDB 也在写入时也做了若干优化，主要包括 : 
 
 1. 支持多线程同时写入，在多线程优化良好时比 Leader-Follower 结构要快很多。
 2. 增加了 Merge Operator，优化了更新操作的效率。
