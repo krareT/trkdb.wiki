@@ -10,31 +10,21 @@ RocksDB 在执行写入时，直接以 Append 方式写到 Log 文件以及 MemT
 
 在整个写入过程中我们特意将 WAL 关闭，此时 RocksDB 将数据直接写入 Memtable，更能够体现出不同 Memtable 之间的性能区别。RocksDB 提供了多种 MemTable 作为承载数据的核心容器，而其中最常用的就是 Skiplist MemTable。顾名思义，Skiplist MemTable 的底层实现就是有序 Skiplist。所以本质上，对于 RocksDB 来说写过程其实是写 WAL 日志和数据插入 Skiplist Memtable 的过程。现在我们已经将 WAL 的干扰去掉，更方便我们比较 Memtable 本身的性能。
 
+---
+
 ## 写入性能
 
 纵然 Skiplist 结构本身对于多线程较为友好，但由于具体实现的限制，Skiplist MemTable 对于高压写的实际结果并没有想象中的那么好。
 
-我们测得多线程下，Skiplist MemTable 写入不同大小数据时的情况：
-
-|Data Size|Threads|Time (s)|Throughput (MB/s)|
-|:-:|:-:|:-:|:-:|
-|960 MB| 4 | 173.23 |  5.54 |
-|960 MB| 6 | 120.19 |  7.99 |
-
 究其原因，是 Insert 过程中，Skiplist 需要调用 O(lg(n)) 次比较器，其比较器本身的开销就已经不小，更不要提在每次插入操作时都要调用 O(lg(n)) 次的比较器所带来的总消耗。 
 
-对于 TerarkDB 这样的高性能数据引擎来说，这种巨大的插入开销简直是如鲠在喉，不可接受。那么，对于同样的高压并发写任务，我们不妨看看 TerarkDB 是以什么样的速度完成的：
-
-|Data Size|Threads|Time (s)|Throughput (MB/s)|
-|:-:|:-:|:-:|:-:|
-|960 MB| 4 | 41.42 | 23.18 |
-|960 MB| 6 | 26.69 | 35.98 |
-
-从上面的数据不难看出，Patricia Trie MemTable 以原版 Skiplist MemTable 四倍以上的速度完成了同样的高压并发写入任务。
+对于 TerarkDB 这样的高性能数据引擎来说，这种巨大的插入开销简直是如鲠在喉，不可接受。那么，对于同样的高压并发写任务，我们不妨看看 RocksDB 和 TerarkDB 分别是以什么样的速度完成的：
 
 Put 操作吞吐量的直观对比：
 
-![](images/ptrie_memtable/throughput.png)
+![](images/ptrie_memtable/put.png)
+
+从上面的数据不难看出，Patricia Trie MemTable 以原版 Skiplist MemTable 四倍以上的速度完成了同样的高压并发写入任务。
 
 ---
 
@@ -62,21 +52,19 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 
 我们测得的读操作吞吐量的直观对比：
 
-![](images/ptrie_memtable/reading.png)
+![](images/ptrie_memtable/get.png)
+
+![](images/ptrie_memtable/seek.png)
 
 需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上表中的数据应该再除以 6，才大约是算法本身执行一次消耗的时间，当然这只是大略的比例，若要得出一个相对精确的结果，请参阅文末的注解。
 
----
+在读写混合时，由于 Patricia Trie MemTable 算法的优越性，一样有很大的优势。在单一写线程时的混合吞吐量（Put，Get，Seek操作）。
 
-## 综合效率
-
-各操作效率的直观对比（以 Skiplist 效率为 1 计算）：
-
-![](images/ptrie_memtable/avg_eff.png)
-
-不难看出，Patricia Trie MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 Skiplist MemTable，是其效率的四倍以上。
+![](images/ptrie_memtable/mixed.png)
 
 ---
+
+通过上文的分析，我们可以得出，Patricia Trie MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 Skiplist MemTable，是其效率的四倍以上。
 
 至此，我们简要的介绍了为高压写场景优化的 Patricia Trie MemTable，更多关于 TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
 
