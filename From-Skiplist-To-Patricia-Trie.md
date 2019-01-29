@@ -58,13 +58,13 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 
 ![](images/ptrie_memtable/seek.png)
 
-在 Seek 操作上，Patricia Trie MemTable 在增长性上不及 Skiplist Memtable，这是由于每次 Seek 都需要在每个 Thread Local Patricia Trie Set 上执行，而这些 Set 的数量与写线程数相同。
+在 Seek 操作上，Patricia Trie MemTable 在增长性上不及 Skiplist Memtable，但保持了一个相对较高的吞吐量。
 
-需要特别指出的是，在这里 Patricia Trie MemTable 的每一个读操作其实都是执行了线程数的次数。换言之，在算法层面上，上图中的数据其实是每一个线程的吞吐量，但其在效率上等价于总体的吞吐量。若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
+这一点需要特别指出，实际上，Patricia Trie MemTable 的每一个读操作都要在每个 Thread Local Patricia Trie Set 上执行，而这些 Set 的数量与写线程数相同。换言之，在算法层面上，上图中的数据并不是真实的吞吐量，真实的吞吐量要高得多，但其在效率上等价于总体的吞吐量。若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
 
-在读写混合时，由于 Patricia Trie MemTable 算法的优越性，一样有很大的优势。在单一写线程时的混合吞吐量（Put，Get，Seek操作）。
+在读写混合时，由于 Patricia Trie MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
 
-单一写线程 Put，Get，Seek 的混合吞吐量：
+Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 <img src="images/ptrie_memtable/mixed.png" width="66%" height="66%">
 
@@ -86,7 +86,7 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 Skiplist Me
 
 ![](images/ptrie_memtable/eq0.svg)
 
-对于本文中的情况，具体有，
+对于读操作的情况，具体有，
 
 ![](images/ptrie_memtable/eq1.svg)
 
