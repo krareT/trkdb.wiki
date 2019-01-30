@@ -18,7 +18,7 @@ Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 
 
 ![](images/ptrie_memtable/put.png)
 
-从上面的数据不难看出，Patricia 的性能远超 SkipList，并且，随着线程数增加，两者性能的倍数也在增加！实际上，这个性能比较中还掺杂了 RocksDB 本身的开销，如果去除 RocksDB 本身的开销，两者的性能差距大约是 7.3 倍（详见文末的证明）。
+从上面的数据不难看出，Patricia 的性能远超 SkipList，并且，随着线程数增加，两者性能的倍数也在增加！实际上，这个性能比较中还掺杂了 RocksDB 本身的开销，如果去除 RocksDB 本身的开销，两者的性能差距大约是 7.35 倍（详见文末的证明）。
 
 ---
 
@@ -100,6 +100,12 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 结合上文的数据，可以得出 Patricia Trie 的算法效率约是 SkipList 的 7.3 倍。
 
-而对于写操作来说，我们测得了 Put 操作占了整个写入流程 49% 的时间，结合测试数据可以得出 Patricia Trie 的写效率约是 Skiplist 的 8.5 倍。
+而对于写操作来说，我们可以列出如下的方程 : 
 
+![](images/ptrie_memtable/eq3.svg)
 
+其中，tr 是 RocksDB 层的所占用的时间。
+
+又因为我们测得 Patricia Trie Memtable 的 Put 操作占了整个写入流程 49% 的时间，
+
+所以结合测试数据可以得出 Patricia Trie 的写效率约是 Skiplist 的 7.35 倍。
