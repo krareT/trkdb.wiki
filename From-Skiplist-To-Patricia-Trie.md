@@ -48,7 +48,14 @@ Put 操作吞吐量的直观对比：
 
 ## 读取性能
 
-Patricia Trie MemTable 的独特设计使得各类读操作和原生 SkipList MemTable 的效率相比各有千秋。
+Patricia Trie MemTable 的独特设计使得我们要详细地解释各类读操作的性能。由于 Patricia Trie MemTable 的每一个读操作都要在每个 Thread Local Patricia Trie Set 上执行，而这些 Set 是和写线程一一对应的，所以对于 Patricia Trie MemTable 每一次读操作都要执行写线程数目次。
+
+而对于 Skiplist Memtable ，可以认为其读性能是随着读线程的数量线性提高的。
+
+所以我们分别测试了：
+
+1. Skiplist Memtable 的单线程读操作。
+2. Patricia Trie Memtable 在 1，4，6 个写线程的情况下的单线程读操作。
 
 我们测得的读操作吞吐量的直观对比：
 
@@ -58,9 +65,9 @@ Patricia Trie MemTable 的独特设计使得各类读操作和原生 SkipList Me
 
 ![](images/ptrie_memtable/seek.png)
 
-在 Seek 操作上，Patricia Trie MemTable 在增长性上不及 SkipList Memtable，但保持了一个相对较高的吞吐量。
+在 Seek 操作上，Patricia Trie MemTable 在 6 个写线程时稍低于 Skiplist Memtable，这说明大略比例上，Patricia Trie 的效率是 Skiplist 的 6 倍左右。
 
-这一点需要特别指出，实际上，Patricia Trie MemTable 的每一个读操作都要在每个 Thread Local Patricia Trie Set 上执行，而这些 Set 的数量与写线程数相同。换言之，在算法层面上，上图中的数据并不是真实的吞吐量，真实的吞吐量要高得多，但其在效率上等价于总体的吞吐量。若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
+需要特别指出的是，实际上由于 RocksDB 本身的开销，算法的运行效率并不等价于 Memtable 的效率，其实 Patricia Trie 的算法效率是要更高一些的，若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
 <hr/>
 在读写混合时，由于 Patricia Trie MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
 
@@ -80,17 +87,13 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 由于 RocksDB 本身需要消耗一定的时间，所以为了计算算法本身的运行速度，需要刨除 RocksDB 消耗的时间。
 
-为简便，不妨设线程数为 N, 处理速度为 V, 运行时间为 T, 数据尺寸为 S, RocksDB 层的处理速度为 vr, 
+为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 vr。
 
-那么有，
-
-![](images/ptrie_memtable/eq0.svg)
+而 vp，vs 分别是 Patricia Trie 与 SkipList 的处理速度，tp，ts 分别是 Patricia Trie 与 SkipList 的运行时间。
 
 对于读操作的情况，具体有，
 
 ![](images/ptrie_memtable/eq1.svg)
-
-其中 vp，vs 分别是 Patricia Trie 与 SkipList 的处理速度，tp，ts 分别是 Patricia Trie 与 SkipList 的运行时间。
 
 显然，
 
