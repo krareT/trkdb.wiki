@@ -100,4 +100,6 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 结合上文的数据，可以得出 Patricia Trie 的算法效率约是 SkipList 的 7.3 倍。
 
+而对于写操作来说，我们测得了 Put 操作占了整个写入流程 49% 的时间，结合测试数据可以得出 Patricia Trie 的写效率约是 Skiplist 的 8.5 倍。
+
 
