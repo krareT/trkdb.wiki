@@ -71,6 +71,7 @@ Patricia Trie MemTable 的独特设计使得我们要详细地解释各类读操
 <hr/>
 在读写混合时，由于 Patricia Trie MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
 
+
 Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 <img src="images/ptrie_memtable/mixed.png" width="66%" height="66%">
