@@ -10,7 +10,7 @@ RocksDB 在 MemTable 的内存用量超过阈值时，就把它转换成 Immutab
 
 RocksDB 的 SkipList 使用了 LockFree 技术，多线程插入时基本可以达到 Linear Scale，性能十分出众。但是，在 Insert 过程中，SkipList 需要执行 _**O(log(n))**_ 次 KeyCompare，当 KeyValue 中的 Value 很小时（例如 MyRocks 中的 SecondaryIndex，其 Value 一般是空的，即长度为 0），SkipList 的性能就难以接受了。
 
-为此，我们首先使用基于数组的红黑树来实现 MemTable，但效果一般，并且并发插入性能还不如 SkipList。最终，我们下定决心，花费巨大精力实现了一个 [Patricia Trie](Dynamic-Patricia-Trie.md)（后面简称 Patricia），作为 MemTable 的支撑结构。
+为此，我们首先使用基于数组的红黑树来实现 MemTable，但效果一般，并且并发插入性能还不如 SkipList。最终，我们下定决心，花费巨大精力实现了一个 [Patricia Trie](Dynamic-Patricia-Trie)（后面简称 Patricia），作为 MemTable 的支撑结构。
 
 Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 设为空，从而更能够体现出不同 MemTable 之间的性能差别。
 
