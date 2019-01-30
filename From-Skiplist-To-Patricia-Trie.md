@@ -14,7 +14,7 @@ RocksDB 的 SkipList 使用了 LockFree 技术，多线程插入时基本可以�
 
 对于 TerarkDB 这样的高性能存储引擎来说，SkipList 的性能太低，我们首先使用基于数组的红黑树来实现 MemTable，但效果一般，并且并发插入性能还不如 SkipList。最终，我们下定决心，花费巨大精力实现了一个 [Patricia Trie](Dynamic-Patricia-Trie.md)（后面简称 Patricia），作为 MemTable 的支撑结构。
 
-我们先看在 RocksDB 中分别使用 SkipList MemTable 和 Patricia MemTable 能达到的写性能（Put 操作）：
+先看在 RocksDB 中分别使用 SkipList MemTable 和 Patricia MemTable 达到的写性能（Put 操作）：
 
 ![](images/ptrie_memtable/put.png)
 
