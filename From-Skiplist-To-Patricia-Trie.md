@@ -34,9 +34,16 @@ Patricia Trie MemTable 架构图：
 
 ![](images/ptrie_memtable/fig_struct.png)
 
-为了应对高并发的场景，Patricia Trie MemTable 使用了 Thread Local Storage 方法，有效降低了多线程协调的损耗。使得 Patricia Trie MemTable 能够有效地发挥出内部算法本身能力。
+为了应对高并发的场景，Patricia Trie MemTable 使用了 Thread Local Storage，有效降低了多线程协调的损耗。使得 Patricia Trie MemTable 能够有效地发挥出内部算法本身能力。
 
-至于内部结构，Patricia Trie MemTable 使用了多个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
+至于内部结构，Patricia Trie MemTable 使用了多个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。然而，在这个过程中，我们碰到了一个问题：
+
+1. RocksDB 本身的限制：RocksDB 切换 MemTable 使用的方案是，MemTable 提供一个虚函数，告诉 RocksDB 该 MemTable 的实际内存用量，如果 RocksDB 觉得这个用量超过了限制（write_buffer_size），就会切换到一个新的 MemTable<br/>
+  &nbsp;&nbsp;♦ 1.1 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在对 MemTable 进行写入<br/>
+  &nbsp;&nbsp;♦ 1.2 在 WriteBatch 中，不管 WriteBatch 有多大，一个 WriteBatch/BatchGroup 只会写一个 MemTable 
+1. Patricia Trie 的实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有[巨大的优势]()
+
+结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
 
 对于写入操作，Patricia Trie MemTable 会将写线程的写入点映射到对应的 Patricia Trie Set，再将数据写入。
 
