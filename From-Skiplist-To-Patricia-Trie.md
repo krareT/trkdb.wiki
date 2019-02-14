@@ -36,7 +36,9 @@ Patricia MemTable 架构图：
 
 为了应对高并发的场景，Patricia MemTable 使用了 Thread Local Storage，有效降低了多线程协调的损耗。使得 Patricia MemTable 能够有效地发挥出内部算法本身能力。
 
-至于内部结构，Patricia MemTable 使用了多个 Patricia 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。然而，在这个过程中，我们碰到了一个问题：
+至于内部结构，Patricia MemTable 使用了多个 Patricia 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。
+
+在实现的过程中，我们碰到了一些问题：
 
 1. RocksDB 本身的限制：RocksDB 切换 MemTable 使用的方案是，MemTable 提供一个虚函数，告诉 RocksDB 该 MemTable 的实际内存用量，如果 RocksDB 觉得这个用量超过了限制（write_buffer_size），就会切换到一个新的 MemTable<br/>
   ◆&nbsp; 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在写这个 MemTable<br/>
