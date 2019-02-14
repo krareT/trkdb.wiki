@@ -40,7 +40,7 @@ Patricia MemTable 架构图：
 
 1. RocksDB 本身的限制：RocksDB 切换 MemTable 使用的方案是，MemTable 提供一个虚函数，告诉 RocksDB 该 MemTable 的实际内存用量，如果 RocksDB 觉得这个用量超过了限制（write_buffer_size），就会切换到一个新的 MemTable<br/>
   ◆&nbsp; 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在写这个 MemTable<br/>
-  ◆&nbsp; 只要 RocksDB 向 MemTable 写入，这个写入必须成功，不能失败<br/>
+  ◆&nbsp; 只要 RocksDB 向 MemTable 写入，这个写入就必须成功，不能失败<br/>
   ◆&nbsp; 在 WriteBatch 中，不管 WriteBatch 有多大，一个 WriteBatch/BatchGroup 只会写一个 MemTable<br/> 
 2. Patricia 的实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有非常巨大的优势：<br/>
   ◆&nbsp; 整个 Patricia 可以作为一个整体进行 memmove，读写文件（例如使用 mmap……）<br/>
