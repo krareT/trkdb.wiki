@@ -34,9 +34,8 @@ Patricia MemTable 架构图：
 
 ![](images/ptrie_memtable/fig_struct.png)
 
-为了应对高并发的场景，Patricia MemTable 使用了 Thread Local Storage，有效降低了多线程协调的损耗。使得 Patricia MemTable 能够有效地发挥出内部算法本身能力。
-
-至于内部结构，Patricia MemTable 使用了多个 Patricia 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。
+为了应对高并发的场景，Patricia MemTable 使用了 InstanceTLS，有效降低了多线程协调的损耗，使得 Patricia MemTable 能够最大限度上发挥出算法本身的性能（特别是写性能）。<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; ▷ **TLS** 指 **T**hread **L**ocal **S**torage，从而 Instance**TLS** 指的就是实例级的 TLS，即对于每个对象实例 a，其 Instance**TLS** 成员 b 指的就是，通过 a.b.get_tls()，就能获得 a.b 对应于当前线程的 TLS 对象。
 
 在实现的过程中，我们碰到了一些问题：
 
