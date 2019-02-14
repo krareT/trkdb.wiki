@@ -44,13 +44,13 @@ Patricia MemTable 架构图：
   ◆&nbsp; 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在写这个 MemTable<br/>
   ◆&nbsp; 只要 RocksDB 向 MemTable 写入，这个写入就必须成功，不能失败<br/>
   ◆&nbsp; 在 WriteBatch 中，不管 WriteBatch 有多大，一个 WriteBatch/BatchGroup 只会写一个 MemTable<br/> 
-2. Patricia 的实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有非常巨大的优势：<br/>
+2. Patricia 实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有非常巨大的优势：<br/>
   ◆&nbsp; 整个 Patricia 可以作为一个整体进行 memmove，读写文件（例如使用 mmap……）<br/>
   ◆&nbsp; Offset 可以使用 32 位整数代替 64 位指针，从而节省一半的指针空间<br/>
   &nbsp;&nbsp;&nbsp;&nbsp; ▷ 内存一般都是对齐访问的，从而，即便 32 位的 Offset 只能表达 2<sup>32</sup>(4G) 个不同的值，<br/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 按 4 对齐后却可以访问 2<sup>34</sup>，即 16G 的地址空间
 
-在多线程环境下，上述 1 严重制约了 2，以单块内存作为 MemPool 并使用 Offset 代替指针的 Patricia，一旦 MemPool 已满，就能不能继续插入数据，因为要继续插入数据，只能为 MemPool realloc 一块更大的内存，然而，如果 realloc 新的内存块发生在另外一个线程正在读取这块内存时……
+在多线程环境下，上述 1 严重制约了 2，以单块内存作为 MemPool 并使用 Offset 代替指针的 Patricia，一旦 MemPool 已满，就能不能继续插入数据，因为要继续插入数据，只能为 MemPool realloc 一块更大的内存，然而，如果 realloc 新的内存块时，另外一个线程正在读取这块内存……
 
 我们曾尝试过修改 RocksDB 使得它允许 MemTable 插入失败，以便当 MemTable 插入失败时，就切换新的 MemTable，最后，因为 RocksDB 中相关的控制逻辑过于复杂，这个修改需要的工程量太大，不得不放弃！
 
