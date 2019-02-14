@@ -53,7 +53,7 @@ Patricia MemTable 架构图：
 
 我们曾尝试过修改 RocksDB 使得它允许 MemTable 插入失败，以便当 MemTable 插入失败时，就切换新的 MemTable，最后，因为 RocksDB 中相关的控制逻辑过于复杂，导致这个修改需要的工程量太大，不得不放弃！
 
-于是我们就只能在 MemTable 的实现中解决这个问题：当一个 Patricia 写满时，就创建一个新的 Patricia，新的数据写入新的 Patricia，这样，写的问题解决了，读的时候，就需要在多个 Patricia 中搜索，最终，每个并发写线程至少对应一个 Patricia。
+于是我们就只能在 MemTable 的实现中解决这个问题：当一个 Patricia 写满时，就创建一个新的 Patricia，新的数据写入新的 Patricia，这样，写的问题解决了，读的时候，就需要在多个 Patricia 中搜索，最终，算上 InstanceTLS，每个并发写线程至少对应一个 Patricia。
 
 还有一个细节需要处理，在某些情况下（例如一个应用层的 Session 连接），用户开启一个线程，写少量一些数据，然后退出该线程，这样会导致创建非常多的 Patricia，所以，我们又在 InstanceTLS 之上加入了一个对 Patricia 对象的复用，线程退出时把它对应的那个 Patricia（没写满的） 加入一个空闲表，每个线程创建 InstanceTLS 时先从空闲表中取，只有空闲表为空的时候，才真正创建新的 Patricia。
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▶ *当然，我们总要划出一个边界：对于使用非常多（例如成千上万）的线程并发写入的场景，此时，每个读操作将会读取非常多（例如成千上万）的 Patricia，造成性能降低。我们不会为这种病态场景做优化。*
