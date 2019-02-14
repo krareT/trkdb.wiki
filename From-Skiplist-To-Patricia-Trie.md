@@ -1,6 +1,6 @@
 # RocksDB MemTable: 从 SkipList 到 Patricia Trie
 
-众所周知，RocksDB 在执行写入时，将数据以 Append 方式写入 WAL(Write-Ahead-Log) 以及 MemTable，且不允许 MemTable 插入失败（这给我们实现新 MemTable 造成了相当的麻烦，详见正文）。
+众所周知，RocksDB 在执行写入时，将数据以 Append 方式写入 WAL(Write-Ahead-Log) 以及 MemTable，且不允许 MemTable 插入失败（这给我们造成了很大的麻烦，详见正文）。
 
 RocksDB 在 MemTable 的内存用量超过阈值时，就把它转换成 Immutable MemTable 并创建新的 MemTable，顾名思义，Immutable MemTable 只可读取，不可写入。
 
