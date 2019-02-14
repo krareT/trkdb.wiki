@@ -86,9 +86,9 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 由于 RocksDB 本身需要消耗一定的时间，所以为了计算算法本身的运行速度，需要刨除 RocksDB 消耗的时间。
 
-为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 vr。
+为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 v<sub>r</sub>。
 
-而 vp，vs 分别是 Patricia Trie 与 SkipList 的处理速度，tp，ts 分别是 Patricia Trie 与 SkipList 的运行时间。
+而 v<sub>p</sub>，v<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的处理速度，tp，ts 分别是 Patricia Trie 与 SkipList 的运行时间。
 
 对于读操作的情况，具体有，
 
@@ -104,7 +104,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ![](images/ptrie_memtable/eq3.svg)
 
-其中，tr 是 RocksDB 层的所占用的时间。
+其中，t<sub>r</sub> 是 RocksDB 层的所占用的时间。
 
 又因为我们测得 Patricia Trie Memtable 的 Put 操作占了整个写入流程 49% 的时间，
 
