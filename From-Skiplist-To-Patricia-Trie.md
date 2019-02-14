@@ -55,7 +55,7 @@ Patricia MemTable 架构图：
 我们就只能在 MemTable 的实现中解决这个问题：当一个 Patricia 写满时，就创建一个新的 Patricia，新的数据写入新的 Patricia，这样，写的问题解决了，读的时候，就需要在多个 Patricia 中搜索，最终，每个并发写线程至少对应一个 Patricia。
 
 还有一个细节需要处理，在某些情况下（例如一个应用层的 Session 连接），用户开启一个线程，写少量一些数据，然后退出该线程，这样会导致创建非常多的 Patricia，所以，我们又在 InstanceTLS 之上加入了一个 Patricia 的复用，线程退出时把它对应的那个 Patricia（没写满的） 加入一个空闲表，每个线程创建 InstanceTLS 时先从空闲表中取，只有空闲表为空的时候，才真正创建新的 Patricia。
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▶ *当然，我们总要划出一个边界：对于使用非常多（例如成千上万）的线程并发写入的场景，此时，每个读操作将会读取非常多（例如成千上万）的 Patricia，造成性能降低。我们只“尽最大努力”保证在这个场景下系统可以工作，但不会为此场景做优化。*
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▶ *当然，我们总要划出一个边界：对于使用非常多（例如成千上万）的线程并发写入的场景，此时，每个读操作将会读取非常多（例如成千上万）的 Patricia，造成性能降低。我们不会为这种病态场景做优化。*
 
 优化永无止境，有一天，我们意识到，内存分配可以只分配虚拟内存！如此一来，对于每个 Patricia，我们一开始就给它分配尽可能大（16G）的一块虚拟内存，报告给 RocksDB 的内存用量是实际使用的内存用量，这样，不管 RocksDB 往 MemTable 中塞入多少数据，只要（对单个 Patricia 而言）没有超出 16G，就只需要一个 Patricia，从而减小了需要搜索的 Patricia 的数量。<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▶ *这中间还有一个小插曲：Linux 中允许 mmap NO_RESERVE，从而可能分配任意大的虚拟地址空间，然而 Windows 不允许单个进程虚拟地址空间超过 `PAGEFILE + PhysicalMemory`，从而在 Windows 就不能肆意地分配 16G 虚拟内存……*
