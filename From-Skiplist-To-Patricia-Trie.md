@@ -24,60 +24,77 @@ Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 
 
 ## 结构解析
 
-前面提到，我们使用 [Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 作为 MemTable 的支撑结构。为了尽可能发挥 [Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 的性能，我们使用了一些特殊的技巧，其思路并不复杂，本质上是一种很朴实的优化方法：
+前面提到，我们使用 [Patricia](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 作为 MemTable 的支撑结构。为了尽可能发挥 [Patricia](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 的性能，我们使用了一些特殊的技巧，其思路并不复杂，本质上是一种很朴实的优化方法：
 <table>
 <tr><td>
 <em>将任务拆分成多个小尺度的子任务，使它们可以并行执行，同时在执行过程中巧妙地处理冲突，尽可能减少锁的数量，缩小锁的粒度。</em>
 </td></tr>
 </table>
-Patricia Trie MemTable 架构图：
+Patricia MemTable 架构图：
 
 ![](images/ptrie_memtable/fig_struct.png)
 
-为了应对高并发的场景，Patricia Trie MemTable 使用了 Thread Local Storage，有效降低了多线程协调的损耗。使得 Patricia Trie MemTable 能够有效地发挥出内部算法本身能力。
+为了应对高并发的场景，Patricia MemTable 使用了 Thread Local Storage，有效降低了多线程协调的损耗。使得 Patricia MemTable 能够有效地发挥出内部算法本身能力。
 
-至于内部结构，Patricia Trie MemTable 使用了多个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。然而，在这个过程中，我们碰到了一个问题：
+至于内部结构，Patricia MemTable 使用了多个 Patricia 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入。然而，在这个过程中，我们碰到了一个问题：
 
 1. RocksDB 本身的限制：RocksDB 切换 MemTable 使用的方案是，MemTable 提供一个虚函数，告诉 RocksDB 该 MemTable 的实际内存用量，如果 RocksDB 觉得这个用量超过了限制（write_buffer_size），就会切换到一个新的 MemTable<br/>
-  &nbsp;&nbsp;♦ 1.1 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在对 MemTable 进行写入<br/>
-  &nbsp;&nbsp;♦ 1.2 在 WriteBatch 中，不管 WriteBatch 有多大，一个 WriteBatch/BatchGroup 只会写一个 MemTable 
-1. Patricia Trie 的实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有[巨大的优势]()
+  ◆&nbsp; 即便发生了切换，这个切换也不是立即生效的，因为可能还有其它线程正在对 MemTable 进行写入<br/>
+  ◆&nbsp; 在 WriteBatch 中，不管 WriteBatch 有多大，一个 WriteBatch/BatchGroup 只会写一个 MemTable<br/> 
+2. Patricia 的实现上使用了单块大内存作为 MemPool，数据结构需要的内存块都在 MemPool 中分配，并且使用 MemPool 内的 Offset 代替指针实现数据结构上的各种链接，这种设计有非常巨大的优势：<br/>
+  ◆&nbsp; 整个 Patricia 可以作为一个整体进行 memmove，读写文件（例如使用 mmap……）<br/>
+  ◆&nbsp; Offset 可以使用 32 位整数代替 64 位指针，从而节省一半的指针空间<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp; ▷ 内存一般都是对齐访问的，从而，即便 32 位的 Offset 只能表达 2<sup>32</sup>(4G) 个不同的值，<br/>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 按 4 对齐后却可以访问 2<sup>34</sup>，即 16G 的地址空间
 
-结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
+然而，在多线程环境下，上述 1 严重制约了 2，以单块内存作为 MemPool 并使用 Offset 代替指针的 Patricia，一旦 MemPool 已满，就能不能继续插入数据，因为要继续插入数据，只能为 MemPool realloc 一块更大的内存，然而，如果 realloc 新的内存块发生在另外一个线程正在读取这块内存时……
 
-对于写入操作，Patricia Trie MemTable 会将写线程的写入点映射到对应的 Patricia Trie Set，再将数据写入。
+我们曾尝试过修改 RocksDB 使得它允许 MemTable 插入失败，以便当 MemTable 插入失败时，就切换新的 MemTable，最后，因为 RocksDB 中相关的控制逻辑过于复杂，这个修改需要的工程量太大，不得不放弃！
 
-而对于读请求，考虑到其占比较小，使用一个实时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Trie Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Trie Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
+我们就只能在 MemTable 的实现中解决这个问题：当一个 Patricia 写满时，就创建一个新的 Patricia，新的数据写入新的 Patricia，这样，写的问题解决了，读的时候，就需要在多个 Patricia 中搜索，最终，每个并发写线程至少对应一个 Patricia。
+
+还有一个细节需要处理，在某些情况下（例如一个应用层的 Session 连接），用户开启一个线程，写少量一些数据，然后退出该线程，这样会导致创建非常多的 Patricia，所以，我们又在 InstanceTLS 之上加入了一个 Patricia 的复用，线程退出时把它对应的那个 Patricia（没写满的） 加入一个空闲表，每个线程创建 InstanceTLS 时先从空闲表中取，只有空闲表为空的时候，才真正创建新的 Patricia。
+
+优化永无止境，有一天，我们意识到，内存分配可以只分配虚拟内存！如此一来，对于每个 Patricia，我们一开始就给它分配尽可能大（16G）的一块虚拟内存，报告给 RocksDB 的内存用量是实际使用的内存用量，这样，不管 RocksDB 往 MemTable 中塞入多少数据，只要（对单个 Patricia 而言）没有超出 16G，就只需要一个 Patricia，从而减小了需要搜索的 Patricia 的数量。<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▶ *这中间还有一个小插曲：Linux 中允许 mmap NO_RESERVE，从而可能分配任意大的虚拟地址空间，然而 Windows 不允许单个进程虚拟地址空间超过 `PAGEFILE + PhysicalMemory`，从而在 Windows 就不能肆意地分配 16G 虚拟内存……*
+
+当然，我们也继续保留让单个线程可以写多个 Patricia，————万一碰到大于 16G 的情况呢……
+<hr/>
+结合上自动调节 Patricia Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
+
+对于写入操作，Patricia MemTable 会将写线程的写入点映射到对应的 Patricia Set，再将数据写入。
+
+而对于读请求，考虑到其占比较小，使用一个实时的堆状聚合器是再好不过的选择。这种堆状聚合器在点查询时（Get 操作），会将请求转发给每个 Patricia Set，将下层返回值汇总回传给上层；而在持续查询过程中（Seek 操作），这个堆状聚合器会以多路归并器的形式工作，使用下层 Patricia Set 的返回值更新缓存在聚合器中的数据，再回报给上层。
 
 ---
 
 ## 读取性能
 
-Patricia Trie MemTable 的独特设计使得我们要详细地解释各类读操作的性能：
+Patricia MemTable 的独特设计使得我们要详细地解释各类读操作的性能：
 
-1. 对于每个 MemTable 实例，通过使用 InstanceTLS，每个写线程都有一个独立的 PatriciaTrie 对象
-2. 对于每个读操作，需要逐个搜索所有的 InstanceTLS PatriciaTrie
-   * 如果 MemTable 是通过 n 个写线程生成的，读的时候，就需要搜索 n 个 PatriciaTrie
-3. 不管是 SkipList Memtable，还是 PatriciaTrie MemTable，读性能都可以按线程的数量 Scale。
+1. 对于每个 MemTable 实例，通过使用 InstanceTLS，每个写线程都有一个独立的 Patricia 对象
+2. 对于每个读操作，需要逐个搜索所有的 InstanceTLS Patricia
+   * 如果 MemTable 是通过 n 个写线程生成的，读的时候，就需要搜索 n 个 Patricia
+3. 不管是 SkipList Memtable，还是 Patricia MemTable，读性能都可以按线程的数量 Scale。
 
 所以我们只看**单线程读**的性能：
 
 1. SkipList Memtable 的单线程读
-2. Patricia Trie Memtable 在 1，4，6 个写线程的情况下的单线程读操作。
+2. Patricia Memtable 在 1，4，6 个写线程的情况下的单线程读操作。
 
 我们测得的读操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/get.png)
 
-在 Get 操作上，Patricia Trie MemTable 明显快于 SkipList Memtable。
+在 Get 操作上，Patricia MemTable 明显快于 SkipList Memtable。
 
 ![](images/ptrie_memtable/seek.png)
 
-在 Seek 操作上，Patricia Trie MemTable 在 6 个写线程时稍低于 Skiplist Memtable，这说明大略比例上，Patricia Trie 的效率是 Skiplist 的 6 倍左右。
+在 Seek 操作上，Patricia MemTable 在 6 个写线程时稍低于 Skiplist Memtable，这说明大略比例上，Patricia 的效率是 Skiplist 的 6 倍左右。
 
 需要特别指出的是，实际上由于 RocksDB 本身的开销，算法的运行效率并不等价于 Memtable 的效率，其实 Patricia Trie 的算法效率是要更高一些的，若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
 <hr/>
-在读写混合时，由于 Patricia Trie MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
+在读写混合时，由于 Patricia MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
 
 <br/><br/>
 
@@ -87,9 +104,9 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ---
 
-通过上文的分析，我们可以得出，Patricia Trie MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 SkipList MemTable，是其效率的四倍以上。
+通过上文的分析，我们可以得出，Patricia MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 SkipList MemTable，是其效率的四倍以上。
 
-至此，我们简要的介绍了为高压写场景优化的 Patricia Trie MemTable，更多关于 TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
+至此，我们简要的介绍了为高压写场景优化的 Patricia MemTable，更多关于 TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
 
 ---
 
@@ -99,7 +116,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 v<sub>r</sub>。
 
-而 v<sub>p</sub>，v<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的处理速度，t<sub>p</sub>，t<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的运行时间。
+而 v<sub>p</sub>，v<sub>s</sub> 分别是 Patricia 与 SkipList 的处理速度，t<sub>p</sub>，t<sub>s</sub> 分别是 Patricia 与 SkipList 的运行时间。
 
 对于读操作的情况，具体有，
 
@@ -109,7 +126,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ![](images/ptrie_memtable/eq2.svg)
 
-结合上文的数据，可以得出 Patricia Trie 的算法效率约是 SkipList 的 7.3 倍。
+结合上文的数据，可以得出 Patricia 的算法效率约是 SkipList 的 7.3 倍。
 
 而对于写操作来说，我们可以列出如下的方程 : 
 
@@ -117,6 +134,6 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 其中，t<sub>r</sub> 是 RocksDB 层的所占用的时间。
 
-又因为我们测得 Patricia Trie Memtable 的 Put 操作占了整个写入流程 49% 的时间，
+又因为我们测得 Patricia Memtable 的 Put 操作占了整个写入流程 49% 的时间，
 
-所以结合测试数据可以得出 Patricia Trie 的写效率约是 Skiplist 的 7.35 倍。
+所以结合测试数据可以得出 Patricia 的写效率约是 Skiplist 的 7.35 倍。
