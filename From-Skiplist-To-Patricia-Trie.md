@@ -32,7 +32,7 @@ Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 
 
 为了应对高并发的场景，Patricia Trie MemTable 使用了 Thread Local Storage 方法，有效降低了多线程协调的损耗。使得 Patricia Trie MemTable 能够有效地发挥出内部算法本身能力。
 
-至于内部结构，Patricia Trie MemTable 使用了复数个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
+至于内部结构，Patricia Trie MemTable 使用了多个 Patricia Trie 组成的集合来分别承载不同写线程的写入任务，这样的方法可以有效应对高压并行写入，结合上自动调节 Patricia Trie Set 所占用内存空间大小，使得这一结构的时空性能都很优秀。具体而言，
 
 对于写入操作，Patricia Trie MemTable 会将写线程的写入点映射到对应的 Patricia Trie Set，再将数据写入。
 
