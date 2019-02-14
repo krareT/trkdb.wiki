@@ -25,9 +25,11 @@ Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 
 ## 结构解析
 
 前面提到，我们使用 [Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 作为 MemTable 的支撑结构。为了尽可能发挥 [Patricia Trie](https://github.com/Terark/terarkdb/wiki/Dynamic-Patricia-Trie) 的性能，我们使用了一些特殊的技巧，其思路并不复杂，本质上是一种很朴实的优化方法：
-```
-将任务拆分成多个小尺度的子任务，使它们可以并行执行，同时在执行过程中巧妙地处理冲突，尽可能减少锁的数量，缩小锁的粒度。
-```
+<table>
+<tr><td>
+<em>将任务拆分成多个小尺度的子任务，使它们可以并行执行，同时在执行过程中巧妙地处理冲突，尽可能减少锁的数量，缩小锁的粒度。</em>
+</td></tr>
+</table>
 Patricia Trie MemTable 架构图：
 
 ![](images/ptrie_memtable/fig_struct.png)
