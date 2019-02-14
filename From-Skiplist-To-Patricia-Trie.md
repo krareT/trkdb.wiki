@@ -78,7 +78,7 @@ Patricia MemTable 的独特设计使得我们要详细地解释各类读操作�
 1. 对于每个 MemTable 实例，通过使用 InstanceTLS，每个写线程都有一个独立的 Patricia 对象
 2. 对于每个读操作，需要逐个搜索所有的 InstanceTLS Patricia
    * 如果 MemTable 是通过 n 个写线程生成的，读的时候，就需要搜索 n 个 Patricia
-3. 不管是 SkipList MemTable，还是 Patricia MemTable，读性能都可以按线程的数量 Scale。
+3. 不管是 SkipList MemTable，还是 Patricia MemTable，读性能都可以按线程的数量 Scale
 
 所以我们只看**单线程读**的性能：
 
