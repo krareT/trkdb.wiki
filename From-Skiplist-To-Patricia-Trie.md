@@ -1,6 +1,6 @@
 # RocksDB MemTable: 从 SkipList 到 Patricia Trie
 
-众所周知，RocksDB 在执行写入时，将数据以 Append 方式写入 WAL(Write-Ahead-Log) 以及 MemTable，且不允许 MemTable 插入失败（这给我们实现新 MemTable 造成了很大的麻烦）。
+众所周知，RocksDB 在执行写入时，将数据以 Append 方式写入 WAL(Write-Ahead-Log) 以及 MemTable，且不允许 MemTable 插入失败（这给我们实现新 MemTable 造成了相当的麻烦，详见正文）。
 
 RocksDB 在 MemTable 的内存用量超过阈值时，就把它转换成 Immutable MemTable 并创建新的 MemTable，顾名思义，Immutable MemTable 只可读取，不可写入。
 
@@ -18,7 +18,7 @@ Benchmark 过程中我们特意将 WAL 关闭，并且将 KeyValue 中的 Value 
 
 ![](images/ptrie_memtable/put.png)
 
-从上面的数据不难看出，Patricia 的性能远超 SkipList，并且，随着线程数增加，两者性能的倍数也在增加！实际上，这个性能比较中还掺杂了 RocksDB 本身的开销，如果去除 RocksDB 本身的开销，两者的性能差距大约是 7.35 倍（详见文末的证明）。
+从上面的数据不难看出，Patricia 的性能远超 SkipList，并且，随着线程数增加，两者性能差距的倍数也在增加！实际上，这个性能比较中还掺杂了 RocksDB 本身的开销，如果去除 RocksDB 本身的开销，两者的性能差距大约是 7.35 倍（详见文末的证明）。
 
 ---
 
