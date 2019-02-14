@@ -113,9 +113,9 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ---
 
-### 关于算法运行速度的简单分析：
+### 关于算法性能的简单分析：
 
-由于 RocksDB 本身需要消耗一定的时间，所以为了计算算法本身的运行速度，需要刨除 RocksDB 消耗的时间。
+由于 RocksDB 本身需要消耗一定的时间，所以为了计算算法本身的性能，需要刨除 RocksDB 消耗的时间。
 
 为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 v<sub>r</sub>。
 
@@ -129,7 +129,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ![](images/ptrie_memtable/eq2.svg)
 
-结合上文的数据，可以得出 Patricia 的算法效率约是 SkipList 的 7.3 倍。
+结合上文的数据，可以得出 Patricia 的读性能大约是 SkipList 的 7.3 倍。
 
 而对于写操作来说，我们可以列出如下的方程 : 
 
@@ -139,4 +139,4 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 又因为我们测得 Patricia MemTable 的 Put 操作占了整个写入流程 49% 的时间，
 
-所以结合测试数据可以得出 Patricia 的写效率约是 SkipList 的 7.35 倍。
+所以结合测试数据可以得出 Patricia 的写性能大约是 SkipList 的 7.35 倍。
