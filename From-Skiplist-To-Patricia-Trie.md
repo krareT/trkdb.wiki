@@ -88,7 +88,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 为简便，不妨设线程数为 n, 数据尺寸为 s, RocksDB 层的处理速度为 v<sub>r</sub>。
 
-而 v<sub>p</sub>，v<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的处理速度，tp，ts 分别是 Patricia Trie 与 SkipList 的运行时间。
+而 v<sub>p</sub>，v<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的处理速度，t<sub>p</sub>，t<sub>s</sub> 分别是 Patricia Trie 与 SkipList 的运行时间。
 
 对于读操作的情况，具体有，
 
