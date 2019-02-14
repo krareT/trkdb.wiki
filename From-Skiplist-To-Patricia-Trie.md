@@ -78,24 +78,24 @@ Patricia MemTable 的独特设计使得我们要详细地解释各类读操作�
 1. 对于每个 MemTable 实例，通过使用 InstanceTLS，每个写线程都有一个独立的 Patricia 对象
 2. 对于每个读操作，需要逐个搜索所有的 InstanceTLS Patricia
    * 如果 MemTable 是通过 n 个写线程生成的，读的时候，就需要搜索 n 个 Patricia
-3. 不管是 SkipList Memtable，还是 Patricia MemTable，读性能都可以按线程的数量 Scale。
+3. 不管是 SkipList MemTable，还是 Patricia MemTable，读性能都可以按线程的数量 Scale。
 
 所以我们只看**单线程读**的性能：
 
-1. SkipList Memtable 的单线程读
-2. Patricia Memtable 在 1，4，6 个写线程的情况下的单线程读操作。
+1. SkipList MemTable 的单线程读
+2. Patricia MemTable 在 1，4，6 个写线程的情况下的单线程读操作。
 
 我们测得的读操作吞吐量的直观对比：
 
 ![](images/ptrie_memtable/get.png)
 
-在 Get 操作上，Patricia MemTable 明显快于 SkipList Memtable。
+在 Get 操作上，Patricia MemTable 明显快于 SkipList MemTable。
 
 ![](images/ptrie_memtable/seek.png)
 
-在 Seek 操作上，Patricia MemTable 在 6 个写线程时稍低于 Skiplist Memtable，这说明大略比例上，Patricia 的效率是 Skiplist 的 6 倍左右。
+在 Seek 操作上，Patricia MemTable 在 6 个写线程时稍低于 SkipList MemTable，这说明大略比例上，Patricia 的效率是 SkipList 的 6 倍左右。
 
-需要特别指出的是，实际上由于 RocksDB 本身的开销，算法的运行效率并不等价于 Memtable 的效率，其实 Patricia Trie 的算法效率是要更高一些的，若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
+需要特别指出的是，实际上由于 RocksDB 本身的开销，算法的运行效率并不等价于 MemTable 的效率，其实 Patricia Trie 的算法效率是要更高一些的，若要得出一个关于算法效率相对精确的结果，请参阅文末的注解。
 <hr/>
 在读写混合时，由于 Patricia MemTable 算法的优越性，在单一写线程时的混合吞吐量（Put，Get，Seek操作），一样有很大的优势。
 
@@ -107,7 +107,7 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 ---
 
-通过上文的分析，我们可以得出，Patricia MemTable 在保障了读性能的情况下，大大优化了 Memtable 的写入性能，吞吐量远超原生的 SkipList MemTable，是其效率的四倍以上。
+通过上文的分析，我们可以得出，Patricia MemTable 在保障了读性能的情况下，大大优化了 MemTable 的写入性能，吞吐量远超原生的 SkipList MemTable，是其效率的四倍以上。
 
 至此，我们简要的介绍了为高压写场景优化的 Patricia MemTable，更多关于 TerarkDB 的信息与资料，欢迎访问我们的[官网](http://www.terark.com/zh/index)。
 
@@ -137,6 +137,6 @@ Put，Get，Seek 线程数均为 1 时的混合吞吐量：
 
 其中，t<sub>r</sub> 是 RocksDB 层的所占用的时间。
 
-又因为我们测得 Patricia Memtable 的 Put 操作占了整个写入流程 49% 的时间，
+又因为我们测得 Patricia MemTable 的 Put 操作占了整个写入流程 49% 的时间，
 
-所以结合测试数据可以得出 Patricia 的写效率约是 Skiplist 的 7.35 倍。
+所以结合测试数据可以得出 Patricia 的写效率约是 SkipList 的 7.35 倍。
